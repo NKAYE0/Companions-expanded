@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<strings>
+	<!-- Strider -->
+	<string id="prebackstory.ce_strider" text="{=ce_strider_pre}You have been watching my corner for some time. Sit, then. It is safer than standing where the whole room can count your purse." />
+	<string id="backstory_a.ce_strider" text="{=ce_strider_a}They call me Strider here. It is not a kind name, but it is an honest one. I walk the empty places, and I see to it that some of what lives there does not walk back out." />
+	<string id="backstory_b.ce_strider" text="{=ce_strider_b}The folk in these warm rooms sleep soundly and think ill of me in the morning. I would not have it otherwise. That they can afford to is the whole point of the work." />
+	<string id="backstory_c.ce_strider" text="{=ce_strider_c}The sword you keep glancing at was broken long ago, in better hands than mine. I had it made whole again. There is a duty that comes with it, and I have been a long while in taking it up." />
+	<string id="response_1.ce_strider" text="{=ce_strider_r1}I would be glad to have a man of honor beside me." />
+	<string id="response_2.ce_strider" text="{=ce_strider_r2}You talk like a lord and dress like a poacher. Which is it?" />
+	<string id="backstory_d.ce_strider" text="{=ce_strider_d}I have been both, and trusted more often as the poacher. My service is not cheap, for others rely upon that coin. But once I give my word to guard you, I do not take it back." />
+	<string id="ce_bio.ce_strider" text="{=ce_strider_bio}A weather-beaten ranger who gives no other name. He has walked the wilds for longer than his face admits, keeps every promise he makes, and carries a sword that was broken once and mended." />
+	<!-- Ser Dunstan the Tall -->
+	<string id="prebackstory.ce_dunstan" text="{=ce_dunstan_pre}Mind your head on that beam. I never do." />
+	<string id="backstory_a.ce_dunstan" text="{=ce_dunstan_a}I am a hedge knight, if it please you. That means I sleep under hedges. I squired for an old man who had a good heart and a bad cough, and when the cough won I dug his grave myself." />
+	<string id="backstory_b.ce_dunstan" text="{=ce_dunstan_b}I had his sword, his horses and his place in a tourney, and I was as big as a barn door, so I thought it would go well. Then I saw a prince hurting a girl who made puppets, and I hit him." />
+	<string id="backstory_c.ce_dunstan" text="{=ce_dunstan_c}Good men stood beside me for that, and better men than me died of it. I ask myself often if my foot was worth it. I have not found the answer, only the next road." />
+	<string id="response_1.ce_dunstan" text="{=ce_dunstan_r1}You stood up for someone who could not. That is what a knight is." />
+	<string id="response_2.ce_dunstan" text="{=ce_dunstan_r2}You hit a prince? You must be thick as a castle wall." />
+	<string id="backstory_d.ce_dunstan" text="{=ce_dunstan_d}So I have been told, and more than once. I am no great wit, but I am strong and I do not run. Give me a fair captain and somewhere to stable the horse and I am your man." />
+	<string id="ce_bio.ce_dunstan" text="{=ce_dunstan_bio}A hedge knight of enormous size and modest means. He was squire to an old wandering knight, buried him under an elm, and has tried to be worthy of the sword ever since." />
+	<!-- Ser Hyle Hunt -->
+	<string id="prebackstory.ce_hyle" text="{=ce_hyle_pre}Ser Hyle Hunt, at your service, if the price is right and the wine is included." />
+	<string id="backstory_a.ce_hyle" text="{=ce_hyle_a}I served a proper lord once. Good hall, good table. We young knights grew bored, and there was a lady in camp, tall and plain and better with a sword than any of us. So we made a wager on her." />
+	<string id="backstory_b.ce_hyle" text="{=ce_hyle_b}I brought her gifts. I was charming. She found out, of course, and later she put most of us in the mud, one after another, with a mace. I thought that was fair." />
+	<string id="backstory_c.ce_hyle" text="{=ce_hyle_c}After that I took to the road with her, and with a barefoot septon and a dog. It was the worst food I ever ate and the best company I ever kept." />
+	<string id="response_1.ce_hyle" text="{=ce_hyle_r1}It sounds as though you learned something from it." />
+	<string id="response_2.ce_hyle" text="{=ce_hyle_r2}You wagered on a lady? You are no knight." />
+	<string id="backstory_d.ce_hyle" text="{=ce_hyle_d}Say so if you like, she said it better. But I am sober most days, I can fight every day, and I will tell you the truth when prettier knights would not. Hire me and find out." />
+	<string id="ce_bio.ce_hyle" text="{=ce_hyle_bio}A household knight without a household. Hyle Hunt has an easy smile, a fair sword arm and a talent for saying exactly the wrong thing. He once joined a wager he is not proud of." />
+	<!-- Septon Meribald -->
+	<string id="prebackstory.ce_meribald" text="{=ce_meribald_pre}Peace to you, friend. You may pat Dog if you wish. He is called Dog. He is a good dog." />
+	<string id="backstory_a.ce_meribald" text="{=ce_meribald_a}I walk a round of the small villages, the ones too poor to keep a holy man of their own. I marry them, bury them, set their bones and carry their letters. I go barefoot, as a penance." />
+	<string id="backstory_b.ce_meribald" text="{=ce_meribald_b}I went to war as a boy, because my brothers went. I had no boots then either. They all died of it, one by fever, one by iron. Nobody sang of any of them." />
+	<string id="backstory_c.ce_meribald" text="{=ce_meribald_c}So when folk speak to me of broken men, of deserters and robbers in the woods, I tell them to be wary, and then to be kind. Any man may break. I have set worse than bones." />
+	<string id="response_1.ce_meribald" text="{=ce_meribald_r1}Then come and mend mine. My people get hurt often enough." />
+	<string id="response_2.ce_meribald" text="{=ce_meribald_r2}And what are you doing penance for?" />
+	<string id="backstory_d.ce_meribald" text="{=ce_meribald_d}For my young days, and more pride than you would think. I ask only a little coin for the villages. Dog eats scraps, and I eat what Dog leaves." />
+	<string id="ce_bio.ce_meribald" text="{=ce_meribald_bio}A barefoot holy man who walks from village to village with his staff, his salt fish and his dog. He was a soldier once, and mends broken men because he remembers being one." />
+	<!-- Billy Bones -->
+	<string id="prebackstory.ce_bones" text="{=ce_bones_pre}If you are looking for a crewman, talk to the crewman. If you are looking for trouble, there is the door." />
+	<string id="backstory_a.ce_bones" text="{=ce_bones_a}I was taken off the street as a boy and put aboard a warship. Three years in chains, near enough. Then a pirate took the ship and gave me a choice, and I made it with a blade in my hand." />
+	<string id="backstory_b.ce_bones" text="{=ce_bones_b}I rose to bosun because the men believed me when I told them something. That is worth more than a captain. A captain can lie to a crew. A bosun has to look at them after." />
+	<string id="backstory_c.ce_bones" text="{=ce_bones_c}In the end I believed in the men more than in the captain, and it went badly for everyone. There was an island and a deal of gold. I will not say more, and you should not ask in here." />
+	<string id="response_1.ce_bones" text="{=ce_bones_r1}A man the crew trusts is just what I need." />
+	<string id="response_2.ce_bones" text="{=ce_bones_r2}An island and a deal of gold, you say?" />
+	<string id="backstory_d.ce_bones" text="{=ce_bones_d}Forget I spoke. I can fight, I can run a deck, and I can turn forty drunkards into a crew by noon. Deal straight with the men and you will have no quarrel with me." />
+	<string id="ce_bio.ce_bones" text="{=ce_bones_bio}A towering bosun who was pressed into the navy as a boy and turned pirate as a man. Crews trust him because he looks after them, and captains fear him for the same reason." />
+	<!-- John Silver -->
+	<string id="prebackstory.ce_silver" text="{=ce_silver_pre}Before you say anything, whatever you have heard about the pork was not my fault." />
+	<string id="backstory_a.ce_silver" text="{=ce_silver_a}John Silver. I went to sea as a ship's cook, on the strength of having once stood near a cook. By the time anyone noticed, I knew something they needed, and so I was not thrown over the side." />
+	<string id="backstory_b.ce_silver" text="{=ce_silver_b}That is the whole trick, you see. Do not be strong. Be necessary. I told the men a story every morning, who had done what, who had shamed himself, and they loved me for it." />
+	<string id="backstory_c.ce_silver" text="{=ce_silver_c}Then I gave a leg to keep them from giving up a good deal more, and they began to call me something else. A king, some said. It is a strange thing to be believed after a lifetime of lying." />
+	<string id="response_1.ce_silver" text="{=ce_silver_r1}A man who can hold a crew with words is worth his pay." />
+	<string id="response_2.ce_silver" text="{=ce_silver_r2}How much of that was true?" />
+	<string id="backstory_d.ce_silver" text="{=ce_silver_d}The leg, certainly. For the rest, you would want to hire me and watch closely. I keep stores, I keep secrets and I keep men cheerful. I do not, I should say, keep to recipes." />
+	<string id="ce_bio.ce_silver" text="{=ce_silver_bio}He joined his first crew by claiming to be a cook. He was not a cook. John Silver has talked his way into and out of every berth since, at the cost of one good leg." />
+	<!-- Eleanor Guthrie -->
+	<string id="prebackstory.ce_eleanor" text="{=ce_eleanor_pre}You are standing in my light, and you are not here to buy. So you want to hire. Go on." />
+	<string id="backstory_a.ce_eleanor" text="{=ce_eleanor_a}I had an island. Not on paper, but every cask, bolt and barrel stolen in those waters passed over my counter. Captains who feared no navy took off their hats when I told them no." />
+	<string id="backstory_b.ce_eleanor" text="{=ce_eleanor_b}Then a man named Hornigold, whom I had fed and flattered for years, bought his own pardon by selling me. He put me in irons and sent me over the sea to be hanged as an example." />
+	<string id="backstory_c.ce_eleanor" text="{=ce_eleanor_c}I did not care to be an example. A gaoler can be bribed, a clerk can be hurried, and a ship's manifest can say whatever a clever woman writes on it. Justice is still looking for me, I believe." />
+	<string id="response_1.ce_eleanor" text="{=ce_eleanor_r1}If you can run a port, you can run my stores." />
+	<string id="response_2.ce_eleanor" text="{=ce_eleanor_r2}And if this Hornigold comes looking for you?" />
+	<string id="backstory_d.ce_eleanor" text="{=ce_eleanor_d}Then I hope he brings his purse, because he owes me an island. I will make you richer than you were. I will also tell you when you are being a fool. Both services are included." />
+	<string id="ce_bio.ce_eleanor" text="{=ce_eleanor_bio}She ran the trade of a whole pirate port from behind a desk. Betrayed, seized by a pirate hunter and shipped off to hang, Eleanor Guthrie slipped the noose and means to build something new." />
+	<!-- Flokmar the Mad -->
+	<string id="prebackstory.ce_flokmar" text="{=ce_flokmar_pre}Shh! The table is talking. Oak. Very proud. Hee hee! No, no, sit, it likes you." />
+	<string id="backstory_a.ce_flokmar" text="{=ce_flokmar_a}I am Flokmar. I build boats. Other men build coffins and call them boats! I put my ear to the tree and it tells me which plank will bend and which will break its heart." />
+	<string id="backstory_b.ce_flokmar" text="{=ce_flokmar_b}I made a ship that sailed over the open sea where no ship should go. My friend became a great man by it. Great men! They come home with new friends, new gods, and no time for the boat builder." />
+	<string id="backstory_c.ce_flokmar" text="{=ce_flokmar_c}So I walked away with my axe. Now I build other things too. Ladders. Towers. A machine that throws a stone so far the stone is surprised. Walls are only ships that have given up." />
+	<string id="response_1.ce_flokmar" text="{=ce_flokmar_r1}I have walls that need knocking down. Can you help?" />
+	<string id="response_2.ce_flokmar" text="{=ce_flokmar_r2}Are you quite well?" />
+	<string id="backstory_d.ce_flokmar" text="{=ce_flokmar_d}Hee! No. But the ones who are well build such ugly ships. Take me along, feed me, and do not tell me to pray to anything new. I will open any wall for you like a nut." />
+	<string id="ce_bio.ce_flokmar" text="{=ce_flokmar_bio}A giggling shipwright who listens to trees before he cuts them. Flokmar builds ships that skim like birds and siege engines that seem to hold a grudge. The gods, he says, are very amused." />
+	<!-- Anne Bonny -->
+	<string id="prebackstory.ce_anne" text="{=ce_anne_pre}What." />
+	<string id="backstory_a.ce_anne" text="{=ce_anne_a}Anne Bonny. Him with the coat is Jack. You want one of us, you get both. That is not a thing we argue about." />
+	<string id="backstory_b.ce_anne" text="{=ce_anne_b}I was married off young to a man who used his fists. Jack was the first who ever stopped it. After that I learned to stop it myself, and I got good." />
+	<string id="backstory_c.ce_anne" text="{=ce_anne_c}We had a ship. Had a fortune too, for about a day. Folk always look at Jack because he is talking. That is fine. Means they are not looking at me." />
+	<string id="response_1.ce_anne" text="{=ce_anne_r1}Both of you, then. I will not split you up." />
+	<string id="response_2.ce_anne" text="{=ce_anne_r2}And if I only want the one who can fight?" />
+	<string id="backstory_d.ce_anne" text="{=ce_anne_d}Then you want nothing. One price, two of us, and we take up one place at your table. He does the talking, I do the rest. Do not call me love." />
+	<string id="ce_bio.ce_anne" text="{=ce_anne_bio}Red hair, a low hat and two blades. Anne Bonny says little and finishes most fights before they are properly started. Where she goes, Jack Rackham goes, and the reverse." />
+	<!-- Jack Rackham -->
+	<string id="prebackstory.ce_jack" text="{=ce_jack_pre}Ah. An audience. Do sit. Anne, let them sit." />
+	<string id="backstory_a.ce_jack" text="{=ce_jack_a}Jack Rackham. Captain, quartermaster, man of letters, and possessor of the finest coat in this establishment. The lady glaring at you is Anne Bonny. We are a set." />
+	<string id="backstory_b.ce_jack" text="{=ce_jack_b}My father was a tailor, ruined by a debt he did not owe. I resolved that the name would mean something again. I have since learned that a name costs more than cloth and wears out faster." />
+	<string id="backstory_c.ce_jack" text="{=ce_jack_c}I once stole a treasure from the men who had stolen it, by thinking about it harder than they did. Losing it again took no thought at all. But what a flag I had. You should have seen the flag." />
+	<string id="response_1.ce_jack" text="{=ce_jack_r1}I could use a clever man, and the lady who guards him." />
+	<string id="response_2.ce_jack" text="{=ce_jack_r2}You talk a great deal for someone out of work." />
+	<string id="backstory_d.ce_jack" text="{=ce_jack_d}Out of a ship, not out of work. There is a difference, though I grant it is slender. One fee brings the pair of us, and we will fill but one place in your company. You will not find a better bargain." />
+	<string id="ce_bio.ce_jack" text="{=ce_jack_bio}A schemer in loud calico who would like very much to be remembered. Jack Rackham wins with his wits, which is as well, because he leaves the sword work to Anne Bonny." />
+	<!-- Ser Aldric Vane -->
+	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
+	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />
+	<string id="backstory_b.ce_aldric" text="{=ce_aldric_b}After that I had a sword made that is longer than most men are tall. The smith asked what I would do about blocking. I told him that dead men do not swing." />
+	<string id="backstory_c.ce_aldric" text="{=ce_aldric_c}I have held a bridge with it, and a gate, and once a stair. I do not enjoy the work. But I am better at it than anyone you will meet this year." />
+	<string id="response_1.ce_aldric" text="{=ce_aldric_r1}I am sorry about your brother. I would put that sword to good use." />
+	<string id="response_2.ce_aldric" text="{=ce_aldric_r2}No shield? You will be dead in a month." />
+	<string id="backstory_d.ce_aldric" text="{=ce_aldric_d}They said so eleven years ago. Pay me, feed me, and do not stand within a sword's length of my right side." />
+	<string id="ce_bio.ce_aldric" text="{=ce_aldric_bio}A greatsword knight who gave up his shield after it failed someone he loved. Ser Aldric fights in the front rank and leaves a wide space around him." />
+	<!-- Ser Corwin Ashdown -->
+	<string id="prebackstory.ce_corwin" text="{=ce_corwin_pre}You have seen me ride, perhaps? No? Well, there is still time to correct that." />
+	<string id="backstory_a.ce_corwin" text="{=ce_corwin_a}I won my first tourney at sixteen, on a borrowed horse. I have won nine since. There is a song about the ninth. I paid for the song, but it is a good one." />
+	<string id="backstory_b.ce_corwin" text="{=ce_corwin_b}Then the war came through my father's village while I was off collecting a silver cup. I rode home with ribbons on my lance, and there was nobody left to show them to." />
+	<string id="backstory_c.ce_corwin" text="{=ce_corwin_c}I sold the cups. The lance I kept, and I had a proper head put on it. I should like to be of use, this time, to somebody." />
+	<string id="response_1.ce_corwin" text="{=ce_corwin_r1}Ride with me, and you will be." />
+	<string id="response_2.ce_corwin" text="{=ce_corwin_r2}War is not a tourney. Nobody yields." />
+	<string id="backstory_d.ce_corwin" text="{=ce_corwin_d}I know it. That is why I have stopped smiling before the charge. Give me open ground and a horse in good heart, and I will break whatever you point at." />
+	<string id="ce_bio.ce_corwin" text="{=ce_corwin_bio}A tourney champion who has unhorsed half the names worth knowing. Ser Corwin wants to learn whether he is as good when the lances are not blunted." />
+	<!-- Ser Brannoc Thorne -->
+	<string id="prebackstory.ce_brannoc" text="{=ce_brannoc_pre}Aye. Speak up, though. Too many blows on the helm." />
+	<string id="backstory_a.ce_brannoc" text="{=ce_brannoc_a}Men call me the Anvil. I was a blacksmith's son before I was knighted. You learn early that a hammer is a fine thing, but the anvil outlasts a dozen of them." />
+	<string id="backstory_b.ce_brannoc" text="{=ce_brannoc_b}I held a gate once with thirty men, for two days. On the third there were eight of us and the gate was still shut. My lord thanked me and opened it that evening, for a sack of silver." />
+	<string id="backstory_c.ce_brannoc" text="{=ce_brannoc_c}I do not hold gates for lords any more. I hold for the man on my left and the man on my right. It has made the choosing of them a serious matter." />
+	<string id="response_1.ce_brannoc" text="{=ce_brannoc_r1}I do not sell gates. Stand with me." />
+	<string id="response_2.ce_brannoc" text="{=ce_brannoc_r2}Why a mace and not a sword?" />
+	<string id="backstory_d.ce_brannoc" text="{=ce_brannoc_d}A sword asks a man in plate a question. A mace gives him the answer. If you are done asking, tell me where you want me to stand." />
+	<string id="ce_bio.ce_brannoc" text="{=ce_brannoc_bio}Called the Anvil, because everything that strikes him seems to come off worse. Ser Brannoc fights with mace and shield and has never been moved from a place he meant to hold." />
+	<!-- Dame Isolde Harrow -->
+	<string id="prebackstory.ce_isolde" text="{=ce_isolde_pre}Say what you came to say. Not the joke about the weapon being taller than I am. I have heard it." />
+	<string id="backstory_a.ce_isolde" text="{=ce_isolde_a}My father had a poor farm and no sons. When riders came to burn the crop, I took a billhook to them, because a billhook was what we had. Horses are tall. A long pole makes that their problem." />
+	<string id="backstory_b.ce_isolde" text="{=ce_isolde_b}I unseated five that morning. The sixth was a lord, and he laughed and knighted me in the mud. I think he meant it as a jest. I had it written down before he could sober up." />
+	<string id="backstory_c.ce_isolde" text="{=ce_isolde_c}I bought better steel and learned the trade in earnest. I have served three captains. Two were fools, and the third died because he listened to them." />
+	<string id="response_1.ce_isolde" text="{=ce_isolde_r1}I will try to be the fourth, and no fool." />
+	<string id="response_2.ce_isolde" text="{=ce_isolde_r2}So you are a knight because of a joke?" />
+	<string id="backstory_d.ce_isolde" text="{=ce_isolde_d}Plenty are knights because of a father, which is a worse joke. Put me where the horsemen will come. I will see that they arrive on foot." />
+	<string id="ce_bio.ce_isolde" text="{=ce_isolde_bio}She learned the poleaxe defending her family's fields, and earned her spurs by pulling a proud lord's knights out of their saddles one after another." />
+	<!-- Ser Edric Quarrel -->
+	<string id="prebackstory.ce_edric" text="{=ce_edric_pre}Please, take the other chair. That one is in line with the window." />
+	<string id="backstory_a.ce_edric" text="{=ce_edric_a}I was knighted in the usual way, and then I noticed how many fine swordsmen were being killed by farm boys with crossbows. I thought it wise to change sides in that argument." />
+	<string id="backstory_b.ce_edric" text="{=ce_edric_b}They say it is a coward's weapon. I have lain two days in a ditch, in the rain, for one shot at one captain. When he fell, his army went home. Six hundred men lived who would not have." />
+	<string id="backstory_c.ce_edric" text="{=ce_edric_c}I count things like that. It helps. I had the bow built to my own drawings, and I have not needed a second bolt very often." />
+	<string id="response_1.ce_edric" text="{=ce_edric_r1}One bolt for six hundred lives is good reckoning." />
+	<string id="response_2.ce_edric" text="{=ce_edric_r2}It is still a coward's weapon." />
+	<string id="backstory_d.ce_edric" text="{=ce_edric_d}Then I shall be a living coward in your service, if you will have me. I ask for good bolts, a high place and a little quiet." />
+	<string id="ce_bio.ce_edric" text="{=ce_edric_bio}Other knights sneer at the crossbow. Ser Edric lets them, up to about a hundred paces. He is a careful man who has studied walls, angles and the habits of sentries." />
+	<!-- Ser Tobin Marsh -->
+	<string id="prebackstory.ce_tobin" text="{=ce_tobin_pre}Hello! Is that seat taken? No, sit, sit. I was only talking to the fire." />
+	<string id="backstory_a.ce_tobin" text="{=ce_tobin_a}I am from the marshes. Yes, that is where the smell comes from. We have no horses there, because they sink, and no armor, because we would sink too. So we throw things." />
+	<string id="backstory_b.ce_tobin" text="{=ce_tobin_b}A javelin is a grand thing. You can stand off and be clever with it. My granny could take a heron on the wing, and she had one eye. I am nearly as good as she was." />
+	<string id="backstory_c.ce_tobin" text="{=ce_tobin_c}A lord got lost in our bog and I led him out, and he made me a knight for it on the spot. I have not told him that I was the one who moved the marker stones." />
+	<string id="response_1.ce_tobin" text="{=ce_tobin_r1}You are honest, in your own way. I like that." />
+	<string id="response_2.ce_tobin" text="{=ce_tobin_r2}You tricked a lord into knighting you?" />
+	<string id="backstory_d.ce_tobin" text="{=ce_tobin_d}He was very happy with it! And I have tried to earn it since. I can run all day, I never miss twice, and I know forty songs. I will only sing if you ask." />
+	<string id="ce_bio.ce_tobin" text="{=ce_tobin_bio}A bog-born knight, quick on his feet and cheerful in the rain. Ser Tobin learned to throw by spearing herons and fish, and men in mail are slower than either." />
+	<!-- Ser Lorcan Pike -->
+	<string id="prebackstory.ce_lorcan" text="{=ce_lorcan_pre}Sit with me, by all means. I like a full bench. Comes of standing in lines." />
+	<string id="backstory_a.ce_lorcan" text="{=ce_lorcan_a}I was a levy. They put a spear in my hand and told me which way to face. The knights rode past us that day, very fine they were, and rode back again a good deal faster." />
+	<string id="backstory_b.ce_lorcan" text="{=ce_lorcan_b}We were still there, though. Shoulder to shoulder, points down. The horses would not come onto us. It turns out the whole of war is not taking a step back, and seeing that your neighbor does not either." />
+	<string id="backstory_c.ce_lorcan" text="{=ce_lorcan_c}They made me a knight for that, and offered me a horse. I gave the horse to my sister. I am more use on foot, next to somebody who is shaking, telling them that I am shaking too." />
+	<string id="response_1.ce_lorcan" text="{=ce_lorcan_r1}That is just the man I want beside my recruits." />
+	<string id="response_2.ce_lorcan" text="{=ce_lorcan_r2}A knight with no horse is only a footman with airs." />
+	<string id="backstory_d.ce_lorcan" text="{=ce_lorcan_d}A footman, then, and proud of it. Put me in the first rank with a good shield. I will hold it, and I will have the ones on either side of me holding it too." />
+	<string id="ce_bio.ce_lorcan" text="{=ce_lorcan_bio}A common levy who rose to knighthood without ever leaving the first rank. Ser Lorcan fights with spear and shield, and can teach a frightened farmhand to do the same by supper." />
+	<!-- Ser Halvard Grimm -->
+	<string id="prebackstory.ce_halvard" text="{=ce_halvard_pre}Hm." />
+	<string id="backstory_a.ce_halvard" text="{=ce_halvard_a}Halvard Grimm. From the north. Cold there. Good." />
+	<string id="backstory_b.ce_halvard" text="{=ce_halvard_b}A bear took my father's flock, then my father. I went up the mountain with his axe. I was up there nine days. I came down with the skin." />
+	<string id="backstory_c.ce_halvard" text="{=ce_halvard_c}A southern lord heard of it and gave me spurs. He wanted a savage to show his guests. I sat at his table two winters. Then I went looking for something as honest as the bear." />
+	<string id="response_1.ce_halvard" text="{=ce_halvard_r1}I cannot promise bears. I can promise enemies." />
+	<string id="response_2.ce_halvard" text="{=ce_halvard_r2}You do not talk much, do you?" />
+	<string id="backstory_d.ce_halvard" text="{=ce_halvard_d}No. Pay me. Show me who." />
+	<string id="ce_bio.ce_halvard" text="{=ce_halvard_bio}A northern knight who fights with a greataxe in a bear's skin. The bear, he will tell you, started it. Ser Halvard does not laugh, but he has been known to nod." />
+	<!-- Ser Osmund Greywell -->
+	<string id="prebackstory.ce_osmund" text="{=ce_osmund_pre}Forgive me if I do not rise. My knee was at more battles than I was." />
+	<string id="backstory_a.ce_osmund" text="{=ce_osmund_a}I have commanded in fourteen battles and won thirteen. People ask about the thirteen. I was outnumbered in most of them, but I had chosen the ground, so it hardly signified." />
+	<string id="backstory_b.ce_osmund" text="{=ce_osmund_b}The fourteenth was a wet field and a young king in a hurry. I told him to wait for the ground to dry. He asked if I had grown old. By evening I was the oldest man left on that field by a long way." />
+	<string id="backstory_c.ce_osmund" text="{=ce_osmund_c}I know the names. Four hundred and twelve. I say them over when I cannot sleep. It has made me a slower commander, I am told, and a much better one." />
+	<string id="response_1.ce_osmund" text="{=ce_osmund_r1}I would listen to you, if you told me to wait." />
+	<string id="response_2.ce_osmund" text="{=ce_osmund_r2}Why should I hire a man who lost an army?" />
+	<string id="backstory_d.ce_osmund" text="{=ce_osmund_d}Because the ones who never lost one have not learned to be afraid of it. My sword arm will serve a few years yet, but it is my advice you will be paying for." />
+	<string id="ce_bio.ce_osmund" text="{=ce_osmund_bio}An old commander who has lost only one battle, and can still name everyone who died in it. Ser Osmund would rather win by standing in the right place than by fighting well." />
+	<!-- Dame Rowena Swift -->
+	<string id="prebackstory.ce_rowena" text="{=ce_rowena_pre}If this is about the horse, I won that horse fairly. If it is about something else, pull up a stool." />
+	<string id="backstory_a.ce_rowena" text="{=ce_rowena_a}My father kept the hounds for a rich lord. I grew up on the backs of horses that were not mine, shooting at rabbits that were not mine either." />
+	<string id="backstory_b.ce_rowena" text="{=ce_rowena_b}The lord held a race with a knighthood for the prize. For his son, you understand. Nobody had said the prize was only for sons, so I read the rules out loud at the finish line. Slowly. While he caught up." />
+	<string id="backstory_c.ce_rowena" text="{=ce_rowena_c}I have been moving ever since, mostly because the son is still angry. It suits me. The trick to a long life is to be somewhere else by the time the arrow lands." />
+	<string id="response_1.ce_rowena" text="{=ce_rowena_r1}I need eyes ahead of my column. Yours will do well." />
+	<string id="response_2.ce_rowena" text="{=ce_rowena_r2}And if I need you to stand and hold?" />
+	<string id="backstory_d.ce_rowena" text="{=ce_rowena_d}Then hire a wall. If you want a rider who can circle an army all afternoon and leave it shorter, I come with my own saddle." />
+	<string id="ce_bio.ce_rowena" text="{=ce_rowena_bio}A huntsman's daughter who shoots from the saddle as easily as others point. Dame Rowena won her spurs in a race she had not been invited to enter." />
+	<!-- Master Oswin Hale -->
+	<string id="prebackstory.ce_oswin" text="{=ce_oswin_pre}Hold a moment. Is that yours? The blade. Who sharpened it, a cobbler?" />
+	<string id="backstory_a.ce_oswin" text="{=ce_oswin_a}Oswin Hale. Master smith. I had a forge on a good street, four apprentices and a waiting list. A great captain once cried when I handed him his sword. He denied it after." />
+	<string id="backstory_b.ce_oswin" text="{=ce_oswin_b}The guild wanted my way of folding steel. I told them it was thirty years of burned fingers and they were welcome to the same. One night my forge caught fire. Forges do that, they said." />
+	<string id="backstory_c.ce_oswin" text="{=ce_oswin_c}So I took my hammer and left. I have made swords for knights you will meet on the road, and I would know every one of them again. A blade is like a child. You worry about the company it keeps." />
+	<string id="response_1.ce_oswin" text="{=ce_oswin_r1}My company has steel that needs you badly." />
+	<string id="response_2.ce_oswin" text="{=ce_oswin_r2}Can you fight as well?" />
+	<string id="backstory_d.ce_oswin" text="{=ce_oswin_d}I have hit things with a hammer every day for thirty-five years, so I dare say I could learn. But keep me at the anvil and out of the shield wall. We shall both be happier." />
+	<string id="ce_bio.ce_oswin" text="{=ce_oswin_bio}A master smith who will not work for a guild again. Oswin Hale made most of the finer blades he admires in other people's belts, and is not shy about saying so." />
+</strings>

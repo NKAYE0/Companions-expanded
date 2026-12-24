@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Companions Expanded" />
+  <Id value="CompanionsExpanded" />
+  <Version value="v1.0.0" />
+  <DefaultModule value="false" />
+  <SingleplayerModule value="true" />
+  <MultiplayerModule value="false" />
+  <ModuleCategory value="Singleplayer" />
+  <ModuleType value="Community" />
+  <DependedModules>
+    <DependedModule Id="Bannerlord.Harmony" Optional="false" />
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="Sandbox" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="StoryMode" Optional="true" />
+    <DependedModule Id="NavalDLC" Optional="true" />
+    <DependedModule Id="ROT-Core" Optional="true" />
+    <DependedModule Id="ROT-Content" Optional="true" />
+  </DependedModules>
+  <DependedModuleMetadatas>
+    <DependedModuleMetadata id="Bannerlord.Harmony" order="LoadBeforeThis" />
+    <DependedModuleMetadata id="Native" order="LoadBeforeThis" />
+    <DependedModuleMetadata id="SandBoxCore" order="LoadBeforeThis" />
+    <DependedModuleMetadata id="Sandbox" order="LoadBeforeThis" />
+    <DependedModuleMetadata id="StoryMode" order="LoadBeforeThis" optional="true" />
+    <DependedModuleMetadata id="NavalDLC" order="LoadBeforeThis" optional="true" />
+    <DependedModuleMetadata id="ROT-Core" order="LoadBeforeThis" optional="true" />
+    <DependedModuleMetadata id="ROT-Content" order="LoadBeforeThis" optional="true" />
+  </DependedModuleMetadatas>
+  <SubModules>
+    <SubModule>
+      <Name value="CompanionsExpanded" />
+      <DLLName value="CompanionsExpanded.dll" />
+      <SubModuleClassType value="CompanionsExpanded.SubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+      </Tags>
+    </SubModule>
+  </SubModules>
+  <Xmls>
+    <XmlNode>
+      <XmlName id="ItemModifierGroups" path="ce_item_modifier_groups" />
+      <IncludedGameTypes>
+        <GameType value="Campaign" />
+        <GameType value="CampaignStoryMode" />
+      </IncludedGameTypes>
+    </XmlNode>
+    <XmlNode>
+      <XmlName id="ItemModifiers" path="ce_item_modifiers" />
+      <IncludedGameTypes>
+        <GameType value="Campaign" />
+        <GameType value="CampaignStoryMode" />
+      </IncludedGameTypes>
+    </XmlNode>
+    <XmlNode>
+      <XmlName id="Items" path="ce_items" />
+      <IncludedGameTypes>
+        <GameType value="Campaign" />
+        <GameType value="CampaignStoryMode" />
+      </IncludedGameTypes>
+    </XmlNode>
+    <XmlNode>
+      <XmlName id="NPCCharacters" path="ce_companions" />
+      <IncludedGameTypes>
+        <GameType value="Campaign" />
+        <GameType value="CampaignStoryMode" />
+      </IncludedGameTypes>
+    </XmlNode>
+    <XmlNode>
+      <XmlName id="GameText" path="ce_strings" />
+      <IncludedGameTypes>
+        <GameType value="Campaign" />
+        <GameType value="CampaignStoryMode" />
+      </IncludedGameTypes>
+    </XmlNode>
+  </Xmls>
+</Module>

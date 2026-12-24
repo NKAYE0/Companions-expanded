@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+	<CraftedItem
+		id="ce_reforged_blade"
+		name="{=ce_reforged_blade}The Blade Reforged"
+		crafting_template="TwoHandedSword"
+		culture="Culture.battania"
+		value="2500"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="vlandian_blade_3" Type="Blade" scale_factor="112" />
+			<Piece id="vlandian_guard_8" Type="Guard" scale_factor="100" />
+			<Piece id="vlandian_grip_7" Type="Handle" scale_factor="100" />
+			<Piece id="vlandian_pommel_9" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_old_mans_sword"
+		name="{=ce_old_mans_sword}The Old Man's Sword"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="900"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="vlandian_blade_2" Type="Blade" scale_factor="112" />
+			<Piece id="vlandian_guard_4" Type="Guard" scale_factor="100" />
+			<Piece id="vlandian_grip_20" Type="Handle" scale_factor="110" />
+			<Piece id="vlandian_pommel_7" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_wager_sword"
+		name="{=ce_wager_sword}The Loser's Wager"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="600"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="vlandian_blade_7" Type="Blade" scale_factor="104" />
+			<Piece id="vlandian_guard_5" Type="Guard" scale_factor="100" />
+			<Piece id="vlandian_grip_4" Type="Handle" scale_factor="100" />
+			<Piece id="vlandian_pommel_9" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_walking_staff"
+		name="{=ce_walking_staff}The Septon's Walking Staff"
+		crafting_template="TwoHandedMace"
+		culture="Culture.vlandia"
+		value="150"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="mace_head_24" Type="Blade" scale_factor="90" />
+			<Piece id="spear_handle_1" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_bosuns_word"
+		name="{=ce_bosuns_word}The Bosun's Word"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="700"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="cleaver_blade_3" Type="Blade" scale_factor="110" />
+			<Piece id="cleaver_guard_1" Type="Guard" scale_factor="100" />
+			<Piece id="empire_grip_5" Type="Handle" scale_factor="100" />
+			<Piece id="empire_pommel_1" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_cooks_crutch"
+		name="{=ce_cooks_crutch}The Cook's Crutch"
+		crafting_template="TwoHandedMace"
+		culture="Culture.empire"
+		value="300"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="mace_head_24" Type="Blade" scale_factor="100" />
+			<Piece id="spear_handle_1" Type="Handle" scale_factor="90" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_letter_opener"
+		name="{=ce_letter_opener}The Letter Opener"
+		crafting_template="Dagger"
+		culture="Culture.empire"
+		value="400"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="dagger_blade_6" Type="Blade" scale_factor="108" />
+			<Piece id="battania_dagger_guard_9" Type="Guard" scale_factor="100" />
+			<Piece id="aserai_grip_4" Type="Handle" scale_factor="100" />
+			<Piece id="battania_pommel_9" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_keelbiter"
+		name="{=ce_keelbiter}Keelbiter"
+		crafting_template="TwoHandedAxe"
+		culture="Culture.sturgia"
+		value="900"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="axe_craft_3_head" Type="Blade" scale_factor="110" />
+			<Piece id="axe_craft_29_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_red_tide"
+		name="{=ce_red_tide}Red Tide"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="900"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="khuzait_blade_1" Type="Blade" scale_factor="106" />
+			<Piece id="khuzait_guard_9" Type="Guard" scale_factor="100" />
+			<Piece id="khuzait_grip_15" Type="Handle" scale_factor="100" />
+			<Piece id="khuzait_pommel_4" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_left_hand"
+		name="{=ce_left_hand}The Left Hand"
+		crafting_template="Dagger"
+		culture="Culture.vlandia"
+		value="400"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="dagger_blade_9" Type="Blade" scale_factor="108" />
+			<Piece id="sturgian_dagger_guard_1" Type="Guard" scale_factor="100" />
+			<Piece id="sturgian_grip_1" Type="Handle" scale_factor="100" />
+			<Piece id="aserai_pommel_3" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_calicos_wit"
+		name="{=ce_calicos_wit}Calico's Wit"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="700"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="aserai_blade_8" Type="Blade" scale_factor="103" />
+			<Piece id="aserai_guard_8" Type="Guard" scale_factor="100" />
+			<Piece id="aserai_grip_25" Type="Handle" scale_factor="100" />
+			<Piece id="aserai_pommel_5" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_widowvane"
+		name="{=ce_widowvane}Widowvane"
+		crafting_template="TwoHandedSword"
+		culture="Culture.vlandia"
+		value="1500"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="vlandian_blade_3" Type="Blade" scale_factor="116" />
+			<Piece id="vlandian_guard_7" Type="Guard" scale_factor="105" />
+			<Piece id="vlandian_grip_8" Type="Handle" scale_factor="108" />
+			<Piece id="vlandian_pommel_4" Type="Pommel" scale_factor="105" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_ashdown_lance"
+		name="{=ce_ashdown_lance}The Ashdown Lance"
+		crafting_template="TwoHandedPolearm"
+		culture="Culture.vlandia"
+		value="1200"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="spear_blade_5" Type="Blade" scale_factor="110" />
+			<Piece id="spear_handle_19" Type="Handle" scale_factor="114" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_anvils_answer"
+		name="{=ce_anvils_answer}The Anvil's Answer"
+		crafting_template="Mace"
+		culture="Culture.vlandia"
+		value="1200"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="mace_head_2" Type="Blade" scale_factor="110" />
+			<Piece id="mace_handle_9" Type="Handle" scale_factor="104" />
+			<Piece id="spear_pommel_9" Type="Pommel" scale_factor="108" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_harrows_reach"
+		name="{=ce_harrows_reach}Harrow's Reach"
+		crafting_template="TwoHandedPolearm"
+		culture="Culture.vlandia"
+		value="1300"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="axe_craft_10_head" Type="Blade" scale_factor="98" />
+			<Piece id="default_polearm_guard" Type="Guard" scale_factor="100" />
+			<Piece id="spear_handle_8" Type="Handle" scale_factor="96" />
+			<Piece id="default_polearm_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_marsh_herons"
+		name="{=ce_marsh_herons}Marsh Herons"
+		crafting_template="Javelin"
+		culture="Culture.battania"
+		value="800"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="spear_blade_10" Type="Blade" scale_factor="106" />
+			<Piece id="default_polearm_guard" Type="Guard" scale_factor="100" />
+			<Piece id="spear_handle_11" Type="Handle" scale_factor="100" />
+			<Piece id="spear_pommel_5" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_first_rank"
+		name="{=ce_first_rank}First Rank"
+		crafting_template="TwoHandedPolearm"
+		culture="Culture.vlandia"
+		value="1000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="spear_blade_4" Type="Blade" scale_factor="108" />
+			<Piece id="spear_guard_3" Type="Guard" scale_factor="100" />
+			<Piece id="spear_handle_27" Type="Handle" scale_factor="88" />
+			<Piece id="spear_pommel_4" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_grimward"
+		name="{=ce_grimward}Grimward"
+		crafting_template="TwoHandedAxe"
+		culture="Culture.sturgia"
+		value="1400"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="axe_craft_22_head" Type="Blade" scale_factor="112" />
+			<Piece id="axe_craft_4_handle" Type="Handle" scale_factor="104" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_last_muster"
+		name="{=ce_last_muster}Last Muster"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="1300"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="vlandian_noble_blade_2" Type="Blade" scale_factor="104" />
+			<Piece id="vlandian_noble_guard_3" Type="Guard" scale_factor="100" />
+			<Piece id="vlandian_noble_grip_4" Type="Handle" scale_factor="100" />
+			<Piece id="vlandian_noble_pommel_3" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<CraftedItem
+		id="ce_masters_hammer"
+		name="{=ce_masters_hammer}The Master's Hammer"
+		crafting_template="Mace"
+		culture="Culture.empire"
+		value="500"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="mace_head_19" Type="Blade" scale_factor="110" />
+			<Piece id="mace_handle_7" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<Item
+		id="ce_rangers_yew"
+		name="{=ce_rangers_yew}The Ranger's Yew"
+		value="2500"
+		is_merchandise="false"
+		body_name="bo_longbow_j"
+		mesh="longbow_j"
+		holster_mesh_with_weapon="longbow_j_holster"
+		weight="0.8"
+		difficulty="70"
+		appearance="0.1"
+		Type="Bow"
+		item_holsters="bow_back_longbow:bow_back_longbow_2">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Bow"
+				ammo_class="Arrow"
+				ammo_limit="1"
+				thrust_speed="90"
+				speed_rating="91"
+				missile_speed="88"
+				weapon_length="118"
+				accuracy="100"
+				thrust_damage="100"
+				thrust_damage_type="Pierce"
+				item_usage="long_bow"
+				physics_material="wood_weapon"
+				center_of_mass="0.15,0,0">
+				<WeaponFlags
+					RangedWeapon="true"
+					HasString="true"
+					StringHeldByHand="true"
+					NotUsableWithOneHand="true"
+					TwoHandIdleOnMount="true"
+					AutoReload="true"
+					UnloadWhenSheathed="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			ForceAttachOffHandPrimaryItemBone="true" />
+	</Item>
+	<Item
+		id="ce_swiftwing"
+		name="{=ce_swiftwing}Swiftwing"
+		value="1500"
+		is_merchandise="false"
+		body_name="bo_shortbow_f"
+		mesh="shortbow_f"
+		holster_mesh="shortbow_f_holster"
+		holster_mesh_with_weapon="shortbow_f_holster_weapon"
+		weight="0.8"
+		difficulty="70"
+		appearance="0.1"
+		Type="Bow"
+		item_holsters="bow_hip:bow_hip_2">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Bow"
+				ammo_class="Arrow"
+				ammo_limit="1"
+				thrust_speed="115"
+				speed_rating="94"
+				missile_speed="92"
+				weapon_length="116"
+				accuracy="100"
+				thrust_damage="83"
+				thrust_damage_type="Pierce"
+				item_usage="bow"
+				physics_material="wood_weapon"
+				center_of_mass="0.1,0,-0.15">
+				<WeaponFlags
+					RangedWeapon="true"
+					HasString="true"
+					StringHeldByHand="true"
+					NotUsableWithOneHand="true"
+					TwoHandIdleOnMount="true"
+					AutoReload="true"
+					UnloadWhenSheathed="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			ForceAttachOffHandPrimaryItemBone="true" />
+	</Item>
+	<Item
+		id="ce_the_last_word"
+		name="{=ce_the_last_word}The Last Word"
+		value="1500"
+		is_merchandise="false"
+		body_name="bo_cross_bow_heavy"
+		mesh="crossbow_f"
+		culture="Culture.vlandia"
+		weight="2.0"
+		appearance="0.8"
+		difficulty="70"
+		Type="Crossbow"
+		AmmoOffset="0.0, 0.02131, 0.22975"
+		item_holsters="crossbow_back:bow_hip:mace_right_hip:bow_hip_2"
+		holster_position_shift="0.02,0,-0.4">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Crossbow"
+				ammo_class="Bolt"
+				ammo_limit="1"
+				thrust_speed="95"
+				speed_rating="63"
+				missile_speed="100"
+				weapon_length="90"
+				accuracy="100"
+				thrust_damage="106"
+				thrust_damage_type="Pierce"
+				item_usage="crossbow"
+				reload_phase_count="2"
+				physics_material="wood_weapon"
+				center_of_mass="0,0,0.4">
+				<WeaponFlags
+					RangedWeapon="true"
+					HasString="true"
+					CantReloadOnHorseback="true"
+					NotUsableWithOneHand="true"
+					TwoHandIdleOnMount="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags />
+	</Item>
+	<Item
+		id="ce_falling_star_shield"
+		name="{=ce_falling_star_shield}The Elm and Falling Star"
+		value="700"
+		is_merchandise="false"
+		body_name="bo_cap_heater_shield_g"
+		shield_body_name="bo_heater_shield_g"
+		recalculate_body="false"
+		mesh="heater_shield_g"
+		culture="Culture.vlandia"
+		using_tableau="true"
+		weight="5.6"
+		appearance="1"
+		Type="Shield"
+		item_holsters="shield:shield_2:shield_3:shield_4"
+		has_lower_holster_priority="true"
+		holster_position_shift="-0.1,0,0.025">
+		<ItemComponent>
+			<Weapon
+				weapon_class="LargeShield"
+				body_armor="17"
+				thrust_speed="82"
+				thrust_damage_type="Blunt"
+				speed_rating="87"
+				physics_material="wood_shield"
+				item_usage="shield"
+				position="0.0, 0.00, 0.00"
+				rotation="0.0,10.0,40.00"
+				weapon_length="100"
+				center_of_mass="0.0,0.05,0.05"
+				hit_points="540">
+				<WeaponFlags
+					CanBlockRanged="true"
+					HasHitPoints="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			WoodenParry="true"
+			HeldInOffHand="true"
+			ForceAttachOffHandSecondaryItemBone="true" />
+	</Item>
+	<Item
+		id="ce_greywell_bulwark"
+		name="{=ce_greywell_bulwark}The Greywell Bulwark"
+		value="900"
+		is_merchandise="false"
+		body_name="bo_cap_shield_vlandia_cavalary_c"
+		shield_body_name="bo_shield_vlandia_cavalary_c"
+		recalculate_body="false"
+		mesh="shield_vlandia_cavalary_c"
+		culture="Culture.sturgia"
+		using_tableau="true"
+		weight="4.2"
+		appearance="1"
+		Type="Shield"
+		item_holsters="shield_kite:shield_2:shield_3:shield_4"
+		has_lower_holster_priority="true"
+		holster_position_shift="-0.1,-0.1,0">
+		<ItemComponent>
+			<Weapon
+				weapon_class="LargeShield"
+				body_armor="1"
+				thrust_speed="82"
+				thrust_damage="5"
+				thrust_damage_type="Blunt"
+				speed_rating="82"
+				physics_material="wood_shield"
+				item_usage="shield"
+				position="0.0, 0.00, 0.00"
+				rotation="0.0,10.0,40.00"
+				weapon_length="110"
+				center_of_mass="0.0,0.1,0.05"
+				hit_points="520">
+				<WeaponFlags
+					CanBlockRanged="true"
+					HasHitPoints="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			WoodenParry="true"
+			HeldInOffHand="true"
+			ForceAttachOffHandSecondaryItemBone="true" />
+	</Item>
+</Items>

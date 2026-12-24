@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- price, optional partner and Realm of Thrones gear for each companion -->
+<CompanionLoadouts>
+	<Companion id="ce_strider" price="30000" rot_culture="nightswatch">
+		<Battle slot="Item2" item="ravens_teeth_arrows" />
+		<Battle slot="Item3" item="ravens_teeth_arrows" />
+		<Battle slot="Head" item="ranger_hood" />
+		<Battle slot="Body" item="ranger_armor" />
+		<Battle slot="Cape" item="ranger_shoulders" />
+		<Battle slot="Leg" item="ranger_boots" />
+		<Civilian slot="Leg" item="ranger_boots" />
+	</Companion>
+	<Companion id="ce_dunstan" price="9000" rot_culture="crownlands">
+		<Battle slot="Head" item="dunc_helmet" />
+		<Battle slot="Body" item="chain_armor_long_tabbard" />
+		<Battle slot="Cape" item="tabard_pauldrons2" />
+		<Battle slot="Gloves" item="common_bracers" />
+		<Battle slot="Leg" item="common_boots" />
+		<Civilian slot="Body" item="andal_robe5" />
+	</Companion>
+	<Companion id="ce_hyle" price="4500" rot_culture="reach" skip_with_module="ROT-Content" />
+	<Companion id="ce_meribald" price="1500" rot_culture="river">
+		<Civilian slot="Body" item="andal_robe5" />
+	</Companion>
+	<Companion id="ce_bones" price="5000" rot_culture="dragonstone">
+		<Battle slot="Body" item="pirate_armor1" />
+		<Battle slot="Cape" item="pirate_shoulders" />
+		<Battle slot="Gloves" item="pirate_bracers" />
+		<Battle slot="Leg" item="pirate_boots" />
+	</Companion>
+	<Companion id="ce_silver" price="4000" rot_culture="empire">
+		<Battle slot="Body" item="pirate_armor2" />
+		<Battle slot="Gloves" item="pirate_bracers" />
+		<Battle slot="Leg" item="pirate_boots" />
+		<Civilian slot="Body" item="braavosi_garb" />
+	</Companion>
+	<Companion id="ce_eleanor" price="3500" rot_culture="empire">
+		<Battle slot="Leg" item="andal_noble_boots2" />
+		<Civilian slot="Body" item="andal_noble_dress5" />
+		<Civilian slot="Leg" item="andal_noble_female_shoes" />
+	</Companion>
+	<Companion id="ce_flokmar" price="6000" rot_culture="sturgia">
+		<Battle slot="Body" item="ironborn_leather_armor" />
+		<Battle slot="Leg" item="ironborn_boots" />
+		<Civilian slot="Body" item="ironborn_garb" />
+	</Companion>
+	<Companion id="ce_anne" price="9000" rot_culture="tyroshi" partner="ce_jack">
+		<Battle slot="Body" item="pirate_armor3" />
+		<Battle slot="Cape" item="pirate_shoulders" />
+		<Battle slot="Gloves" item="pirate_bracers" />
+		<Battle slot="Leg" item="pirate_boots" />
+		<Civilian slot="Leg" item="pirate_boots" />
+	</Companion>
+	<Companion id="ce_jack" price="9000" rot_culture="tyroshi" partner="ce_anne">
+		<Battle slot="Body" item="pirate_armor2" />
+		<Battle slot="Cape" item="pirate_shoulders" />
+		<Battle slot="Gloves" item="pirate_bracers" />
+		<Battle slot="Leg" item="pirate_boots" />
+		<Civilian slot="Body" item="tyroshi_garb" />
+	</Companion>
+	<Companion id="ce_aldric" price="6500" rot_culture="reach">
+		<Battle slot="Head" item="realm_knight_helmet" />
+		<Battle slot="Body" item="ashford_armor3" />
+		<Battle slot="Cape" item="ashford_shoulders2" />
+		<Battle slot="Gloves" item="ashford_gloves" />
+		<Battle slot="Leg" item="ashford_boots2" />
+		<Civilian slot="Body" item="andal_noble_clothes4" />
+		<Civilian slot="Leg" item="andal_noble_boots2" />
+	</Companion>
+	<Companion id="ce_corwin" price="7000" rot_culture="vale">
+		<Battle slot="Head" item="houndskull" />
+		<Battle slot="Body" item="vale_knight_armor2" />
+		<Battle slot="Cape" item="vale_knight_cape2" />
+		<Battle slot="Gloves" item="vale_knight_gloves2" />
+		<Battle slot="Leg" item="vale_knight_boots2" />
+		<Battle slot="HorseHarness" item="rot_horse_armor21" />
+		<Civilian slot="Body" item="andal_noble_clothes3" />
+		<Civilian slot="Leg" item="andal_noble_boots2" />
+	</Companion>
+	<Companion id="ce_brannoc" price="6500" rot_culture="stormlands">
+		<Battle slot="Head" item="realm_knight_helmet2" />
+		<Battle slot="Body" item="stormlands_plate" />
+		<Battle slot="Cape" item="stormlands_gorget" />
+		<Battle slot="Gloves" item="mountain_gloves" />
+		<Battle slot="Leg" item="knight_plate_boots" />
+		<Civilian slot="Body" item="stormlands_garb" />
+	</Companion>
+	<Companion id="ce_isolde" price="6500" rot_culture="river">
+		<Battle slot="Head" item="vale_knight_helmet2" />
+		<Battle slot="Body" item="scale_armor_long_tabbard" />
+		<Battle slot="Cape" item="tabard_gorget" />
+		<Battle slot="Gloves" item="common_bracers" />
+		<Battle slot="Leg" item="common_boots" />
+		<Civilian slot="Leg" item="common_boots" />
+	</Companion>
+	<Companion id="ce_edric" price="5500" rot_culture="vlandia">
+		<Battle slot="Head" item="common_kettle" />
+		<Battle slot="Body" item="chain_armor_short_tabbard" />
+		<Battle slot="Cape" item="tabard_pauldrons4" />
+		<Battle slot="Gloves" item="common_bracers" />
+		<Battle slot="Leg" item="archer_boots" />
+		<Civilian slot="Leg" item="archer_boots" />
+	</Companion>
+	<Companion id="ce_tobin" price="4500" rot_culture="river">
+		<Battle slot="Head" item="common_kettle" />
+		<Battle slot="Body" item="chainmail" />
+		<Battle slot="Cape" item="chain_armor_reinforcements" />
+		<Battle slot="Gloves" item="common_bracers" />
+		<Battle slot="Leg" item="riverlands_boots" />
+		<Civilian slot="Leg" item="riverlands_boots" />
+	</Companion>
+	<Companion id="ce_lorcan" price="5000" rot_culture="stormlands">
+		<Battle slot="Head" item="stormlands_helmet" />
+		<Battle slot="Body" item="stormlands_armor" />
+		<Battle slot="Cape" item="stormlands_shoulders2" />
+		<Battle slot="Gloves" item="common_bracers" />
+		<Battle slot="Leg" item="baratheon_boots" />
+		<Civilian slot="Body" item="stormlands_garb" />
+		<Civilian slot="Leg" item="baratheon_boots" />
+	</Companion>
+	<Companion id="ce_halvard" price="6000" rot_culture="battania">
+		<Battle slot="Body" item="stark_knight_armor" />
+		<Battle slot="Gloves" item="stark_knight_gauntlets" />
+		<Battle slot="Leg" item="stark_knight_greaves" />
+		<Civilian slot="Leg" item="mormont_boots" />
+	</Companion>
+	<Companion id="ce_osmund" price="8000" rot_culture="crownlands">
+		<Battle slot="Head" item="knight_helmet1" />
+		<Battle slot="Body" item="knight_armor2" />
+		<Battle slot="Cape" item="knight_shoulders" />
+		<Battle slot="Gloves" item="kingsguard_gloves" />
+		<Battle slot="Leg" item="knight_plate_boots" />
+		<Civilian slot="Body" item="andal_noble_clothes12" />
+		<Civilian slot="Leg" item="andal_noble_boots2" />
+	</Companion>
+	<Companion id="ce_rowena" price="6500" rot_culture="reach">
+		<Battle slot="Head" item="ashford_helmet" />
+		<Battle slot="Body" item="ashford_armor1" />
+		<Battle slot="Cape" item="ashford_shoulders" />
+		<Battle slot="Gloves" item="tyrell_bracers" />
+		<Battle slot="Leg" item="ashford_boots" />
+		<Battle slot="HorseHarness" item="padded_horse_armor9" />
+		<Civilian slot="Leg" item="ashford_boots" />
+	</Companion>
+	<Companion id="ce_oswin" price="3000" rot_culture="qohorik">
+		<Battle slot="Body" item="common_armor" />
+		<Battle slot="Leg" item="common_boots" />
+	</Companion>
+</CompanionLoadouts>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemModifiers>
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_companion"
+		id="ce_well_used"
+		name="{=ce_well_used}Well-Used {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		price_factor="0.1" />
+</ItemModifiers>

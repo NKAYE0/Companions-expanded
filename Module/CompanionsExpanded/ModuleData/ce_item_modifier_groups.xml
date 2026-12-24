@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemModifierGroups>
+	<ItemModifierGroup
+		id="ce_companion"
+		no_modifier_loot_score="1"
+		no_modifier_production_score="1" />
+</ItemModifierGroups>

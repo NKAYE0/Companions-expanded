@@ -1,0 +1,141 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Xml;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.Core;
+using TaleWorlds.ModuleManager;
+using TaleWorlds.ObjectSystem;
+
+namespace CompanionsExpanded
+{
+    // Settings for one companion, read from companion_loadouts.xml.
+    internal class CompanionLoadout
+    {
+        public string Id;
+        public int Price;
+        public string RotCulture;
+        public string PartnerId;
+        public string SkipWithModule;
+        public readonly Dictionary<EquipmentIndex, string> RotBattle = new Dictionary<EquipmentIndex, string>();
+        public readonly Dictionary<EquipmentIndex, string> RotCivilian = new Dictionary<EquipmentIndex, string>();
+
+        public CharacterObject Template => MBObjectManager.Instance.GetObject<CharacterObject>(Id);
+    }
+
+    internal static class CompanionLoadouts
+    {
+        private const string ModuleId = "CompanionsExpanded";
+        private const string OwnItemPrefix = "ce_";
+
+        private static readonly Dictionary<string, CompanionLoadout> ById = new Dictionary<string, CompanionLoadout>();
+
+        public static bool IsRotActive { get; private set; }
+
+        public static IEnumerable<CompanionLoadout> All => ById.Values;
+
+        // Reads the settings file.
+        public static void Load()
+        {
+            ById.Clear();
+            IsRotActive = ModuleHelper.IsModuleActive("ROT-Content");
+            try
+            {
+                XmlDocument document = new XmlDocument();
+                document.Load(Path.Combine(ModuleHelper.GetModuleFullPath(ModuleId), "ModuleData", "companion_loadouts.xml"));
+                foreach (XmlElement node in document.SelectNodes("/CompanionLoadouts/Companion"))
+                {
+                    CompanionLoadout loadout = new CompanionLoadout
+                    {
+                        Id = node.GetAttribute("id"),
+                        Price = int.Parse(node.GetAttribute("price")),
+                        RotCulture = node.GetAttribute("rot_culture"),
+                        PartnerId = node.GetAttribute("partner"),
+                        SkipWithModule = node.GetAttribute("skip_with_module")
+                    };
+                    ReadSlots(node, "Battle", loadout.RotBattle);
+                    ReadSlots(node, "Civilian", loadout.RotCivilian);
+                    ById[loadout.Id] = loadout;
+                }
+            }
+            catch (Exception e)
+            {
+                SubModule.Log("could not read companion_loadouts.xml: " + e);
+            }
+        }
+
+        private static void ReadSlots(XmlElement node, string name, Dictionary<EquipmentIndex, string> target)
+        {
+            foreach (XmlElement slot in node.SelectNodes(name))
+            {
+                string slotName = slot.GetAttribute("slot").Replace("Item", "Weapon");
+                if (Enum.TryParse(slotName, out EquipmentIndex index))
+                    target[index] = slot.GetAttribute("item");
+            }
+        }
+
+        // Finds the settings for a hero, or null if the hero is not from this mod.
+        public static CompanionLoadout Find(Hero hero)
+        {
+            string id = hero?.Template?.StringId;
+            return id != null && ById.TryGetValue(id, out CompanionLoadout loadout) ? loadout : null;
+        }
+
+        // Finds the living hero made from a companion entry.
+        public static Hero FindHero(string companionId)
+        {
+            if (string.IsNullOrEmpty(companionId))
+                return null;
+            foreach (Hero hero in Hero.AllAliveHeroes)
+            {
+                if (hero.Template?.StringId == companionId)
+                    return hero;
+            }
+            return null;
+        }
+
+        // Finds a partner who can still be hired together with this hero.
+        public static Hero FindHireablePartner(Hero hero)
+        {
+            Hero partner = FindHero(Find(hero)?.PartnerId);
+            return partner != null && IsHireable(partner) ? partner : null;
+        }
+
+        public static bool IsHireable(Hero hero)
+        {
+            return hero.IsActive && hero.IsWanderer && hero.CompanionOf == null && hero.PartyBelongedTo == null && !hero.IsPrisoner;
+        }
+
+        // Swaps in Realm of Thrones gear where it exists and lowers the resale value of ordinary gear.
+        public static void PrepareEquipment()
+        {
+            ItemModifier wellUsed = MBObjectManager.Instance.GetObject<ItemModifier>("ce_well_used");
+            foreach (CompanionLoadout loadout in All)
+            {
+                CharacterObject template = loadout.Template;
+                if (template == null)
+                    continue;
+                PrepareSet(template.FirstBattleEquipment, loadout.RotBattle, wellUsed);
+                PrepareSet(template.FirstCivilianEquipment, loadout.RotCivilian, wellUsed);
+            }
+        }
+
+        private static void PrepareSet(Equipment equipment, Dictionary<EquipmentIndex, string> rotItems, ItemModifier wellUsed)
+        {
+            if (equipment == null)
+                return;
+
+            for (EquipmentIndex index = EquipmentIndex.WeaponItemBeginSlot; index < EquipmentIndex.NumEquipmentSetSlots; index++)
+            {
+                ItemObject item = equipment[index].Item;
+                if (IsRotActive && rotItems.TryGetValue(index, out string rotItemId))
+                    item = MBObjectManager.Instance.GetObject<ItemObject>(rotItemId) ?? item;
+                if (item == null)
+                    continue;
+
+                bool isOwnItem = item.StringId.StartsWith(OwnItemPrefix, StringComparison.Ordinal);
+                equipment[index] = new EquipmentElement(item, isOwnItem ? null : wellUsed);
+            }
+        }
+    }
+}
