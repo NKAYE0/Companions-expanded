@@ -41,6 +41,28 @@ namespace CompanionsExpanded
         {
             if (!_checkedThisSession)
                 SpawnMissingCompanions();
+            RemoveDisabledCompanions();
+        }
+
+        // Takes switched-off companions out of the taverns. Anyone already hired stays.
+        private void RemoveDisabledCompanions()
+        {
+            foreach (CompanionLoadout loadout in CompanionLoadouts.All.Where(l => !l.IsEnabled))
+            {
+                Hero hero = CompanionLoadouts.FindHero(loadout.Id);
+                if (hero == null || !CompanionLoadouts.IsHireable(hero) || hero.CurrentSettlement == null || hero.CurrentSettlement == Hero.MainHero.CurrentSettlement)
+                    continue;
+                try
+                {
+                    KillCharacterAction.ApplyByRemove(hero, false, true);
+                    // Forgetting them lets them appear again if they are switched back on.
+                    _spawnedIds = string.Join(";", _spawnedIds.Split(';').Where(id => id != loadout.Id));
+                }
+                catch (Exception e)
+                {
+                    SubModule.Log("could not remove " + loadout.Id + ": " + e);
+                }
+            }
         }
 
         // Creates every companion who has not appeared in this campaign yet.
@@ -54,7 +76,7 @@ namespace CompanionsExpanded
             int added = 0;
             foreach (CompanionLoadout loadout in CompanionLoadouts.All)
             {
-                if (spawned.Contains(loadout.Id))
+                if (!loadout.IsEnabled || spawned.Contains(loadout.Id))
                     continue;
                 try
                 {
@@ -88,10 +110,7 @@ namespace CompanionsExpanded
                 return false;
             }
 
-            CultureObject culture = null;
-            if (CompanionLoadouts.IsRotActive && !string.IsNullOrEmpty(loadout.RotCulture))
-                culture = MBObjectManager.Instance.GetObject<CultureObject>(loadout.RotCulture);
-            culture = culture ?? template.Culture;
+            CultureObject culture = CompanionLoadouts.GetCulture(loadout);
 
             Settlement home = CompanionLoadouts.FindHero(loadout.PartnerId)?.CurrentSettlement ?? ChooseTown(culture);
             if (home == null)

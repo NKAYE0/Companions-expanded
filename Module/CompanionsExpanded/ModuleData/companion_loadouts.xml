@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- price, price with Realm of Thrones, optional partner and Realm of Thrones gear for each companion -->
+<!-- price, price with Realm of Thrones, optional partner and Realm of Thrones gear for each companion. enabled="false" keeps a companion out of the game. -->
 <CompanionLoadouts>
-	<Companion id="ce_strider" price="95000" rot_price="245000" rot_culture="nightswatch">
+	<Companion id="ce_strider" price="95000" rot_price="245000" rot_culture="battania">
 		<Battle slot="Item0" item="ce_reforged_blade_rot" />
-		<Battle slot="Item2" item="ravens_teeth_arrows" />
-		<Battle slot="Item3" item="ravens_teeth_arrows" />
 		<Battle slot="Head" item="ranger_hood" />
-		<Battle slot="Body" item="ranger_armor" />
-		<Battle slot="Cape" item="ranger_shoulders" />
-		<Battle slot="Leg" item="ranger_boots" />
+		<Battle slot="Body" item="nightswatch_garb" />
 		<Civilian slot="Leg" item="ranger_boots" />
 	</Companion>
 	<Companion id="ce_dunstan" price="9000" rot_price="52000" rot_culture="crownlands">
@@ -58,7 +54,7 @@
 		<Battle slot="Leg" item="pirate_boots" />
 		<Civilian slot="Body" item="tyroshi_garb" />
 	</Companion>
-	<Companion id="ce_aldric" price="6500" rot_price="48000" rot_culture="reach">
+	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />
 		<Battle slot="Body" item="ashford_armor3" />
 		<Battle slot="Cape" item="ashford_shoulders2" />
@@ -67,7 +63,7 @@
 		<Civilian slot="Body" item="andal_noble_clothes4" />
 		<Civilian slot="Leg" item="andal_noble_boots2" />
 	</Companion>
-	<Companion id="ce_corwin" price="7000" rot_price="49000" rot_culture="vale">
+	<Companion id="ce_corwin" enabled="false" price="7000" rot_price="49000" rot_culture="vale">
 		<Battle slot="Head" item="houndskull" />
 		<Battle slot="Body" item="vale_knight_armor2" />
 		<Battle slot="Cape" item="vale_knight_cape2" />
@@ -77,7 +73,7 @@
 		<Civilian slot="Body" item="andal_noble_clothes3" />
 		<Civilian slot="Leg" item="andal_noble_boots2" />
 	</Companion>
-	<Companion id="ce_brannoc" price="6500" rot_price="48000" rot_culture="stormlands">
+	<Companion id="ce_brannoc" enabled="false" price="6500" rot_price="48000" rot_culture="stormlands">
 		<Battle slot="Head" item="realm_knight_helmet2" />
 		<Battle slot="Body" item="stormlands_plate" />
 		<Battle slot="Cape" item="stormlands_gorget" />
@@ -85,7 +81,7 @@
 		<Battle slot="Leg" item="knight_plate_boots" />
 		<Civilian slot="Body" item="stormlands_garb" />
 	</Companion>
-	<Companion id="ce_isolde" price="6500" rot_price="30000" rot_culture="river">
+	<Companion id="ce_isolde" enabled="false" price="6500" rot_price="30000" rot_culture="river">
 		<Battle slot="Head" item="vale_knight_helmet2" />
 		<Battle slot="Body" item="scale_armor_long_tabbard" />
 		<Battle slot="Cape" item="tabard_gorget" />
@@ -93,7 +89,7 @@
 		<Battle slot="Leg" item="common_boots" />
 		<Civilian slot="Leg" item="common_boots" />
 	</Companion>
-	<Companion id="ce_edric" price="5500" rot_price="32000" rot_culture="vlandia">
+	<Companion id="ce_edric" enabled="false" price="5500" rot_price="32000" rot_culture="vlandia">
 		<Battle slot="Head" item="common_kettle" />
 		<Battle slot="Body" item="chain_armor_short_tabbard" />
 		<Battle slot="Cape" item="tabard_pauldrons4" />
@@ -101,7 +97,7 @@
 		<Battle slot="Leg" item="archer_boots" />
 		<Civilian slot="Leg" item="archer_boots" />
 	</Companion>
-	<Companion id="ce_tobin" price="4500" rot_price="25500" rot_culture="river">
+	<Companion id="ce_tobin" enabled="false" price="4500" rot_price="25500" rot_culture="river">
 		<Battle slot="Head" item="common_kettle" />
 		<Battle slot="Body" item="chainmail" />
 		<Battle slot="Cape" item="chain_armor_reinforcements" />
@@ -109,7 +105,7 @@
 		<Battle slot="Leg" item="riverlands_boots" />
 		<Civilian slot="Leg" item="riverlands_boots" />
 	</Companion>
-	<Companion id="ce_lorcan" price="5000" rot_price="21000" rot_culture="stormlands">
+	<Companion id="ce_lorcan" enabled="false" price="5000" rot_price="21000" rot_culture="stormlands">
 		<Battle slot="Head" item="stormlands_helmet" />
 		<Battle slot="Body" item="stormlands_armor" />
 		<Battle slot="Cape" item="stormlands_shoulders2" />
@@ -118,13 +114,13 @@
 		<Civilian slot="Body" item="stormlands_garb" />
 		<Civilian slot="Leg" item="baratheon_boots" />
 	</Companion>
-	<Companion id="ce_halvard" price="6000" rot_price="48500" rot_culture="battania">
+	<Companion id="ce_halvard" enabled="false" price="6000" rot_price="48500" rot_culture="battania">
 		<Battle slot="Body" item="stark_knight_armor" />
 		<Battle slot="Gloves" item="stark_knight_gauntlets" />
 		<Battle slot="Leg" item="stark_knight_greaves" />
 		<Civilian slot="Leg" item="mormont_boots" />
 	</Companion>
-	<Companion id="ce_osmund" price="8000" rot_price="38000" rot_culture="crownlands">
+	<Companion id="ce_osmund" enabled="false" price="8000" rot_price="38000" rot_culture="crownlands">
 		<Battle slot="Head" item="knight_helmet1" />
 		<Battle slot="Body" item="knight_armor2" />
 		<Battle slot="Cape" item="knight_shoulders" />
@@ -133,7 +129,7 @@
 		<Civilian slot="Body" item="andal_noble_clothes12" />
 		<Civilian slot="Leg" item="andal_noble_boots2" />
 	</Companion>
-	<Companion id="ce_rowena" price="6500" rot_price="20000" rot_culture="reach">
+	<Companion id="ce_rowena" enabled="false" price="6500" rot_price="20000" rot_culture="reach">
 		<Battle slot="Head" item="ashford_helmet" />
 		<Battle slot="Body" item="ashford_armor1" />
 		<Battle slot="Cape" item="ashford_shoulders" />
@@ -142,7 +138,7 @@
 		<Battle slot="HorseHarness" item="padded_horse_armor9" />
 		<Civilian slot="Leg" item="ashford_boots" />
 	</Companion>
-	<Companion id="ce_oswin" price="3000" rot_price="13500" rot_culture="qohorik">
+	<Companion id="ce_oswin" enabled="false" price="3000" rot_price="13500" rot_culture="qohorik">
 		<Battle slot="Body" item="common_armor" />
 		<Battle slot="Leg" item="common_boots" />
 	</Companion>

@@ -16,6 +16,7 @@ namespace CompanionsExpanded
         public int Price;
         public string RotCulture;
         public string PartnerId;
+        public bool IsEnabled;
         public readonly Dictionary<EquipmentIndex, string> RotBattle = new Dictionary<EquipmentIndex, string>();
         public readonly Dictionary<EquipmentIndex, string> RotCivilian = new Dictionary<EquipmentIndex, string>();
 
@@ -26,6 +27,7 @@ namespace CompanionsExpanded
     {
         private const string ModuleId = "CompanionsExpanded";
         private const string OwnItemPrefix = "ce_";
+        private const string EmptySlot = "none";
 
         private static readonly Dictionary<string, CompanionLoadout> ById = new Dictionary<string, CompanionLoadout>();
 
@@ -49,7 +51,8 @@ namespace CompanionsExpanded
                         Id = node.GetAttribute("id"),
                         Price = int.Parse(node.GetAttribute("price")),
                         RotCulture = node.GetAttribute("rot_culture"),
-                        PartnerId = node.GetAttribute("partner")
+                        PartnerId = node.GetAttribute("partner"),
+                        IsEnabled = node.GetAttribute("enabled") != "false"
                     };
                     // Realm of Thrones companions cost far more, so prices are raised to match.
                     if (IsRotActive && int.TryParse(node.GetAttribute("rot_price"), out int rotPrice))
@@ -73,6 +76,15 @@ namespace CompanionsExpanded
                 if (Enum.TryParse(slotName, out EquipmentIndex index))
                     target[index] = slot.GetAttribute("item");
             }
+        }
+
+        // Gives the companion's home culture, which can differ with Realm of Thrones.
+        public static CultureObject GetCulture(CompanionLoadout loadout)
+        {
+            CultureObject culture = null;
+            if (IsRotActive && !string.IsNullOrEmpty(loadout.RotCulture))
+                culture = MBObjectManager.Instance.GetObject<CultureObject>(loadout.RotCulture);
+            return culture ?? loadout.Template.Culture;
         }
 
         // Finds the settings for a hero, or null if the hero is not from this mod.
@@ -136,7 +148,13 @@ namespace CompanionsExpanded
             for (EquipmentIndex index = EquipmentIndex.WeaponItemBeginSlot; index < EquipmentIndex.NumEquipmentSetSlots; index++)
             {
                 ItemObject item = equipment[index].Item;
-                if (IsRotActive && rotItems.TryGetValue(index, out string rotItemId))
+                string rotItemId = null;
+                if (IsRotActive && rotItems.TryGetValue(index, out rotItemId) && rotItemId == EmptySlot)
+                {
+                    equipment[index] = EquipmentElement.Invalid;
+                    continue;
+                }
+                if (rotItemId != null)
                     item = MBObjectManager.Instance.GetObject<ItemObject>(rotItemId) ?? item;
                 if (item == null)
                     continue;

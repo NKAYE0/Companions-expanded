@@ -41,7 +41,15 @@ namespace CompanionsExpanded
             CompanionLoadouts.Load();
             starter.AddBehavior(new CompanionSpawnBehavior());
             starter.AddBehavior(new CompanionPairBehavior());
+            starter.AddBehavior(new CompanionStoryBehavior());
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
+        }
+
+        // Runs every frame.
+        protected override void OnApplicationTick(float dt)
+        {
+            base.OnApplicationTick(dt);
+            CompanionTool.Tick();
         }
 
         // Writes a line to the game's log file.

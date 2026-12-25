@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <strings>
 	<!-- Strider -->
-	<string id="prebackstory.ce_strider" text="{=ce_strider_pre}You have been watching my corner for some time. Sit, then. It is safer than standing where the whole room can count your purse." />
-	<string id="backstory_a.ce_strider" text="{=ce_strider_a}They call me Strider here. It is not a kind name, but it is an honest one. I walk the empty places, and I see to it that some of what lives there does not walk back out." />
-	<string id="backstory_b.ce_strider" text="{=ce_strider_b}The folk in these warm rooms sleep soundly and think ill of me in the morning. I would not have it otherwise. That they can afford to is the whole point of the work." />
-	<string id="backstory_c.ce_strider" text="{=ce_strider_c}The sword you keep glancing at was broken long ago, in better hands than mine. I had it made whole again. There is a duty that comes with it, and I have been a long while in taking it up." />
+	<string id="prebackstory.ce_strider" text="{=ce_strider_pre}You have been watching my corner for some time. Come, sit with me." />
+	<string id="backstory_a.ce_strider" text="{=ce_strider_a}They call me Strider here. It is not a kind name, but it is an honest one." />
+	<string id="backstory_b.ce_strider" text="" />
+	<string id="backstory_c.ce_strider" text="{=ce_strider_c}The sword you keep glancing at was broken long ago, I had it made whole again. There is a duty that comes with it, and I have been a long while in taking it up." />
 	<string id="response_1.ce_strider" text="{=ce_strider_r1}I would be glad to have a man of honor beside me." />
 	<string id="response_2.ce_strider" text="{=ce_strider_r2}You talk like a lord and dress like a poacher. Which is it?" />
+	<string id="ce_answer_1.ce_strider" text="{=ce_strider_d1}And i would be glad to fight for an honourable cause, and for fair pay." />
 	<string id="backstory_d.ce_strider" text="{=ce_strider_d}I have been both, and trusted more often as the poacher. My service is not cheap, for others rely upon that coin. But once I give my word to guard you, I do not take it back." />
-	<string id="ce_bio.ce_strider" text="{=ce_strider_bio}A weather-beaten ranger who gives no other name. He has walked the wilds for longer than his face admits, keeps every promise he makes, and carries a sword that was broken once and mended." />
+	<string id="ce_bio.ce_strider" text="{=ce_strider_bio}A weather-beaten ranger who gives no other name. He has walked the wilds for longer than his face admits, keeps every promise he makes, and carries a remarkable sword." />
 	<!-- Ser Dunstan the Tall -->
 	<string id="prebackstory.ce_dunstan" text="{=ce_dunstan_pre}Mind your head on that beam. I never do." />
 	<string id="backstory_a.ce_dunstan" text="{=ce_dunstan_a}I am a hedge knight, if it please you. That means I sleep under hedges. I squired for an old man who had a good heart and a bad cough, and when the cough won I dug his grave myself." />

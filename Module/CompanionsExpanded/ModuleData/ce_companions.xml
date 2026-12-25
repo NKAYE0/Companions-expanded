@@ -4,7 +4,7 @@
 		id="ce_strider"
 		name="{=ce_name_strider}Strider"
 		voice="softspoken"
-		age="42"
+		age="43"
 		level="30"
 		default_group="Ranged"
 		is_template="false"
@@ -12,8 +12,8 @@
 		culture="Culture.battania"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="42" weight="0.45" build="0.6" key="0005000D000013841D61091C75439996538775CE780133A738967B5982154B12047CA04607449413000000000000000000000000000000000000000003605100" />
-			<BodyPropertiesMax version="4" age="42" weight="0.45" build="0.6" key="0005000D000013841D61091C75439996538775CE780133A738967B5982154B12047CA04607449413000000000000000000000000000000000000000003605100" />
+			<BodyProperties version="4" age="43" weight="0.45" build="0.6" key="0005000D000013841D61091C75439996538775CE780133A738967B5982154B12047CA04607449413000000000000000000000000000000000000000003605100" />
+			<BodyPropertiesMax version="4" age="43" weight="0.45" build="0.6" key="0005000D000013841D61091C75439996538775CE780133A738967B5982154B12047CA04607449413000000000000000000000000000000000000000003605100" />
 		</face>
 		<Traits>
 			<Trait id="Honor" value="2" />
@@ -27,27 +27,23 @@
 			<skill id="TwoHanded" value="300" />
 			<skill id="Polearm" value="200" />
 			<skill id="Bow" value="290" />
-			<skill id="Athletics" value="290" />
+			<skill id="Throwing" value="120" />
 			<skill id="Riding" value="220" />
+			<skill id="Athletics" value="290" />
 			<skill id="Scouting" value="300" />
 			<skill id="Tactics" value="230" />
+			<skill id="Charm" value="170" />
 			<skill id="Leadership" value="250" />
 			<skill id="Medicine" value="230" />
-			<skill id="Charm" value="170" />
-			<skill id="Throwing" value="120" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_reforged_blade" />
-				<equipment slot="Item1" id="Item.ce_rangers_yew" />
-				<equipment slot="Item2" id="Item.bodkin_arrows_a" />
-				<equipment slot="Item3" id="Item.bodkin_arrows_a" />
 				<equipment slot="Body" id="Item.ranger_mail" />
-				<equipment slot="Cape" id="Item.battania_woodland_cloak" />
-				<equipment slot="Gloves" id="Item.strapped_leather_bracers" />
-				<equipment slot="Leg" id="Item.battania_warlord_boots" />
+				<equipment slot="Cape" id="Item.wrapped_scarf" />
+				<equipment slot="Leg" id="Item.rough_tied_boots" />
 				<equipment slot="Horse" id="Item.noble_horse_battania" />
-				<equipment slot="HorseHarness" id="Item.battania_horse_harness" />
+				<equipment slot="HorseHarness" id="Item.bandit_saddle_steppe" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.battania_sword_2_t3" />

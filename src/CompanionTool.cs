@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Xml.Linq;
+using Helpers;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Actions;
+using TaleWorlds.CampaignSystem.GameState;
+using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.Core;
+using TaleWorlds.Core.ImageIdentifiers;
+using TaleWorlds.Engine;
+using TaleWorlds.InputSystem;
+using TaleWorlds.Library;
+using TaleWorlds.Localization;
+
+namespace CompanionsExpanded
+{
+    // A cheat mode menu for setting up the companions. Opens with Ctrl+O on the campaign map.
+    internal static class CompanionTool
+    {
+        private const string ExportFile = "companions_expanded_export.xml";
+
+        private static readonly Dictionary<EquipmentIndex, string> SlotNames = new Dictionary<EquipmentIndex, string>
+        {
+            { EquipmentIndex.Weapon0, "Item0" }, { EquipmentIndex.Weapon1, "Item1" }, { EquipmentIndex.Weapon2, "Item2" }, { EquipmentIndex.Weapon3, "Item3" },
+            { EquipmentIndex.Head, "Head" }, { EquipmentIndex.Body, "Body" }, { EquipmentIndex.Cape, "Cape" }, { EquipmentIndex.Gloves, "Gloves" },
+            { EquipmentIndex.Leg, "Leg" }, { EquipmentIndex.Horse, "Horse" }, { EquipmentIndex.HorseHarness, "HorseHarness" }
+        };
+
+        // Runs on the next frame, once the last pop-up has closed.
+        private static Action _next;
+
+        // Watches for the shortcut key.
+        public static void Tick()
+        {
+            if (Campaign.Current == null || Game.Current == null || !Game.Current.CheatMode || !(Game.Current.GameStateManager?.ActiveState is MapState))
+            {
+                _next = null;
+                return;
+            }
+
+            try
+            {
+                if (_next != null)
+                {
+                    Action action = _next;
+                    _next = null;
+                    action();
+                }
+                else if (Input.IsKeyPressed(InputKey.O) && (Input.IsKeyDown(InputKey.LeftControl) || Input.IsKeyDown(InputKey.RightControl)) && CanOpen())
+                {
+                    ShowMenu();
+                }
+            }
+            catch (Exception e)
+            {
+                SubModule.Log("companion tool failed: " + e);
+                if (LoadingWindow.IsLoadingWindowActive)
+                    LoadingWindow.DisableGlobalLoadingWindow();
+                Say(new TextObject("{=ce_tool_failed}The companion tool hit a problem. The details are in the game's log file."), false);
+            }
+        }
+
+        private static bool CanOpen()
+        {
+            return !InformationManager.IsAnyInquiryActive() && !Campaign.Current.ConversationManager.IsConversationInProgress
+                && MobileParty.MainParty != null && MobileParty.MainParty.MapEvent == null && Hero.MainHero.IsActive;
+        }
+
+        private static void ShowMenu()
+        {
+            List<InquiryElement> options = new List<InquiryElement>
+            {
+                Option(HireEveryone, "{=ce_tool_hire}Bring every companion to my party, free"),
+                Option(PickLooks, "{=ce_tool_looks}Change a companion's looks"),
+                Option(Export, "{=ce_tool_export}Send gear and looks to the review page"),
+                Option(PickReset, "{=ce_tool_reset}Put companions back to their mod defaults")
+            };
+            Ask("{=ce_tool_title}Companion setup", "{=ce_tool_text}To change gear, close this and use your inventory screen. In cheat mode it lists every item in the game.",
+                options, 1, picked => ((Action)picked[0].Identifier)());
+        }
+
+        // Adds everyone who has not been hired yet, wherever they are.
+        private static void HireEveryone()
+        {
+            if (MobileParty.MainParty.CurrentSettlement != null)
+            {
+                Say(new TextObject("{=ce_tool_leave}Leave this settlement first, then try again."), false);
+                return;
+            }
+
+            int added = 0;
+            foreach (CompanionLoadout loadout in CompanionLoadouts.All.ToList())
+            {
+                Hero hero = CompanionLoadouts.FindHero(loadout.Id);
+                if (!loadout.IsEnabled || hero == null || !CompanionLoadouts.IsHireable(hero))
+                    continue;
+                if (hero.CurrentSettlement != null)
+                    LeaveSettlementAction.ApplyForCharacterOnly(hero);
+                AddCompanionAction.Apply(Clan.PlayerClan, hero);
+                // A pair joins together, so the partner may already be in the party.
+                if (hero.PartyBelongedTo == null)
+                    AddHeroToPartyAction.Apply(hero, MobileParty.MainParty);
+                added++;
+            }
+            Say(new TextObject("{=ce_tool_hired}{COUNT} companions joined your party.").SetTextVariable("COUNT", added), true);
+        }
+
+        private static void PickLooks()
+        {
+            AskForCompanions("{=ce_tool_looks_title}Whose looks do you want to change?", "{=ce_tool_looks_text}The face editor opens next.", 1, heroes =>
+            {
+                Game.Current.GameStateManager.PushState(Game.Current.GameStateManager.CreateState<CompanionLooksState>(heroes[0]));
+            });
+        }
+
+        private static void PickReset()
+        {
+            AskForCompanions("{=ce_tool_reset_title}Who should go back to their defaults?", "{=ce_tool_reset_text}The gear they are wearing now is replaced and lost.", 0, heroes =>
+            {
+                foreach (Hero hero in heroes)
+                    ResetToDefaults(hero);
+                Say(new TextObject("{=ce_tool_was_reset}{COUNT} companions are back to their mod defaults.").SetTextVariable("COUNT", heroes.Count), true);
+            });
+        }
+
+        private static void ResetToDefaults(Hero hero)
+        {
+            CompanionLoadout loadout = CompanionLoadouts.Find(hero);
+            CharacterObject template = loadout.Template;
+            EquipmentHelper.AssignHeroEquipmentFromEquipment(hero, template.FirstBattleEquipment);
+            EquipmentHelper.AssignHeroEquipmentFromEquipment(hero, template.FirstCivilianEquipment);
+
+            BodyProperties body = template.GetBodyPropertiesMin();
+            hero.StaticBodyProperties = body.StaticProperties;
+            hero.Weight = body.Weight;
+            hero.Build = body.Build;
+            hero.Culture = CompanionLoadouts.GetCulture(loadout);
+        }
+
+        // Writes the gear and looks of every hired companion to a file the review page reads.
+        private static void Export()
+        {
+            List<Hero> heroes = HiredCompanions();
+            XElement root = new XElement("CompanionExport", new XAttribute("rot", CompanionLoadouts.IsRotActive));
+            foreach (Hero hero in heroes)
+            {
+                root.Add(new XElement("Companion",
+                    new XAttribute("id", CompanionLoadouts.Find(hero).Id),
+                    new XAttribute("age", (int)hero.Age),
+                    new XAttribute("weight", hero.Weight.ToString("0.####", CultureInfo.InvariantCulture)),
+                    new XAttribute("build", hero.Build.ToString("0.####", CultureInfo.InvariantCulture)),
+                    new XElement("Face", hero.BodyProperties.ToString()),
+                    DescribeGear("Battle", hero.BattleEquipment),
+                    DescribeGear("Civilian", hero.CivilianEquipment)));
+            }
+
+            PlatformFilePath path = new PlatformFilePath(EngineFilePaths.ConfigsPath, ExportFile);
+            if (heroes.Count == 0)
+                Say(new TextObject("{=ce_tool_nobody}None of this mod's companions are in your clan yet."), false);
+            else if (FileHelper.SaveFileString(path, root.ToString()) == SaveResult.Success)
+                Say(new TextObject("{=ce_tool_exported}Saved {COUNT} companions. Open the review page and choose \"Bring in from game\".").SetTextVariable("COUNT", heroes.Count), true);
+            else
+                Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
+        }
+
+        private static IEnumerable<XElement> DescribeGear(string name, Equipment equipment)
+        {
+            foreach (KeyValuePair<EquipmentIndex, string> slot in SlotNames)
+            {
+                ItemObject item = equipment[slot.Key].Item;
+                if (item != null)
+                    yield return new XElement(name, new XAttribute("slot", slot.Value), new XAttribute("item", item.StringId), new XAttribute("name", item.Name.ToString()));
+            }
+        }
+
+        private static List<Hero> HiredCompanions()
+        {
+            return CompanionLoadouts.All.Where(l => l.IsEnabled).Select(l => CompanionLoadouts.FindHero(l.Id)).Where(h => h != null && h.CompanionOf == Clan.PlayerClan).ToList();
+        }
+
+        private static void AskForCompanions(string title, string text, int limit, Action<List<Hero>> done)
+        {
+            List<Hero> heroes = HiredCompanions();
+            if (heroes.Count == 0)
+            {
+                Say(new TextObject("{=ce_tool_nobody}None of this mod's companions are in your clan yet."), false);
+                return;
+            }
+            List<InquiryElement> options = heroes.Select(h => new InquiryElement(h, h.Name.ToString(), new CharacterImageIdentifier(CharacterCode.CreateFrom(h.CharacterObject)))).ToList();
+            Ask(title, text, options, limit == 0 ? options.Count : limit, picked => done(picked.Select(p => (Hero)p.Identifier).ToList()));
+        }
+
+        private static InquiryElement Option(Action action, string text)
+        {
+            return new InquiryElement(action, new TextObject(text).ToString(), null);
+        }
+
+        private static void Ask(string title, string text, List<InquiryElement> options, int limit, Action<List<InquiryElement>> done)
+        {
+            MBInformationManager.ShowMultiSelectionInquiry(new MultiSelectionInquiryData(new TextObject(title).ToString(), new TextObject(text).ToString(), options, true, 1, limit,
+                GameTexts.FindText("str_done").ToString(), GameTexts.FindText("str_cancel").ToString(),
+                picked =>
+                {
+                    if (picked != null && picked.Count > 0)
+                        _next = () => done(picked);
+                }, null), true);
+        }
+
+        private static void Say(TextObject message, bool good)
+        {
+            InformationManager.DisplayMessage(new InformationMessage(message.ToString(), good ? Colors.Green : Colors.Red));
+        }
+    }
+}
