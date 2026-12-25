@@ -137,6 +137,8 @@ namespace CompanionsExpanded
             hero.StaticBodyProperties = body.StaticProperties;
             hero.Weight = body.Weight;
             hero.Build = body.Build;
+            if ((int)template.Age != (int)hero.Age)
+                hero.SetBirthDay(CampaignTime.YearsFromNow(-((int)template.Age + 0.1f)));
             hero.Culture = CompanionLoadouts.GetCulture(loadout);
         }
 
