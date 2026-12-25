@@ -495,4 +495,48 @@
 			HeldInOffHand="true"
 			ForceAttachOffHandSecondaryItemBone="true" />
 	</Item>
+	<Item
+		id="ce_anne_hat"
+		name="{=ce_anne_hat}Bonny's Hat"
+		value="1800"
+		is_merchandise="false"
+		mesh="ce_anne_hat"
+		culture="Culture.vlandia"
+		weight="0.4"
+		appearance="1"
+		Type="HeadArmor">
+		<ItemComponent>
+			<Armor
+				head_armor="14"
+				has_gender_variations="false"
+				hair_cover_type="type1"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_anne_coat"
+		name="{=ce_anne_coat}Bonny's Longcoat"
+		value="9500"
+		is_merchandise="false"
+		mesh="ce_anne_coat"
+		culture="Culture.vlandia"
+		subtype="body_armor"
+		weight="9"
+		appearance="1"
+		Type="BodyArmor">
+		<ItemComponent>
+			<Armor
+				body_armor="42"
+				leg_armor="14"
+				arm_armor="24"
+				has_gender_variations="false"
+				covers_body="true"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true"
+			UseTeamColor="false" />
+	</Item>
 </Items>

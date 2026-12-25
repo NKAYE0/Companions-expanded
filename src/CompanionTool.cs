@@ -91,7 +91,7 @@ namespace CompanionsExpanded
                 return;
             }
 
-            int added = 0;
+            int before = Clan.PlayerClan.Companions.Count;
             foreach (CompanionLoadout loadout in CompanionLoadouts.All.ToList())
             {
                 Hero hero = CompanionLoadouts.FindHero(loadout.Id);
@@ -103,9 +103,8 @@ namespace CompanionsExpanded
                 // A pair joins together, so the partner may already be in the party.
                 if (hero.PartyBelongedTo == null)
                     AddHeroToPartyAction.Apply(hero, MobileParty.MainParty);
-                added++;
             }
-            Say(new TextObject("{=ce_tool_hired}{COUNT} companions joined your party.").SetTextVariable("COUNT", added), true);
+            Say(new TextObject("{=ce_tool_hired}{COUNT} companions joined your party.").SetTextVariable("COUNT", Clan.PlayerClan.Companions.Count - before), true);
         }
 
         private static void PickLooks()

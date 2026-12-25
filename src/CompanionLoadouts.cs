@@ -17,6 +17,7 @@ namespace CompanionsExpanded
         public string RotCulture;
         public string PartnerId;
         public bool IsEnabled;
+        public bool JoinsWithPartner;
         public readonly Dictionary<EquipmentIndex, string> RotBattle = new Dictionary<EquipmentIndex, string>();
         public readonly Dictionary<EquipmentIndex, string> RotCivilian = new Dictionary<EquipmentIndex, string>();
 
@@ -52,7 +53,8 @@ namespace CompanionsExpanded
                         Price = int.Parse(node.GetAttribute("price")),
                         RotCulture = node.GetAttribute("rot_culture"),
                         PartnerId = node.GetAttribute("partner"),
-                        IsEnabled = node.GetAttribute("enabled") != "false"
+                        IsEnabled = node.GetAttribute("enabled") != "false",
+                        JoinsWithPartner = node.GetAttribute("joins_with_partner") == "true"
                     };
                     // Realm of Thrones companions cost far more, so prices are raised to match.
                     if (IsRotActive && int.TryParse(node.GetAttribute("rot_price"), out int rotPrice))
@@ -112,6 +114,26 @@ namespace CompanionsExpanded
         {
             Hero partner = FindHero(Find(hero)?.PartnerId);
             return partner != null && IsHireable(partner) ? partner : null;
+        }
+
+        // True when hiring this hero also brings a partner.
+        public static bool HasPartnerToHire(Hero hero)
+        {
+            return FindHireablePartner(hero) != null || IsPartnerWaiting(hero);
+        }
+
+        // True when the partner stays out of sight until this hero is hired.
+        private static bool IsPartnerWaiting(Hero hero)
+        {
+            string partnerId = Find(hero)?.PartnerId;
+            return IsHireable(hero) && !string.IsNullOrEmpty(partnerId) && ById.TryGetValue(partnerId, out CompanionLoadout partner)
+                && CompanionSpawnBehavior.Current?.IsWaitingToJoin(partner) == true;
+        }
+
+        // A pair needs two free companion slots.
+        public static bool LacksRoomForPair(Hero hero)
+        {
+            return hero != null && Clan.PlayerClan.Companions.Count + 2 > Clan.PlayerClan.CompanionLimit && HasPartnerToHire(hero);
         }
 
         // Finds a partner who currently serves the player.

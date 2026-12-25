@@ -40,10 +40,7 @@
 		<Battle slot="Leg" item="ironborn_boots" />
 		<Civilian slot="Body" item="ironborn_garb" />
 	</Companion>
-	<Companion id="ce_anne" price="9000" rot_price="40000" rot_culture="tyroshi" partner="ce_jack">
-		<Battle slot="Body" item="pirate_armor3" />
-		<Battle slot="Cape" item="pirate_shoulders" />
-		<Battle slot="Gloves" item="pirate_bracers" />
+	<Companion id="ce_anne" price="9000" rot_price="40000" rot_culture="tyroshi" partner="ce_jack" joins_with_partner="true">
 		<Battle slot="Leg" item="pirate_boots" />
 		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>

@@ -53,7 +53,7 @@ namespace CompanionsExpanded
             if (hero.CompanionOf != Clan.PlayerClan)
                 return;
 
-            Hero partner = CompanionLoadouts.FindHireablePartner(hero);
+            Hero partner = CompanionLoadouts.FindHireablePartner(hero) ?? CompanionSpawnBehavior.Current?.CreateWaitingPartner(hero);
             if (partner == null)
                 return;
 

@@ -17,6 +17,8 @@ namespace CompanionsExpanded
         private string _spawnedIds = "";
         private bool _checkedThisSession;
 
+        public static CompanionSpawnBehavior Current => Campaign.Current?.GetCampaignBehavior<CompanionSpawnBehavior>();
+
         public override void RegisterEvents()
         {
             CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
@@ -41,21 +43,24 @@ namespace CompanionsExpanded
         {
             if (!_checkedThisSession)
                 SpawnMissingCompanions();
-            RemoveDisabledCompanions();
+            RemoveHiddenCompanions();
         }
 
-        // Takes switched-off companions out of the taverns. Anyone already hired stays.
-        private void RemoveDisabledCompanions()
+        // Takes companions who should not be seen out of the taverns. Anyone already hired stays.
+        private void RemoveHiddenCompanions()
         {
-            foreach (CompanionLoadout loadout in CompanionLoadouts.All.Where(l => !l.IsEnabled))
+            foreach (CompanionLoadout loadout in CompanionLoadouts.All.Where(l => !l.IsEnabled || l.JoinsWithPartner))
             {
                 Hero hero = CompanionLoadouts.FindHero(loadout.Id);
+                // Someone who joins with a partner is only hidden while that partner can still be hired.
+                if (loadout.IsEnabled && hero != null && CompanionLoadouts.FindHireablePartner(hero) == null)
+                    continue;
                 if (hero == null || !CompanionLoadouts.IsHireable(hero) || hero.CurrentSettlement == null || hero.CurrentSettlement == Hero.MainHero.CurrentSettlement)
                     continue;
                 try
                 {
                     KillCharacterAction.ApplyByRemove(hero, false, true);
-                    // Forgetting them lets them appear again if they are switched back on.
+                    // Forgetting them lets them appear again if they are switched back on or their partner is hired.
                     _spawnedIds = string.Join(";", _spawnedIds.Split(';').Where(id => id != loadout.Id));
                 }
                 catch (Exception e)
@@ -76,7 +81,7 @@ namespace CompanionsExpanded
             int added = 0;
             foreach (CompanionLoadout loadout in CompanionLoadouts.All)
             {
-                if (!loadout.IsEnabled || spawned.Contains(loadout.Id))
+                if (!loadout.IsEnabled || loadout.JoinsWithPartner || spawned.Contains(loadout.Id))
                     continue;
                 try
                 {
@@ -100,24 +105,57 @@ namespace CompanionsExpanded
             }
         }
 
+        // True for someone who has not appeared yet and will come along when their partner is hired.
+        public bool IsWaitingToJoin(CompanionLoadout loadout)
+        {
+            return loadout.IsEnabled && loadout.JoinsWithPartner && loadout.Template != null && !_spawnedIds.Split(';').Contains(loadout.Id);
+        }
+
+        // Creates the partner of someone who has just been hired. Gives null if nobody is waiting.
+        public Hero CreateWaitingPartner(Hero hired)
+        {
+            string partnerId = CompanionLoadouts.Find(hired)?.PartnerId;
+            CompanionLoadout loadout = CompanionLoadouts.All.FirstOrDefault(l => l.Id == partnerId);
+            Settlement home = hired.CurrentSettlement ?? hired.HomeSettlement ?? Town.AllTowns.FirstOrDefault()?.Settlement;
+            if (loadout == null || home == null || !IsWaitingToJoin(loadout))
+                return null;
+
+            try
+            {
+                Hero hero = Create(loadout, home);
+                _spawnedIds = _spawnedIds.Length == 0 ? loadout.Id : _spawnedIds + ";" + loadout.Id;
+                return hero;
+            }
+            catch (Exception e)
+            {
+                SubModule.Log("could not create " + loadout.Id + ": " + e);
+                return null;
+            }
+        }
+
         // Creates one companion in a fitting town.
         private static bool Spawn(CompanionLoadout loadout)
         {
-            CharacterObject template = loadout.Template;
-            if (template == null)
+            if (loadout.Template == null)
             {
                 SubModule.Log("missing character " + loadout.Id);
                 return false;
             }
 
-            CultureObject culture = CompanionLoadouts.GetCulture(loadout);
-
-            Settlement home = CompanionLoadouts.FindHero(loadout.PartnerId)?.CurrentSettlement ?? ChooseTown(culture);
+            Settlement home = CompanionLoadouts.FindHero(loadout.PartnerId)?.CurrentSettlement ?? ChooseTown(CompanionLoadouts.GetCulture(loadout));
             if (home == null)
                 return false;
 
+            EnterSettlementAction.ApplyForCharacterOnly(Create(loadout, home), home);
+            return true;
+        }
+
+        // Makes the hero with their own name, looks and story.
+        private static Hero Create(CompanionLoadout loadout, Settlement home)
+        {
+            CharacterObject template = loadout.Template;
             Hero hero = HeroCreator.CreateSpecialHero(template, home, null, null, (int)template.Age);
-            hero.Culture = culture;
+            hero.Culture = CompanionLoadouts.GetCulture(loadout);
             hero.SetName(template.Name, template.Name);
 
             BodyProperties body = template.GetBodyPropertiesMin();
@@ -128,8 +166,7 @@ namespace CompanionsExpanded
                 hero.EncyclopediaText = bio;
 
             hero.ChangeState(Hero.CharacterStates.Active);
-            EnterSettlementAction.ApplyForCharacterOnly(hero, home);
-            return true;
+            return hero;
         }
 
         // Prefers a town of the right culture with the fewest of this mod's companions.

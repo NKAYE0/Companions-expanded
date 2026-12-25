@@ -29,6 +29,9 @@ namespace CompanionsExpanded
         private const string SecondReply = "wanderer_meet_player_response2_2";
         private const string FirstAnswer = "ce_answer_1";
 
+        // Said when the player tries to hire a pair without two free slots.
+        private const string NoRoom = "ce_no_room";
+
         private bool _pickedFirstReply;
 
         public override void RegisterEvents()
@@ -56,6 +59,7 @@ namespace CompanionsExpanded
 
             Campaign.Current.ConversationManager.ConsequenceRunned += RememberReply;
             starter.AddDialogLine(FirstAnswer, "wanderer_introduction_d", "wanderer_job_status", "{=!}{CE_ANSWER_1}", HasFirstAnswer, null, Priority);
+            starter.AddDialogLine(NoRoom, "companion_hire", "lord_pretalk", "{=!}{CE_NO_ROOM}", NeedsMoreRoom, null, Priority);
         }
 
         private void RememberReply(ConversationSentence sentence)
@@ -74,6 +78,18 @@ namespace CompanionsExpanded
                 return false;
 
             MBTextManager.SetTextVariable("CE_ANSWER_1", text);
+            return true;
+        }
+
+        // True when a pair cannot join yet and has something to say about it.
+        private static bool NeedsMoreRoom()
+        {
+            Hero hero = Hero.OneToOneConversationHero;
+            string id = CompanionLoadouts.Find(hero)?.Id;
+            if (id == null || !CompanionLoadouts.LacksRoomForPair(hero) || !GameTexts.TryGetText(NoRoom, out TextObject text, id))
+                return false;
+
+            MBTextManager.SetTextVariable("CE_NO_ROOM", text);
             return true;
         }
 

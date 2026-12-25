@@ -21,10 +21,7 @@ namespace CompanionsExpanded
 
         private static void Postfix(ref bool __result)
         {
-            Hero hero = Hero.OneToOneConversationHero;
-            if (__result || hero == null || CompanionLoadouts.FindHireablePartner(hero) == null)
-                return;
-            __result = Clan.PlayerClan.Companions.Count + 2 > Clan.PlayerClan.CompanionLimit;
+            __result = __result || CompanionLoadouts.LacksRoomForPair(Hero.OneToOneConversationHero);
         }
     }
 }

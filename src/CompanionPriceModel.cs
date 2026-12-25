@@ -19,7 +19,7 @@ namespace CompanionsExpanded
 
             float basePrice = loadout.Price;
             // Half price when the partner is no longer available.
-            if (!string.IsNullOrEmpty(loadout.PartnerId) && CompanionLoadouts.FindHireablePartner(companion) == null)
+            if (!string.IsNullOrEmpty(loadout.PartnerId) && !CompanionLoadouts.HasPartnerToHire(companion))
                 basePrice *= 0.5f;
 
             // Same perk discounts as the base game.
