@@ -185,6 +185,17 @@ class Region:
         f = np.asarray(factor, float)
         self.atlas.colour[self.box] *= f if f.ndim == 3 else f[..., None]
 
+    def join(self, part=.06):
+        """Blends the left and right ends together, for surfaces that wrap all the way round."""
+        m = int(self.w * part)
+        w = .5 * (1 - smooth(0, 1, np.arange(m) / m))[None]
+        for a in (self.atlas.colour, self.atlas.height, self.atlas.rough, self.atlas.metal):
+            b = a[self.box]
+            k = w[..., None] if b.ndim == 3 else w
+            left, right = b[:, :m].copy(), b[:, ::-1][:, :m].copy()
+            b[:, :m] = left * (1 - k) + right * k
+            b[:, ::-1][:, :m] = right * (1 - k) + left * k
+
 
 def rgb(r, g, b):
     """A normal 0-255 colour, converted for light calculations."""

@@ -58,11 +58,12 @@
 	<!-- Flokmar the Mad -->
 	<string id="prebackstory.ce_flokmar" text="{=ce_flokmar_pre}Shh! The table is talking. Oak. Very proud. Hee hee! No, no, sit, it likes you." />
 	<string id="backstory_a.ce_flokmar" text="{=ce_flokmar_a}I am Flokmar. I build boats. Other men build coffins and call them boats! I put my ear to the tree and it tells me which plank will bend and which will break its heart." />
-	<string id="backstory_b.ce_flokmar" text="{=ce_flokmar_b}I made a ship that sailed over the open sea where no ship should go. My friend became a great man by it. Great men! They come home with new friends, new gods, and no time for the boat builder." />
+	<string id="backstory_b.ce_flokmar" text="{=ce_flokmar_b}I made a ship that sailed over the open sea where no ship should go. My friend became a great man by it. Great man! But then they come home with new friends, new gods, and no time for the boat builder." />
 	<string id="backstory_c.ce_flokmar" text="{=ce_flokmar_c}So I walked away with my axe. Now I build other things too. Ladders. Towers. A machine that throws a stone so far the stone is surprised. Walls are only ships that have given up." />
 	<string id="response_1.ce_flokmar" text="{=ce_flokmar_r1}I have walls that need knocking down. Can you help?" />
 	<string id="response_2.ce_flokmar" text="{=ce_flokmar_r2}Are you quite well?" />
-	<string id="backstory_d.ce_flokmar" text="{=ce_flokmar_d}Hee! No. But the ones who are well build such ugly ships. Take me along, feed me, and do not tell me to pray to anything new. I will open any wall for you like a nut." />
+	<string id="ce_answer_1.ce_flokmar" text="{=ce_flokmar_d1}Take me along, feed me, and do not tell me to pray to anything new. I will open any wall for you like a nut." />
+	<string id="backstory_d.ce_flokmar" text="{=ce_flokmar_d}Hee! Hee! No. But the ones who are well build such ugly ships." />
 	<string id="ce_bio.ce_flokmar" text="{=ce_flokmar_bio}A giggling shipwright who listens to trees before he cuts them. Flokmar builds ships that skim like birds and siege engines that seem to hold a grudge. The gods, he says, are very amused." />
 	<!-- Anne Bonny -->
 	<string id="prebackstory.ce_anne" text="{=ce_anne_pre}What." />
@@ -74,16 +75,16 @@
 	<string id="backstory_d.ce_anne" text="{=ce_anne_d}Then you want nothing. One price, two of us, two places at your table. Send one away and you lose us both. He does the talking, I do the rest. Do not call me love." />
 	<string id="ce_bio.ce_anne" text="{=ce_anne_bio}Red hair, few words and two blades. Anne Bonny trusts almost nobody and finishes most fights before they are properly started. She comes only with Jack Rackham, and she leaves when he does." />
 	<!-- Jack Rackham -->
-	<string id="prebackstory.ce_jack" text="{=ce_jack_pre}Ah, an audience at last. Do sit. The ale is dreadful, but the company has just improved, and I include myself in that." />
-	<string id="backstory_a.ce_jack" text="{=ce_jack_a}Captain Jack Rackham. Calico Jack, to anyone who has admired the coat. If you have never heard of me, kindly keep it to yourself. I have had a trying week." />
-	<string id="backstory_b.ce_jack" text="{=ce_jack_b}My father was a tailor, ruined by a debt he did not owe and remembered for nothing else. I went to sea so that the name Rackham would mean something better." />
-	<string id="backstory_c.ce_jack" text="{=ce_jack_c}Since then I have stolen a fortune, lost a fortune, and designed a truly magnificent flag. The one thing I have never lost is Anne Bonny. She is outside, deciding whether she dislikes you. Where I go, she goes, so you would be hiring us both." />
+	<string id="prebackstory.ce_jack" text="{=ce_jack_pre}Ah. An audience. Do sit. Anne, let them sit." />
+	<string id="backstory_a.ce_jack" text="{=ce_jack_a}Jack Rackham. Captain, quartermaster, man of letters, and one of the finest pirates to ever sail the seas. The lady glaring at you is Anne Bonny. We are a set." />
+	<string id="backstory_b.ce_jack" text="{=ce_jack_b}My father was a tailor, ruined by a debt he did not owe. I resolved that the name would mean something again. I have since learned that a name costs more than cloth and wears out faster." />
+	<string id="backstory_c.ce_jack" text="" />
 	<string id="response_1.ce_jack" text="{=ce_jack_r1}I could use a clever man, and the lady who guards him." />
-	<string id="response_2.ce_jack" text="{=ce_jack_r2}You talk a great deal for a captain without a ship." />
-	<string id="ce_answer_1.ce_jack" text="{=ce_jack_d1}Then your judgment is better than most. One fee brings the pair of us, so keep two places free in your company. I will do the talking, and Anne will see to anyone who does not care to listen." />
+	<string id="response_2.ce_jack" text="{=ce_jack_r2}You talk a great deal for someone out of work." />
+	<string id="ce_answer_1.ce_jack" text="{=ce_jack_d1}Out of a ship, not out of work. There is a difference, though I grant it is slender. One fee brings the pair of us, so keep two places free in your company. Where she goes I go, and the other way about." />
 	<string id="ce_no_room.ce_jack" text="{=ce_jack_room}Ah. A small matter of arithmetic. There are two of us, and you do not have room for two. I will not leave Anne behind, and you would not enjoy asking her to stay. Make space for us both, then come and find me." />
-	<string id="backstory_d.ce_jack" text="{=ce_jack_d}Between ships, if you please. Talk has won me more than most men win with a sword, and when it fails there is always Anne. One fee brings the pair of us, so keep two places free in your company." />
-	<string id="ce_bio.ce_jack" text="{=ce_jack_bio}A schemer in fine calico who means to be remembered. Jack Rackham wins with his wits, which is as well, because he leaves the sword work to Anne Bonny. Hire him and she comes too." />
+	<string id="backstory_d.ce_jack" text="{=ce_jack_d}Out of a ship, not out of work. There is a difference, though I grant it is slender. One fee brings the pair of us, so keep two places free in your company. Where she goes I go, and the other way about." />
+	<string id="ce_bio.ce_jack" text="{=ce_jack_bio}A schemer in loud calico who would like very much to be remembered. Jack Rackham wins with his wits, which is as well, because he leaves the sword work to Anne Bonny." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
 	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />

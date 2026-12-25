@@ -317,23 +317,26 @@
 		</face>
 		<Traits>
 			<Trait id="Valor" value="2" />
-			<Trait id="Mercy" value="-1" />
+			<Trait id="Mercy" value="-2" />
 			<Trait id="Generosity" value="1" />
 			<Trait id="Calculating" value="-1" />
 			<Trait id="EngineerSkills" value="5" />
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="Engineering" value="210" />
-			<skill id="Crafting" value="150" />
+			<skill id="OneHanded" value="220" />
 			<skill id="TwoHanded" value="150" />
-			<skill id="OneHanded" value="110" />
 			<skill id="Throwing" value="100" />
-			<skill id="Athletics" value="150" />
-			<skill id="Roguery" value="60" />
+			<skill id="Athletics" value="190" />
+			<skill id="Crafting" value="150" />
+			<skill id="Scouting" value="180" />
+			<skill id="Tactics" value="90" />
+			<skill id="Roguery" value="120" />
+			<skill id="Charm" value="120" />
+			<skill id="Engineering" value="260" />
 			<skill id="Mariner" value="140" />
-			<skill id="Shipmaster" value="200" />
 			<skill id="Boatswain" value="100" />
+			<skill id="Shipmaster" value="200" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -367,21 +370,22 @@
 			<BodyPropertiesMax version="4" age="27" weight="0.25" build="0.5" key="000B1C0780142001845CA2CD6B97D578576756477263BCB7C7664675989C2A94019776130944A987000000000000000000000000000000000000000058F440C3" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="1" />
-			<Trait id="Valor" value="2" />
-			<Trait id="Mercy" value="-1" />
+			<Trait id="Valor" value="1" />
+			<Trait id="Mercy" value="-2" />
 			<Trait id="Calculating" value="-1" />
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="210" />
+			<skill id="OneHanded" value="250" />
 			<skill id="TwoHanded" value="60" />
 			<skill id="Throwing" value="140" />
-			<skill id="Athletics" value="200" />
-			<skill id="Scouting" value="70" />
-			<skill id="Roguery" value="130" />
-			<skill id="Mariner" value="170" />
-			<skill id="Boatswain" value="60" />
+			<skill id="Athletics" value="220" />
+			<skill id="Scouting" value="150" />
+			<skill id="Tactics" value="75" />
+			<skill id="Roguery" value="280" />
+			<skill id="Mariner" value="300" />
+			<skill id="Boatswain" value="300" />
+			<skill id="Shipmaster" value="150" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -404,7 +408,7 @@
 		id="ce_jack"
 		name="{=ce_name_jack}Jack Rackham"
 		voice="ironic"
-		age="32"
+		age="28"
 		level="20"
 		default_group="Infantry"
 		is_template="false"
@@ -412,26 +416,30 @@
 		culture="Culture.vlandia"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="32" weight="0.2" build="0.35" key="0005AC0BC04430864457B349656598876429217587CA893AB647627B3BA51745089A86890992B8D6000000000000000000000000000000000000000000F05041" />
-			<BodyPropertiesMax version="4" age="32" weight="0.2" build="0.35" key="0005AC0BC04430864457B349656598876429217587CA893AB647627B3BA51745089A86890992B8D6000000000000000000000000000000000000000000F05041" />
+			<BodyProperties version="4" age="28" weight="0.2" build="0.35" key="0005AC0BC044314A4457B349656598876429217587CA893AB647627B3BA51745089A86890992B8D6000000000000000000000000000000000000000000F05041" />
+			<BodyPropertiesMax version="4" age="28" weight="0.2" build="0.35" key="0005AC0BC044314A4457B349656598876429217587CA893AB647627B3BA51745089A86890992B8D6000000000000000000000000000000000000000000F05041" />
 		</face>
 		<Traits>
-			<Trait id="Valor" value="1" />
-			<Trait id="Generosity" value="1" />
+			<Trait id="Honor" value="-1" />
 			<Trait id="Calculating" value="2" />
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="110" />
+			<skill id="OneHanded" value="105" />
+			<skill id="Riding" value="100" />
 			<skill id="Athletics" value="110" />
-			<skill id="Tactics" value="130" />
-			<skill id="Roguery" value="170" />
-			<skill id="Charm" value="180" />
-			<skill id="Leadership" value="120" />
+			<skill id="Scouting" value="90" />
+			<skill id="Tactics" value="250" />
+			<skill id="Roguery" value="150" />
+			<skill id="Charm" value="250" />
+			<skill id="Leadership" value="150" />
 			<skill id="Trade" value="140" />
-			<skill id="Steward" value="100" />
-			<skill id="Mariner" value="110" />
-			<skill id="Shipmaster" value="150" />
+			<skill id="Steward" value="280" />
+			<skill id="Medicine" value="40" />
+			<skill id="Engineering" value="50" />
+			<skill id="Mariner" value="200" />
+			<skill id="Boatswain" value="200" />
+			<skill id="Shipmaster" value="300" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>

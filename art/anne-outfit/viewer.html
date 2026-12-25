@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Anne's outfit</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pirate gear</title>
 <style>
 html,body{margin:0;height:100%;background:#20262b;color:#e6eaec;font:15px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .top{position:absolute;left:18px;top:14px;pointer-events:none}.top b{font-size:20px}.top div{color:#a9b5bc;font-size:13.5px}
+.tabs{position:absolute;right:18px;top:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:55%}.tabs a{color:#c3cdd3;text-decoration:none;padding:5px 11px;border-radius:6px;font-size:14px}.tabs a:hover,.tabs a[aria-current]{background:#323b42;color:#fff}
 .bar{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 button{font:inherit;color:inherit;background:#323b42;border:1px solid #4b5760;border-radius:6px;padding:6px 14px;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#50606b}:focus-visible{outline:2px solid #9fc6dc;outline-offset:2px}
 </style></head><body><canvas id="c" aria-label="3D view of the outfit"></canvas>
-<div class="top"><b>Anne's outfit</b><div>Drag to turn, scroll to zoom, right-drag to move</div></div><div class="bar" id="bar"></div>
+<div class="top"><b>Pirate gear</b><div>Drag to turn, scroll to zoom, right-drag to move</div></div><nav class="tabs"></nav><div class="bar" id="bar"></div>
 <script>
-// Each view: middle height, distance, turn, tilt.
-const VIEWS={'Hat front':[1.70,.95,.0,.02],'Hat side':[1.70,.95,1.57,.05],'Hat back':[1.70,.95,3.14,.12],'Hat angle':[1.70,.9,.6,.18],'Hat top':[1.74,.95,.4,.95],'Hat under':[1.70,.85,.5,-.5]};
+// Each page: its title, models (with the pictures they use), figure to show them on, and views (middle height, distance, turn, tilt, sideways shift).
+const PAGES={
+outfit:{title:"Anne's hat and coat",models:[['ce_anne_hat'],['ce_anne_coat']],figure:'local/figure.json',mid:.03,views:{'Hat front':[1.70,.95,0,.02],'Hat angle':[1.70,.9,.6,.18],'Hat back':[1.70,.95,3.14,.12],'Coat front':[.88,3.15,0,.03],'Coat side':[.88,3.15,1.57,.03],'Coat back':[.88,3.15,3.14,.03],'Coat angle':[.88,3.05,.7,.08]},start:'Coat angle'},
+knife:{title:"Anne's knife",models:[['ce_anne_knife']],mid:0,views:{'Whole knife':[.176,1.02,.25,.05,-.02],'Other side':[.176,1.02,3.4,.05,-.02],'Handle':[-.005,.42,.35,.08,-.03],'Handle back':[-.005,.42,3.5,.08,-.03],'Knuckle side':[.0,.45,-1.35,.15],'Pommel':[-.07,.32,.6,-.7],'Blade':[.30,.55,.2,.1],'Edge on':[.176,1.02,1.57,.03]},start:'Whole knife'},
+sheathed:{title:"Anne's knife in its sheath",models:[['ce_anne_knife_sheathed','ce_anne_knife']],mid:0,views:{'Front':[.186,1.05,.25,.05,-.02],'Back':[.186,1.05,3.4,.05,-.02],'Mouth':[.07,.4,.5,.35]},start:'Front'},
+jack:{title:"Jack's hat",models:[['ce_jack_hat']],figure:'local/figure_jack.json',mid:.03,views:{'Front':[1.74,1.0,0,.02],'Angle':[1.74,1.0,.55,.12],'Other angle':[1.74,1.0,-.55,.02],'Side':[1.74,1.0,1.57,.05],'Back':[1.74,1.0,3.14,.1],'Top':[1.76,1.0,.4,.95],'Under':[1.72,.9,.5,-.5]},start:'Angle'}};
+const page=PAGES[location.hash.slice(1)]||PAGES.knife,VIEWS=page.views;onhashchange=()=>location.reload();
+document.title=page.title;document.querySelector('.top b').textContent=page.title;
+document.querySelector('.tabs').innerHTML=Object.entries(PAGES).map(([k,p])=>`<a href="#${k}"${p===page?' aria-current="page"':''}>${p.title}</a>`).join('');
 const c=document.querySelector('#c'),gl=c.getContext('webgl2',{antialias:true});let yaw=.6,pitch=.1,dist=1,at=[0,.03,1.7],want=true,spin=false,parts=[],basis,body=true;
 const VS=`#version 300 es
 in vec3 p;in vec3 n;in vec2 uv;uniform mat4 vp;out vec3 P;out vec3 N;out vec2 U;void main(){P=p;N=n;U=uv;gl_Position=vp*vec4(p,1.);}`;
@@ -36,15 +44,15 @@ const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-d
 gl.uniformMatrix4fv(L('vp'),false,M);gl.uniform3fv(L('eye'),e);gl.uniformMatrix3fv(L('cam'),false,[...x,...y,...z]);
 for(const q of parts){if(q.colour&&!body)continue;gl.uniform4fv(L('flat_'),q.colour?[...q.colour,1]:[0,0,0,0]);if(!q.colour)['tc','tn','ts'].forEach((k,i)=>gl.uniform1i(L(k),q.set*3+i));if(q.colour)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);gl.bindVertexArray(q.v);gl.drawElements(gl.TRIANGLES,q.n,gl.UNSIGNED_INT,0)}}
 const tex=(set,name,u,i)=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>{gl.activeTexture(gl.TEXTURE0+set*3+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);ok()};m.onerror=no;m.src='output/'+name+'_'+u+'.png?'+Date.now()});
-window.show=k=>{const v=VIEWS[k];at=[0,.03,v[0]];dist=v[1];yaw=v[2];pitch=v[3];want=true};
+window.show=k=>{const v=VIEWS[k],m=v[4]||0;at=[m,page.mid,v[0]];dist=v[1];yaw=v[2];pitch=v[3];want=true};
 const button=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);document.querySelector('#bar').append(b)};
 let drag=null;c.onpointerdown=e=>{drag=[e.clientX,e.clientY,e.button||e.shiftKey];c.setPointerCapture(e.pointerId)};c.onpointerup=()=>drag=null;c.oncontextmenu=e=>e.preventDefault();
 c.onpointermove=e=>{if(!drag)return;const a=e.clientX-drag[0],b=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;if(drag[2]){const s=dist/c.clientHeight*.62;at=at.map((q,i)=>q-basis[0][i]*a*s+basis[1][i]*b*s)}else{yaw-=a*.008;pitch=Math.max(-1.4,Math.min(1.4,pitch+b*.008))}want=true};
-c.onwheel=e=>{e.preventDefault();dist=Math.max(.25,Math.min(6,dist*Math.exp(e.deltaY*.001)));want=true};gl.enable(gl.DEPTH_TEST);
+c.onwheel=e=>{e.preventDefault();dist=Math.max(.12,Math.min(6,dist*Math.exp(e.deltaY*.001)));want=true};gl.enable(gl.DEPTH_TEST);
 const get=async(u)=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)return null;return r.json()};
 const make=(q,extra)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);[['p',3],['n',3],['uv',2]].forEach(([k,n])=>{const l=gl.getAttribLocation(pr,k);if(l<0||!q[k])return;gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(q[k]),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(q.i),gl.STATIC_DRAW);return{v:a,n:q.i.length,...extra}};
-(async()=>{let set=0;for(const name of ['ce_anne_hat','ce_anne_coat']){const q=await get('output/'+name+'.json');if(!q)continue;await Promise.all(['colour','normal','surface'].map((u,i)=>tex(set,name,u,i)));parts.push(make(q,{set}));set++;if(name==='ce_anne_coat')Object.assign(VIEWS,{'Coat front':[.88,3.15,0,.03],'Coat side':[.88,3.15,1.57,.03],'Coat back':[.88,3.15,3.14,.03],'Coat angle':[.88,3.05,.7,.08],'Chest':[1.3,1.2,.2,.05],'Sleeve':[1.25,1.3,1.1,.1],'Skirt':[.7,1.6,.5,.05]})}
-for(const q of await get('local/figure.json')||[])parts.push(make(q,{colour:q.colour}));
-for(const k in VIEWS)button(k,()=>show(k));button('Body on/off',()=>{body=!body;want=true});button('Spin',b=>{spin=!spin;b.setAttribute('aria-pressed',spin)});
-show(parts.some(p=>p.set===1)?'Coat angle':'Hat angle');window.ready=true;frame()})().catch(e=>document.querySelector('.top div').textContent='Could not load: '+e.message);
+(async()=>{let set=0;for(const [name,look] of page.models){const q=await get('output/'+name+'.json');if(!q)continue;await Promise.all(['colour','normal','surface'].map((u,i)=>tex(set,look||name,u,i)));parts.push(make(q,{set}));set++}
+if(page.figure)for(const q of await get(page.figure)||[])parts.push(make(q,{colour:q.colour}));
+for(const k in VIEWS)button(k,()=>show(k));if(page.figure)button('Body on/off',()=>{body=!body;want=true});button('Spin',b=>{spin=!spin;b.setAttribute('aria-pressed',spin)});
+show(page.start);window.ready=true;frame()})().catch(e=>document.querySelector('.top div').textContent='Could not load: '+e.message);
 </script></body></html>
