@@ -2,3 +2,7 @@ src/bin/
 src/obj/
 *.pdb
 .vs/
+
+# Local review app and its settings
+tools/companion-review/
+.claude/

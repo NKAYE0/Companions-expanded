@@ -10,17 +10,24 @@ namespace CompanionsExpanded
 {
     public class SubModule : MBSubModuleBase
     {
-        // Applies the wanderer patch once when the game starts.
+        // Applies the game patches once when the game starts.
         protected override void OnSubModuleLoad()
         {
             base.OnSubModuleLoad();
+            Harmony harmony = new Harmony("companionsexpanded");
+            TryPatch("wanderer", () => WandererPatch.Apply(harmony));
+            TryPatch("pair hire", () => PairHirePatch.Apply(harmony));
+        }
+
+        private static void TryPatch(string name, Action apply)
+        {
             try
             {
-                WandererPatch.Apply(new Harmony("companionsexpanded"));
+                apply();
             }
             catch (Exception e)
             {
-                Log("wanderer patch failed: " + e);
+                Log(name + " patch failed: " + e);
             }
         }
 
@@ -33,8 +40,8 @@ namespace CompanionsExpanded
 
             CompanionLoadouts.Load();
             starter.AddBehavior(new CompanionSpawnBehavior());
+            starter.AddBehavior(new CompanionPairBehavior());
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
-            starter.AddModel<ClanTierModel>(new CompanionLimitModel());
         }
 
         // Writes a line to the game's log file.

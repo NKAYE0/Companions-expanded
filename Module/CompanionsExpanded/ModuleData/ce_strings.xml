@@ -18,15 +18,6 @@
 	<string id="response_2.ce_dunstan" text="{=ce_dunstan_r2}You hit a prince? You must be thick as a castle wall." />
 	<string id="backstory_d.ce_dunstan" text="{=ce_dunstan_d}So I have been told, and more than once. I am no great wit, but I am strong and I do not run. Give me a fair captain and somewhere to stable the horse and I am your man." />
 	<string id="ce_bio.ce_dunstan" text="{=ce_dunstan_bio}A hedge knight of enormous size and modest means. He was squire to an old wandering knight, buried him under an elm, and has tried to be worthy of the sword ever since." />
-	<!-- Ser Hyle Hunt -->
-	<string id="prebackstory.ce_hyle" text="{=ce_hyle_pre}Ser Hyle Hunt, at your service, if the price is right and the wine is included." />
-	<string id="backstory_a.ce_hyle" text="{=ce_hyle_a}I served a proper lord once. Good hall, good table. We young knights grew bored, and there was a lady in camp, tall and plain and better with a sword than any of us. So we made a wager on her." />
-	<string id="backstory_b.ce_hyle" text="{=ce_hyle_b}I brought her gifts. I was charming. She found out, of course, and later she put most of us in the mud, one after another, with a mace. I thought that was fair." />
-	<string id="backstory_c.ce_hyle" text="{=ce_hyle_c}After that I took to the road with her, and with a barefoot septon and a dog. It was the worst food I ever ate and the best company I ever kept." />
-	<string id="response_1.ce_hyle" text="{=ce_hyle_r1}It sounds as though you learned something from it." />
-	<string id="response_2.ce_hyle" text="{=ce_hyle_r2}You wagered on a lady? You are no knight." />
-	<string id="backstory_d.ce_hyle" text="{=ce_hyle_d}Say so if you like, she said it better. But I am sober most days, I can fight every day, and I will tell you the truth when prettier knights would not. Hire me and find out." />
-	<string id="ce_bio.ce_hyle" text="{=ce_hyle_bio}A household knight without a household. Hyle Hunt has an easy smile, a fair sword arm and a talent for saying exactly the wrong thing. He once joined a wager he is not proud of." />
 	<!-- Septon Meribald -->
 	<string id="prebackstory.ce_meribald" text="{=ce_meribald_pre}Peace to you, friend. You may pat Dog if you wish. He is called Dog. He is a good dog." />
 	<string id="backstory_a.ce_meribald" text="{=ce_meribald_a}I walk a round of the small villages, the ones too poor to keep a holy man of their own. I marry them, bury them, set their bones and carry their letters. I go barefoot, as a penance." />
@@ -79,7 +70,7 @@
 	<string id="backstory_c.ce_anne" text="{=ce_anne_c}We had a ship. Had a fortune too, for about a day. Folk always look at Jack because he is talking. That is fine. Means they are not looking at me." />
 	<string id="response_1.ce_anne" text="{=ce_anne_r1}Both of you, then. I will not split you up." />
 	<string id="response_2.ce_anne" text="{=ce_anne_r2}And if I only want the one who can fight?" />
-	<string id="backstory_d.ce_anne" text="{=ce_anne_d}Then you want nothing. One price, two of us, and we take up one place at your table. He does the talking, I do the rest. Do not call me love." />
+	<string id="backstory_d.ce_anne" text="{=ce_anne_d}Then you want nothing. One price, two of us, two places at your table. Send one away and you lose us both. He does the talking, I do the rest. Do not call me love." />
 	<string id="ce_bio.ce_anne" text="{=ce_anne_bio}Red hair, a low hat and two blades. Anne Bonny says little and finishes most fights before they are properly started. Where she goes, Jack Rackham goes, and the reverse." />
 	<!-- Jack Rackham -->
 	<string id="prebackstory.ce_jack" text="{=ce_jack_pre}Ah. An audience. Do sit. Anne, let them sit." />
@@ -88,7 +79,7 @@
 	<string id="backstory_c.ce_jack" text="{=ce_jack_c}I once stole a treasure from the men who had stolen it, by thinking about it harder than they did. Losing it again took no thought at all. But what a flag I had. You should have seen the flag." />
 	<string id="response_1.ce_jack" text="{=ce_jack_r1}I could use a clever man, and the lady who guards him." />
 	<string id="response_2.ce_jack" text="{=ce_jack_r2}You talk a great deal for someone out of work." />
-	<string id="backstory_d.ce_jack" text="{=ce_jack_d}Out of a ship, not out of work. There is a difference, though I grant it is slender. One fee brings the pair of us, and we will fill but one place in your company. You will not find a better bargain." />
+	<string id="backstory_d.ce_jack" text="{=ce_jack_d}Out of a ship, not out of work. There is a difference, though I grant it is slender. One fee brings the pair of us, so keep two places free in your company. Where she goes I go, and the other way about." />
 	<string id="ce_bio.ce_jack" text="{=ce_jack_bio}A schemer in loud calico who would like very much to be remembered. Jack Rackham wins with his wits, which is as well, because he leaves the sword work to Anne Bonny." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />

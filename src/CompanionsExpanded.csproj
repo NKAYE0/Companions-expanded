@@ -25,4 +25,11 @@
     <Reference Include="TaleWorlds.MountAndBlade"><HintPath>$(GameBin)\TaleWorlds.MountAndBlade.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="TaleWorlds.ObjectSystem"><HintPath>$(GameBin)\TaleWorlds.ObjectSystem.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
+  <!-- Copies the finished module into the game after each build. -->
+  <Target Name="InstallModule" AfterTargets="Build" Condition="Exists('$(GameFolder)\Modules')">
+    <ItemGroup>
+      <ModuleFile Include="..\Module\CompanionsExpanded\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModuleFile)" DestinationFolder="$(GameFolder)\Modules\CompanionsExpanded\%(RecursiveDir)" SkipUnchangedFiles="true" ContinueOnError="true" />
+  </Target>
 </Project>

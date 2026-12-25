@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CraftingPieces>
+	<!-- The Blade Reforged. -->
+	<CraftingPiece id="ce_reforged_blade_blade" name="{=ce_reforged_piece_blade}Reforged Blade" tier="5" piece_type="Blade" mesh="ce_reforged_blade_blade" culture="Culture.battania" length="104" weight="0.66" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_reforged_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="3.7" />
+			<Swing damage_type="Cut" damage_factor="5.7" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="5" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_reforged_blade_guard" name="{=ce_reforged_piece_guard}Reforged Guard" tier="5" piece_type="Guard" mesh="ce_reforged_blade_guard" culture="Culture.battania" length="2" weight="0.2" is_hidden="true">
+		<BuildData next_piece_offset="1.9" previous_piece_offset="0" />
+		<StatContributions armor_bonus="4" />
+		<Materials>
+			<Material id="Iron4" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_reforged_blade_grip" name="{=ce_reforged_piece_grip}Reforged Grip" tier="5" piece_type="Handle" mesh="ce_reforged_blade_grip" culture="Culture.battania" length="23.5" weight="0.2" is_hidden="true">
+		<BuildData piece_offset="-5" next_piece_offset="0" previous_piece_offset="0" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_reforged_blade_pommel" name="{=ce_reforged_piece_pommel}Reforged Pommel" tier="5" piece_type="Pommel" mesh="ce_reforged_blade_pommel" culture="Culture.battania" length="7.2" weight="0.2" is_hidden="true">
+		<Materials>
+			<Material id="Iron3" count="1" />
+		</Materials>
+	</CraftingPiece>
+</CraftingPieces>

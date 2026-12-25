@@ -16,7 +16,6 @@ namespace CompanionsExpanded
         public int Price;
         public string RotCulture;
         public string PartnerId;
-        public string SkipWithModule;
         public readonly Dictionary<EquipmentIndex, string> RotBattle = new Dictionary<EquipmentIndex, string>();
         public readonly Dictionary<EquipmentIndex, string> RotCivilian = new Dictionary<EquipmentIndex, string>();
 
@@ -50,9 +49,11 @@ namespace CompanionsExpanded
                         Id = node.GetAttribute("id"),
                         Price = int.Parse(node.GetAttribute("price")),
                         RotCulture = node.GetAttribute("rot_culture"),
-                        PartnerId = node.GetAttribute("partner"),
-                        SkipWithModule = node.GetAttribute("skip_with_module")
+                        PartnerId = node.GetAttribute("partner")
                     };
+                    // Realm of Thrones companions cost far more, so prices are raised to match.
+                    if (IsRotActive && int.TryParse(node.GetAttribute("rot_price"), out int rotPrice))
+                        loadout.Price = rotPrice;
                     ReadSlots(node, "Battle", loadout.RotBattle);
                     ReadSlots(node, "Civilian", loadout.RotCivilian);
                     ById[loadout.Id] = loadout;
@@ -99,6 +100,13 @@ namespace CompanionsExpanded
         {
             Hero partner = FindHero(Find(hero)?.PartnerId);
             return partner != null && IsHireable(partner) ? partner : null;
+        }
+
+        // Finds a partner who currently serves the player.
+        public static Hero FindPartnerInPlayerClan(Hero hero)
+        {
+            Hero partner = FindHero(Find(hero)?.PartnerId);
+            return partner != null && partner.CompanionOf == Clan.PlayerClan ? partner : null;
         }
 
         public static bool IsHireable(Hero hero)

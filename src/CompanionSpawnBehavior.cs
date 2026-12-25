@@ -3,17 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
-using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
-using TaleWorlds.ModuleManager;
 using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
 {
-    // Places the companions in taverns and keeps pairs together.
+    // Places the companions in taverns.
     internal class CompanionSpawnBehavior : CampaignBehaviorBase
     {
         private string _spawnedIds = "";
@@ -25,7 +23,6 @@ namespace CompanionsExpanded
             CampaignEvents.OnCharacterCreationIsOverEvent.AddNonSerializedListener(this, _ => SpawnMissingCompanions());
             CampaignEvents.OnGameLoadFinishedEvent.AddNonSerializedListener(this, SpawnMissingCompanions);
             CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, OnDailyTick);
-            CampaignEvents.NewCompanionAdded.AddNonSerializedListener(this, OnNewCompanionAdded);
         }
 
         // Remembers who has already appeared so nobody returns after death or dismissal.
@@ -44,7 +41,6 @@ namespace CompanionsExpanded
         {
             if (!_checkedThisSession)
                 SpawnMissingCompanions();
-            KeepPairsTogether();
         }
 
         // Creates every companion who has not appeared in this campaign yet.
@@ -58,7 +54,7 @@ namespace CompanionsExpanded
             int added = 0;
             foreach (CompanionLoadout loadout in CompanionLoadouts.All)
             {
-                if (spawned.Contains(loadout.Id) || ShouldSkip(loadout))
+                if (spawned.Contains(loadout.Id))
                     continue;
                 try
                 {
@@ -80,11 +76,6 @@ namespace CompanionsExpanded
                 message.SetTextVariable("COUNT", added);
                 InformationManager.DisplayMessage(new InformationMessage(message.ToString(), Colors.Yellow));
             }
-        }
-
-        private static bool ShouldSkip(CompanionLoadout loadout)
-        {
-            return !string.IsNullOrEmpty(loadout.SkipWithModule) && ModuleHelper.IsModuleActive(loadout.SkipWithModule);
         }
 
         // Creates one companion in a fitting town.
@@ -138,43 +129,6 @@ namespace CompanionsExpanded
         private static int CountOwnCompanions(Town town)
         {
             return town.Settlement.HeroesWithoutParty.Count(h => CompanionLoadouts.Find(h) != null);
-        }
-
-        // Moves an unhired partner back to the other's town if they were separated.
-        private static void KeepPairsTogether()
-        {
-            foreach (CompanionLoadout loadout in CompanionLoadouts.All)
-            {
-                // Each pair is listed twice, so only one side is handled.
-                if (string.IsNullOrEmpty(loadout.PartnerId) || string.CompareOrdinal(loadout.Id, loadout.PartnerId) > 0)
-                    continue;
-
-                Hero first = CompanionLoadouts.FindHero(loadout.Id);
-                if (first == null || !CompanionLoadouts.IsHireable(first) || first.CurrentSettlement == null)
-                    continue;
-
-                Hero second = CompanionLoadouts.FindHireablePartner(first);
-                if (second == null || second.CurrentSettlement == first.CurrentSettlement)
-                    continue;
-
-                if (second.CurrentSettlement != null)
-                    LeaveSettlementAction.ApplyForCharacterOnly(second);
-                EnterSettlementAction.ApplyForCharacterOnly(second, first.CurrentSettlement);
-            }
-        }
-
-        // Brings the partner along when one of a pair is hired.
-        private static void OnNewCompanionAdded(Hero hero)
-        {
-            if (hero.CompanionOf != Clan.PlayerClan)
-                return;
-
-            Hero partner = CompanionLoadouts.FindHireablePartner(hero);
-            if (partner == null)
-                return;
-
-            AddCompanionAction.Apply(Clan.PlayerClan, partner);
-            AddHeroToPartyAction.Apply(partner, MobileParty.MainParty);
         }
     }
 }

@@ -112,58 +112,6 @@
 		</Equipments>
 	</NPCCharacter>
 	<NPCCharacter
-		id="ce_hyle"
-		name="{=ce_name_hyle}Ser Hyle Hunt"
-		voice="ironic"
-		age="31"
-		level="20"
-		default_group="Infantry"
-		is_template="false"
-		is_hero="false"
-		culture="Culture.vlandia"
-		occupation="Wanderer">
-		<face>
-			<BodyProperties version="4" age="31" weight="0.45" build="0.55" key="000408070000108525623C58425470B50956873973717A626A844C28812366410479C04607757DB2000000000000000000000000000000000000000047082043" />
-			<BodyPropertiesMax version="4" age="31" weight="0.45" build="0.55" key="000408070000108525623C58425470B50956873973717A626A844C28812366410479C04607757DB2000000000000000000000000000000000000000047082043" />
-		</face>
-		<Traits>
-			<Trait id="Honor" value="-1" />
-			<Trait id="Valor" value="1" />
-			<Trait id="Generosity" value="1" />
-			<Trait id="Calculating" value="1" />
-		</Traits>
-		<skills>
-			<skill id="OneHanded" value="150" />
-			<skill id="Polearm" value="120" />
-			<skill id="TwoHanded" value="80" />
-			<skill id="Athletics" value="130" />
-			<skill id="Riding" value="110" />
-			<skill id="Scouting" value="100" />
-			<skill id="Charm" value="110" />
-			<skill id="Roguery" value="70" />
-			<skill id="Tactics" value="60" />
-		</skills>
-		<Equipments>
-			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.ce_wager_sword" />
-				<equipment slot="Item1" id="Item.bracketed_heater_shield" />
-				<equipment slot="Item2" id="Item.western_spear_3_t3" />
-				<equipment slot="Head" id="Item.kettle_hat_over_mail_coif" />
-				<equipment slot="Body" id="Item.vlandia_chainmail" />
-				<equipment slot="Cape" id="Item.mail_shoulders" />
-				<equipment slot="Gloves" id="Item.mail_mitten" />
-				<equipment slot="Leg" id="Item.mail_chausses" />
-				<equipment slot="Horse" id="Item.t2_vlandia_horse" />
-				<equipment slot="HorseHarness" id="Item.light_harness" />
-			</EquipmentRoster>
-			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.ce_wager_sword" />
-				<equipment slot="Body" id="Item.fine_town_tunic" />
-				<equipment slot="Leg" id="Item.fine_town_boots" />
-			</EquipmentRoster>
-		</Equipments>
-	</NPCCharacter>
-	<NPCCharacter
 		id="ce_meribald"
 		name="{=ce_name_meribald}Septon Meribald"
 		voice="softspoken"
