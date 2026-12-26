@@ -391,7 +391,6 @@
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_anne_knife" />
 				<equipment slot="Item1" id="Item.ce_anne_knife" />
-				<equipment slot="Item2" id="Item.western_javelin_3_t4" />
 				<equipment slot="Head" id="Item.ce_anne_hat" />
 				<equipment slot="Body" id="Item.ce_anne_coat" />
 				<equipment slot="Leg" id="Item.folded_town_boots" />
@@ -416,8 +415,8 @@
 		culture="Culture.vlandia"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="28" weight="0.2" build="0.35" key="0005AC0BC044314A4457B349656598876429217587CA893AB647627B3BA51745089A86890992B8D6000000000000000000000000000000000000000000F05041" />
-			<BodyPropertiesMax version="4" age="28" weight="0.2" build="0.35" key="0005AC0BC044314A4457B349656598876429217587CA893AB647627B3BA51745089A86890992B8D6000000000000000000000000000000000000000000F05041" />
+			<BodyProperties version="4" age="28" weight="0.0611" build="0.1713" key="0005DC0E404432CE4407B33B656090006429217587CA893AB647627B3BA51745017316150792B8D600000000000000000000000000000000000000005EF85044" />
+			<BodyPropertiesMax version="4" age="28" weight="0.0611" build="0.1713" key="0005DC0E404432CE4407B33B656090006429217587CA893AB647627B3BA51745017316150792B8D600000000000000000000000000000000000000005EF85044" />
 		</face>
 		<Traits>
 			<Trait id="Honor" value="-1" />
@@ -445,7 +444,7 @@
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_calicos_wit" />
 				<equipment slot="Head" id="Item.ce_jack_hat" />
-				<equipment slot="Body" id="Item.padded_leather_overcoat" />
+				<equipment slot="Body" id="Item.khuzait_civil_coat" />
 				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Gloves" id="Item.leather_gloves" />
 				<equipment slot="Leg" id="Item.fine_town_boots" />
@@ -453,7 +452,7 @@
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.vlandia_sword_2_t3" />
 				<equipment slot="Head" id="Item.ce_jack_hat" />
-				<equipment slot="Body" id="Item.fine_town_tunic" />
+				<equipment slot="Body" id="Item.khuzait_civil_coat" />
 				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Leg" id="Item.fine_town_boots" />
 			</EquipmentRoster>

@@ -555,7 +555,7 @@
 		weight="0.7"
 		appearance="1"
 		Type="OneHandedWeapon"
-		item_holsters="sword_left_hip_3:sword_left_hip_2:sword_left_hip:sword_back">
+		item_holsters="sword_left_hip_3:ce_right_hip:sword_left_hip_2:sword_left_hip">
 		<ItemComponent>
 			<Weapon
 				weapon_class="Dagger"
@@ -593,7 +593,7 @@
 		weight="0.7"
 		appearance="1"
 		Type="OneHandedWeapon"
-		item_holsters="dual_back">
+		item_holsters="ce_right_hip_off_hand">
 		<ItemComponent>
 			<Weapon
 				weapon_class="Dagger"

@@ -5,9 +5,15 @@ from kit import Atlas, Piece, curve, export, leather, rgb, smooth, stitch
 SIZE = 2048
 COLS = 52
 # The ring where the hat meets the head: centre, half width, half length and height.
-CX, CY, RX, RY, Z0 = 0.0, .044, .1035, .1290, 1.716
-TILT = -.045
-BRIM = .100
+CX, CY, RX, RY, Z0 = 0.0, .037, .1115, .1360, 1.693
+# Lower at the back than the front, and a little lower at the sides, to cover the top of the hair.
+TILT, SAG = .096, .010
+BRIM = .096
+HEIGHT = .141
+# Extra room for hair under the back of the brim.
+BUMP = .008
+# The size the texture picture was painted for.
+PRX, PRY, PBRIM = .1035, .1290, .100
 
 DARK = rgb(47, 47, 43)
 CLOTH = rgb(60, 60, 54)
@@ -20,7 +26,14 @@ def ring(phi, scale, z, grow=0.0):
     n = np.stack([np.sin(phi) / RX, np.cos(phi) / RY], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
     x, y = x + n[..., 0] * grow, y + n[..., 1] * grow
-    return np.stack([CX + x, CY + y, Z0 + z + TILT * y], -1)
+    return np.stack([CX + x, CY + y, Z0 + z + TILT * y - SAG * np.sin(phi) ** 2 * smooth(.08, 0, z)], -1)
+
+
+def picture(phi, grow):
+    """The same point in the texture picture, measured from its middle."""
+    n = np.stack([np.sin(phi) / PRX, np.cos(phi) / PRY], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    return np.stack([PRX * np.sin(phi), PRY * np.cos(phi)], -1) + n * np.asarray(grow)[..., None]
 
 
 def brim_shape(phi, k):
@@ -30,7 +43,7 @@ def brim_shape(phi, k):
     reach = BRIM * (1 + .05 * np.sin(2 * phi + .6) + .025 * np.sin(5 * phi + 1) + .012 * np.sin(11 * phi))
     left, right = .036, .060
     lift = np.where(np.sin(phi) > 0, right, left) * side
-    z = lift * k ** 3.2 - .016 * (1 - side) * k ** 1.3 + .004 * np.sin(3 * phi + .5) * k ** 2 + .0025 * np.sin(7 * phi) * k ** 3
+    z = lift * k ** 3.2 - .016 * (1 - side) * k ** 1.3 + BUMP * smooth(0, .22, k) * smooth(.75, .30, k) * smooth(.2, -.4, np.cos(phi)) + .004 * np.sin(3 * phi + .5) * k ** 2 + .0025 * np.sin(7 * phi) * k ** 3
     return reach * bend * (1 - .20 * side * k ** 3), z
 
 
@@ -43,29 +56,33 @@ def build(A, R):
     v = np.array([0, .05, .10, .20, .25, .34, .42, .47, .57, .64, .68, .80, .92, .97, 1.0])
     out = curve(v, [0, .05, .10, .20, .25, .34, .42, .47, .57, .64, .68, .80, .92, .97, 1.0],
                 [.001, .0065, .0075, .0065, .0030, .0065, .0055, .0025, .0055, .0050, .0004, .0002, .0026, .0032, .0012])
-    height = .114
-    P = np.stack([ring(phi, 1, height * k - .005 * (k == 0) + (.0035 * np.sin(2 * phi + 1) + .002 * np.sin(5 * phi)) * k, g + (.0012 * np.sin(9 * phi + 14 * k) if k < .66 else 0) - .0022 * np.sin(np.pi * k) * (k > .1)) for k, g in zip(v, out)])
+    P = np.stack([ring(phi, 1, HEIGHT * k - .005 * (k == 0) + (.0035 * np.sin(2 * phi + 1) + .002 * np.sin(5 * phi)) * k, g + (.0012 * np.sin(9 * phi + 14 * k) if k < .66 else 0) - .0022 * np.sin(np.pi * k) * (k > .1)) for k, g in zip(v, out)])
     pieces.append(Piece("crown", P, R["crown"].uv(u[None].repeat(len(v), 0), 1 - v[:, None].repeat(COLS + 1, 1)), flip=True))
 
     # Flat top, slightly sunken.
     k = np.array([1, .93, .84, .5, 0])
-    dip = np.array([0, .0004, -.0045, -.0075, -.0085])
+    dip = np.array([0, .0004, -.0030, -.0045, -.0050])
     edge = P[-1]
     mid = edge[:-1].mean(0)
     Q = np.stack([mid + (edge - mid) * a + [0, 0, d] for a, d in zip(k, dip)])
-    flat = np.stack([(Q[..., 0] - CX) / .30 + .5, .5 - (Q[..., 1] - CY) / .30], -1)
+    flat = np.stack([(Q[..., 0] - CX) * PRX / RX / .30 + .5, .5 - (Q[..., 1] - CY) * PRY / RY / .30], -1)
     pieces.append(Piece("top", Q, R["top"].uv(flat[..., 0], flat[..., 1]), flip=True))
 
     # Brim, top side, rolled edge and underside.
     k = np.array([-.05, .16, .36, .56, .74, .88, .965])
     grid = lambda ks, dz: np.stack([ring(phi, 1, brim_shape(phi, a)[1] + b, brim_shape(phi, a)[0]) for a, b in zip(ks, dz)])
-    place = lambda G, name: R[name].uv((G[..., 0] - CX) / .50 + .5, .5 - (G[..., 1] - CY) / .53)
+
+    def place(ks, name):
+        G = np.stack([picture(phi, brim_shape(phi, a)[0] * PBRIM / BRIM) for a in ks])
+        return R[name].uv(G[..., 0] / .50 + .5, .5 - G[..., 1] / .53)
+
     top = grid(k, [.0018, .0018, .0018, .0018, .0018, .002, .0026])
-    pieces.append(Piece("brim top", top, place(top, "brim_top")))
+    pieces.append(Piece("brim top", top, place(k, "brim_top")))
     rim = grid([.965, .995, 1.0, .985, .955], [.0026, .0016, -.0004, -.0024, -.0026])
     pieces.append(Piece("brim edge", rim, R["edge"].uv(u[None].repeat(5, 0), np.linspace(0, 1, 5)[:, None].repeat(COLS + 1, 1))))
-    low = grid(k[::-1] - [.01, 0, 0, 0, 0, 0, 0], [-.0026, -.002, -.0018, -.0018, -.0018, -.0018, -.0018])
-    pieces.append(Piece("brim under", low, place(low, "brim_low")))
+    under = k[::-1] - [.01, 0, 0, 0, 0, 0, 0]
+    low = grid(under, [-.0026, -.002, -.0018, -.0018, -.0018, -.0018, -.0018])
+    pieces.append(Piece("brim under", low, place(under, "brim_low")))
     # A short sweatband inside, so there is no gap when seen from below.
     band = np.stack([ring(phi, 1, z, g) for z, g in ((-.0018, 0), (.012, -.003), (.035, -.006))])
     pieces.append(Piece("sweatband", band, R["band"].uv(u[None].repeat(3, 0), np.array([0, .4, 1])[:, None].repeat(COLS + 1, 1))))
@@ -81,20 +98,20 @@ def paint(A):
         r = R[name]
         leather(r, DARK, wear=.30)
         x, y = r.s - .25, .265 - r.t
-        a = np.arctan2(x / RX, y / RY)
-        d = np.hypot(x / (RX + .05), y / (RY + .05))
-        shape = np.hypot(x, y) - np.hypot((RX) * np.sin(a), (RY) * np.cos(a))
+        a = np.arctan2(x / PRX, y / PRY)
+        d = np.hypot(x / (PRX + .05), y / (PRY + .05))
+        shape = np.hypot(x, y) - np.hypot((PRX) * np.sin(a), (PRY) * np.cos(a))
         # Rows of stitching following the brim, then a pattern of crossed lines between them.
         t = np.linspace(-np.pi, np.pi, 200)
         for g in (.014, .020, .046, .072, .078, .090):
-            pts = np.stack([.25 + RX * np.sin(t) * (1 + g / .115), .265 - RY * np.cos(t) * (1 + g / .115)], 1)
+            pts = np.stack([.25 + PRX * np.sin(t) * (1 + g / .115), .265 - PRY * np.cos(t) * (1 + g / .115)], 1)
             stitch(r, pts.tolist(), THREAD * .75, .0011, .0052)
         n = 30
         zig = []
         for i in range(n * 2 + 1):
             b = -np.pi + i * np.pi / n
             g = .024 if i % 2 else .068
-            zig.append((.25 + RX * np.sin(b) * (1 + g / .115), .265 - RY * np.cos(b) * (1 + g / .115)))
+            zig.append((.25 + PRX * np.sin(b) * (1 + g / .115), .265 - PRY * np.cos(b) * (1 + g / .115)))
         stitch(r, zig, THREAD * .7, .0011, .0050)
         crease = r.clouds(.05)
         r.tint(1 + .15 * crease)
@@ -132,7 +149,7 @@ def paint(A):
     leather(r, DARK, wear=.45)
     t = np.linspace(0, 2 * np.pi, 120)
     for g in (.80, .88):
-        stitch(r, [(.15 + RX * 1.02 * g * np.sin(b), .15 - RY * 1.02 * g * np.cos(b)) for b in t], THREAD * .8, .0011, .005)
+        stitch(r, [(.15 + PRX * 1.02 * g * np.sin(b), .15 - PRY * 1.02 * g * np.cos(b)) for b in t], THREAD * .8, .0011, .005)
     r = R["edge"]
     leather(r, DARK * 1.25, wear=.6)
     r.bump(2.2 * np.sin(r.s * 2 * np.pi / .0050 + r.t * 500))

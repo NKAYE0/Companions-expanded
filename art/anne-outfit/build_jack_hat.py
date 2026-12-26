@@ -4,14 +4,17 @@ from kit import Atlas, Piece, dome, export, leather, rgb, smooth
 
 SIZE = 2048
 # The ring where the hat meets the head: centre, half width, half length and height.
-CX, CY, RX, RY, Z0 = 0.0, .046, .1045, .1310, 1.722
-TILT = -.050
-CROWN = .107
+CX, CY, RX, RY, Z0 = 0.0, .040, .1110, .1370, 1.697
+# Lower at the back than the front, to cover the top of the hair.
+TILT = .083
+CROWN = .133
+# The crown height the texture picture was painted for.
+PAINTED = .107
 HALF_THICK = .0017
 # The crown's outline from the head ring to the middle of the top, and the distance over the surface to the middle.
 CROWN_HEIGHT = np.array([-.036, .090, .250, .482, .696, .830, .920, .964, .988, .996, 1.0]) * CROWN
 CROWN_SCALE = np.array([1.0, 1.012, 1.005, .985, .955, .90, .80, .64, .44, .21, 0])
-CROWN_ARC = np.concatenate([np.cumsum(np.hypot(np.diff(CROWN_HEIGHT), np.diff(CROWN_SCALE) * .117)[::-1])[::-1], [0]])
+CROWN_ARC = np.concatenate([np.cumsum(np.hypot(np.diff(CROWN_HEIGHT) * PAINTED / CROWN, np.diff(CROWN_SCALE) * .117)[::-1])[::-1], [0]])
 
 FELT = rgb(76, 72, 62)
 BRAID = rgb(162, 152, 128)
@@ -119,9 +122,9 @@ def build(R):
     pieces.append(Piece("brim outside", layer(rows[::-1], -ones), R["brim_out"].uv(u[None].repeat(len(rows), 0), spread(rows[::-1]))))
 
     # A sweatband and lining inside, so the hat is closed when seen from below.
-    band = [place(phi, np.full(cols, g), np.full(cols, h)) for h, g in ((-.0018, 0), (.012, -.003), (.040, -.006))]
+    band = [place(phi, np.full(cols, g), np.full(cols, h)) for h, g in ((-.0018, 0), (.012, -.003), (.048, -.006))]
     q, _ = around(phi)
-    for h, k in ((.080, .90), (.094, .72), (.099, 0)):
+    for h, k in ((.099, .90), (.115, .72), (.121, 0)):
         band.append(np.stack([CX + q[:, 0] * k, CY + q[:, 1] * k, Z0 + h + TILT * q[:, 1] * k], -1))
     pieces.append(Piece("lining", np.array(band), R["band"].uv(u[None].repeat(6, 0), spread([0, .2, .5, .8, .9, 1]))))
 

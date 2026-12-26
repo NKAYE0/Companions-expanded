@@ -47,11 +47,9 @@
 		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>
 	<Companion id="ce_jack" price="9000" rot_price="84500" rot_culture="tyroshi" partner="ce_anne">
-		<Battle slot="Body" item="pirate_armor2" />
-		<Battle slot="Cape" item="pirate_shoulders" />
+		<Battle slot="Item0" item="rapier" />
 		<Battle slot="Gloves" item="pirate_bracers" />
 		<Battle slot="Leg" item="pirate_boots" />
-		<Civilian slot="Body" item="tyroshi_garb" />
 	</Companion>
 	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />
