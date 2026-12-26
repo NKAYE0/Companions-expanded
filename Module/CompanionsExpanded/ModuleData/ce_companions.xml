@@ -389,15 +389,15 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.ce_red_tide" />
-				<equipment slot="Item1" id="Item.ce_left_hand" />
+				<equipment slot="Item0" id="Item.ce_anne_knife" />
+				<equipment slot="Item1" id="Item.ce_anne_knife" />
 				<equipment slot="Item2" id="Item.western_javelin_3_t4" />
 				<equipment slot="Head" id="Item.ce_anne_hat" />
 				<equipment slot="Body" id="Item.ce_anne_coat" />
 				<equipment slot="Leg" id="Item.folded_town_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.ce_left_hand" />
+				<equipment slot="Item0" id="Item.ce_anne_knife" />
 				<equipment slot="Head" id="Item.ce_anne_hat" />
 				<equipment slot="Body" id="Item.ce_anne_coat" />
 				<equipment slot="Leg" id="Item.folded_town_boots" />
@@ -444,6 +444,7 @@
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_calicos_wit" />
+				<equipment slot="Head" id="Item.ce_jack_hat" />
 				<equipment slot="Body" id="Item.padded_leather_overcoat" />
 				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Gloves" id="Item.leather_gloves" />
@@ -451,6 +452,7 @@
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.vlandia_sword_2_t3" />
+				<equipment slot="Head" id="Item.ce_jack_hat" />
 				<equipment slot="Body" id="Item.fine_town_tunic" />
 				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Leg" id="Item.fine_town_boots" />

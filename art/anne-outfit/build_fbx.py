@@ -1,5 +1,6 @@
 """Turns the finished models into FBX files with the game's own skeleton. Run: python build_fbx.py [path to human_skeleton.fbx]"""
 import glob
+import importlib.util
 import os
 import struct
 import sys
@@ -180,10 +181,26 @@ def write(name, bones):
         f.write(text)
 
 
+def write_weapon(name, models):
+    """Weapons have no bones, so they use the sword's FBX writer."""
+    spec = importlib.util.spec_from_file_location("sword_fbx", os.path.join(OUT, "..", "..", "the-blade-reforged", "build_fbx.py"))
+    sword = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sword)
+    parts = {}
+    for model in models:
+        for k, path in enumerate([os.path.join(OUT, model + ".npz")] + sorted(glob.glob(os.path.join(OUT, model + ".lod*.npz")))):
+            d = np.load(path)
+            uv = np.stack([d["UV"][:, 0], 1 - d["UV"][:, 1]], 1)
+            parts[model + (f".lod{k}" if k else "")] = {"v": d["P"].astype(float), "vt": uv.astype(float), "vn": d["N"].astype(float), "f": d["T"]}
+    sword.write_fbx(os.path.join(OUT, name + ".fbx"), parts, name)
+    print(name, {k: len(p["f"]) for k, p in parts.items()})
+
+
 def main():
     bones = read_skeleton(sys.argv[1] if len(sys.argv) > 1 else SKELETON)
-    for name in ("ce_anne_hat", "ce_anne_coat"):
+    for name in ("ce_anne_hat", "ce_anne_coat", "ce_jack_hat"):
         write(name, bones)
+    write_weapon("ce_anne_knife", ("ce_anne_knife", "ce_anne_knife_sheathed", "ce_anne_knife_sheath"))
 
 
 if __name__ == "__main__":

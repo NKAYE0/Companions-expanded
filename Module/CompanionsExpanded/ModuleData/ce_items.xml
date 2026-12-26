@@ -539,4 +539,140 @@
 			Civilian="true"
 			UseTeamColor="false" />
 	</Item>
+	<!-- Anne's knife. The left and right versions are for dual wielding with Realm of Thrones. -->
+	<Item
+		id="ce_anne_knife"
+		name="{=ce_anne_knife}Bonny's Knife"
+		value="6000"
+		is_merchandise="false"
+		body_name="bo_knife_a"
+		recalculate_body="false"
+		mesh="ce_anne_knife"
+		holster_mesh="ce_anne_knife_sheath"
+		holster_mesh_with_weapon="ce_anne_knife_sheathed"
+		holster_position_shift="0,0,-0.1"
+		culture="Culture.vlandia"
+		weight="0.7"
+		appearance="1"
+		Type="OneHandedWeapon"
+		item_holsters="sword_left_hip_3:sword_left_hip_2:sword_left_hip:sword_back">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Dagger"
+				weapon_balance="100"
+				speed_rating="116"
+				thrust_speed="103"
+				missile_speed="0"
+				weapon_length="55"
+				swing_damage="78"
+				swing_damage_type="Cut"
+				thrust_damage="64"
+				thrust_damage_type="Pierce"
+				physics_material="metal_weapon"
+				item_usage="onehanded_block_shield_swing_thrust_dagger">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			Civilian="true"
+			Stealth="true" />
+	</Item>
+	<Item
+		id="ce_anne_knife_left"
+		name="{=ce_anne_knife_left}Bonny's Knife (Left Hand)"
+		value="6000"
+		is_merchandise="false"
+		body_name="bo_knife_a"
+		recalculate_body="false"
+		mesh="ce_anne_knife"
+		holster_mesh="ce_anne_knife_sheath"
+		holster_mesh_with_weapon="ce_anne_knife_sheathed"
+		holster_position_shift="0,0,-0.1"
+		culture="Culture.vlandia"
+		weight="0.7"
+		appearance="1"
+		Type="OneHandedWeapon"
+		item_holsters="dual_back">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Dagger"
+				weapon_balance="100"
+				speed_rating="116"
+				thrust_speed="103"
+				missile_speed="0"
+				weapon_length="55"
+				swing_damage="78"
+				swing_damage_type="Cut"
+				thrust_damage="64"
+				thrust_damage_type="Pierce"
+				physics_material="metal_weapon"
+				item_usage="dual_shield">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			Civilian="true"
+			WoodenParry="true"
+			ForceAttachOffHandPrimaryItemBone="true"
+			HeldInOffHand="true" />
+	</Item>
+	<Item
+		id="ce_anne_knife_right"
+		name="{=ce_anne_knife_right}Bonny's Knife (Right Hand)"
+		value="6000"
+		is_merchandise="false"
+		body_name="bo_knife_a"
+		recalculate_body="false"
+		mesh="ce_anne_knife"
+		holster_mesh="ce_anne_knife_sheath"
+		holster_mesh_with_weapon="ce_anne_knife_sheathed"
+		holster_position_shift="0,0,-0.1"
+		culture="Culture.vlandia"
+		weight="0.7"
+		appearance="1"
+		Type="OneHandedWeapon"
+		item_holsters="sword_left_hip_3:sword_left_hip_2:sword_left_hip:sword_back">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Dagger"
+				weapon_balance="100"
+				speed_rating="116"
+				thrust_speed="103"
+				missile_speed="0"
+				weapon_length="55"
+				swing_damage="78"
+				swing_damage_type="Cut"
+				thrust_damage="64"
+				thrust_damage_type="Pierce"
+				physics_material="metal_weapon"
+				item_usage="dual_shield_thrust">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_jack_hat"
+		name="{=ce_jack_hat}Rackham's Tricorne"
+		value="1800"
+		is_merchandise="false"
+		mesh="ce_jack_hat"
+		culture="Culture.vlandia"
+		weight="0.4"
+		appearance="1"
+		Type="HeadArmor">
+		<ItemComponent>
+			<Armor
+				head_armor="14"
+				has_gender_variations="false"
+				hair_cover_type="type1"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
 </Items>

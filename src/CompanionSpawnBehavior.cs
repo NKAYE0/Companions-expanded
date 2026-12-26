@@ -36,6 +36,7 @@ namespace CompanionsExpanded
 
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
+            WeaponDamage.Apply();
             CompanionLoadouts.PrepareEquipment();
         }
 

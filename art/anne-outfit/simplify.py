@@ -4,7 +4,8 @@ import bpy
 import numpy as np
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
-LEVELS = {"ce_anne_coat": (.50, .22, .08), "ce_anne_hat": (.45, .18, .08)}
+LEVELS = {"ce_anne_coat": (.50, .22, .08), "ce_anne_hat": (.45, .18, .08), "ce_jack_hat": (.45, .18, .07),
+          "ce_anne_knife": (.45, .18, .06), "ce_anne_knife_sheathed": (.45, .18, .06), "ce_anne_knife_sheath": (.50, .25, .12)}
 
 for name, ratios in LEVELS.items():
     d = np.load(os.path.join(OUT, name + ".npz"))
