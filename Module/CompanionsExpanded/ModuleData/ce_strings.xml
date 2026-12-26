@@ -31,31 +31,34 @@
 	<string id="backstory_d.ce_meribald" text="{=ce_meribald_d}For my young days, and more pride than you would think. I ask only a little coin for the villages. Dog eats scraps, and I eat what Dog leaves." />
 	<string id="ce_bio.ce_meribald" text="{=ce_meribald_bio}A barefoot holy man who walks from village to village with his staff, his salt fish and his dog. He was a soldier once, and mends broken men because he remembers being one." />
 	<!-- Billy Bones -->
-	<string id="prebackstory.ce_bones" text="{=ce_bones_pre}If you are looking for a crewman, talk to the crewman. If you are looking for trouble, there is the door." />
-	<string id="backstory_a.ce_bones" text="{=ce_bones_a}I was taken off the street as a boy and put aboard a warship. Three years in chains, near enough. Then a pirate took the ship and gave me a choice, and I made it with a blade in my hand." />
-	<string id="backstory_b.ce_bones" text="{=ce_bones_b}I rose to bosun because the men believed me when I told them something. That is worth more than a captain. A captain can lie to a crew. A bosun has to look at them after." />
-	<string id="backstory_c.ce_bones" text="{=ce_bones_c}In the end I believed in the men more than in the captain, and it went badly for everyone. There was an island and a deal of gold. I will not say more, and you should not ask in here." />
+	<string id="prebackstory.ce_bones" text="{=ce_bones_pre}Billy Bones. If you are after the captain, I have not got one. If you are after an honest answer, sit down." />
+	<string id="backstory_a.ce_bones" text="{=ce_bones_a}My parents spoke out against the press gangs, so the press gangs came for their son. I was only a boy. Three years I hauled rope for the men who stole me, until pirates took the ship and put a blade in my hand." />
+	<string id="backstory_b.ce_bones" text="{=ce_bones_b}I found the man who had taken me, and after that I could not go home. The crew became my family instead." />
+	<string id="backstory_c.ce_bones" text="" />
 	<string id="response_1.ce_bones" text="{=ce_bones_r1}A man the crew trusts is just what I need." />
-	<string id="response_2.ce_bones" text="{=ce_bones_r2}An island and a deal of gold, you say?" />
-	<string id="backstory_d.ce_bones" text="{=ce_bones_d}Forget I spoke. I can fight, I can run a deck, and I can turn forty drunkards into a crew by noon. Deal straight with the men and you will have no quarrel with me." />
-	<string id="ce_bio.ce_bones" text="{=ce_bones_bio}A towering bosun who was pressed into the navy as a boy and turned pirate as a man. Crews trust him because he looks after them, and captains fear him for the same reason." />
+	<string id="response_2.ce_bones" text="{=ce_bones_r2}What became of this captain of yours?" />
+	<string id="ce_answer_1.ce_bones" text="{=ce_bones_d1}Then we start well. I will keep your people fed, sober and pulling the same way, and I will stand at the front when the blades come out. Pay fair and deal straight with them. That is all I ask." />
+	<string id="backstory_d.ce_bones" text="{=ce_bones_d}Still chasing gold, last I heard, and too many good men drowned for it. I will follow you while you are worth following. Lie to your own people and I will be the first to say so. Until then, fair pay buys you a good quartermaster." />
+	<string id="ce_bio.ce_bones" text="{=ce_bones_bio}A towering bosun, stolen from his parents by a press gang as a boy and turned pirate as a man. Crews trust Billy Bones because he looks after them, and captains are wary of him for the same reason." />
 	<!-- John Silver -->
 	<string id="prebackstory.ce_silver" text="{=ce_silver_pre}Before you say anything, whatever you have heard about the pork was not my fault." />
-	<string id="backstory_a.ce_silver" text="{=ce_silver_a}John Silver. I went to sea as a ship's cook, on the strength of having once stood near a cook. By the time anyone noticed, I knew something they needed, and so I was not thrown over the side." />
-	<string id="backstory_b.ce_silver" text="{=ce_silver_b}That is the whole trick, you see. Do not be strong. Be necessary. I told the men a story every morning, who had done what, who had shamed himself, and they loved me for it." />
-	<string id="backstory_c.ce_silver" text="{=ce_silver_c}Then I gave a leg to keep them from giving up a good deal more, and they began to call me something else. A king, some said. It is a strange thing to be believed after a lifetime of lying." />
+	<string id="backstory_a.ce_silver" text="{=ce_silver_a}John Silver. I went to sea as a ship's cook, on the strength of having once stood near a cook. By the time anyone noticed, I knew something they needed, so nobody threw me over the side." />
+	<string id="backstory_b.ce_silver" text="" />
+	<string id="backstory_c.ce_silver" text="" />
 	<string id="response_1.ce_silver" text="{=ce_silver_r1}A man who can hold a crew with words is worth his pay." />
 	<string id="response_2.ce_silver" text="{=ce_silver_r2}How much of that was true?" />
-	<string id="backstory_d.ce_silver" text="{=ce_silver_d}The leg, certainly. For the rest, you would want to hire me and watch closely. I keep stores, I keep secrets and I keep men cheerful. I do not, I should say, keep to recipes." />
-	<string id="ce_bio.ce_silver" text="{=ce_silver_bio}He joined his first crew by claiming to be a cook. He was not a cook. John Silver has talked his way into and out of every berth since, at the cost of one good leg." />
+	<string id="ce_answer_1.ce_silver" text="{=ce_silver_d1}Then we understand each other. I will keep your stores, your secrets and the spirits of your men, and I will ask a fair wage for all three. Only do not ask me to cook." />
+	<string id="backstory_d.ce_silver" text="{=ce_silver_d}Why every word! Hire me and watch closely. You will find I am honest with the people I need, and I intend to need you for some time." />
+	<string id="ce_bio.ce_silver" text="{=ce_silver_bio}He joined his first crew by claiming to be a cook. He was not a cook. John Silver has talked his way into and out of every berth since." />
 	<!-- Eleanor Guthrie -->
 	<string id="prebackstory.ce_eleanor" text="{=ce_eleanor_pre}You are standing in my light, and you are not here to buy. So you want to hire. Go on." />
-	<string id="backstory_a.ce_eleanor" text="{=ce_eleanor_a}I had an island. Not on paper, but every cask, bolt and barrel stolen in those waters passed over my counter. Captains who feared no navy took off their hats when I told them no." />
-	<string id="backstory_b.ce_eleanor" text="{=ce_eleanor_b}Then a man named Hornigold, whom I had fed and flattered for years, bought his own pardon by selling me. He put me in irons and sent me over the sea to be hanged as an example." />
-	<string id="backstory_c.ce_eleanor" text="{=ce_eleanor_c}I did not care to be an example. A gaoler can be bribed, a clerk can be hurried, and a ship's manifest can say whatever a clever woman writes on it. Justice is still looking for me, I believe." />
+	<string id="backstory_a.ce_eleanor" text="{=ce_eleanor_a}Eleanor Guthrie. I had an island once. Not on paper, but every cask and barrel stolen in those waters passed over my counter, and captains who feared no navy took off their hats when I told them no." />
+	<string id="backstory_b.ce_eleanor" text="{=ce_eleanor_b}Then a man I had fed and flattered for years bought his own pardon by selling me. He put me on a ship to be hanged as an example. I did not care to be an example, so here I am." />
+	<string id="backstory_c.ce_eleanor" text="" />
 	<string id="response_1.ce_eleanor" text="{=ce_eleanor_r1}If you can run a port, you can run my stores." />
-	<string id="response_2.ce_eleanor" text="{=ce_eleanor_r2}And if this Hornigold comes looking for you?" />
-	<string id="backstory_d.ce_eleanor" text="{=ce_eleanor_d}Then I hope he brings his purse, because he owes me an island. I will make you richer than you were. I will also tell you when you are being a fool. Both services are included." />
+	<string id="response_2.ce_eleanor" text="{=ce_eleanor_r2}And if this man comes looking for you?" />
+	<string id="ce_answer_1.ce_eleanor" text="{=ce_eleanor_d1}I can run your stores, your accounts and most of your officers. You will be richer by the end of the season. Pay me properly, and do not argue with me about prices." />
+	<string id="backstory_d.ce_eleanor" text="{=ce_eleanor_d}Then I hope he brings his purse, because he owes me an island. I will make you money, and I will tell you when you are being a fool. Both services are included." />
 	<string id="ce_bio.ce_eleanor" text="{=ce_eleanor_bio}She ran the trade of a whole pirate port from behind a desk. Betrayed, seized by a pirate hunter and shipped off to hang, Eleanor Guthrie slipped the noose and means to build something new." />
 	<!-- Flokmar the Mad -->
 	<string id="prebackstory.ce_flokmar" text="{=ce_flokmar_pre}Shh! The table is talking. Oak. Very proud. Hee hee! No, no, sit, it likes you." />

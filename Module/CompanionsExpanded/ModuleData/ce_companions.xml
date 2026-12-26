@@ -148,7 +148,7 @@
 		id="ce_bones"
 		name="{=ce_name_bones}Billy Bones"
 		voice="earnest"
-		age="33"
+		age="30"
 		level="22"
 		default_group="Infantry"
 		is_template="false"
@@ -156,42 +156,43 @@
 		culture="Culture.vlandia"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="33" weight="0.4" build="0.85" key="0000100216B400C1C66F69A052632C57D98458CAA8CA55C96B66BB47ACB9C85407ABA6780A886647000000000000000000000000000000000000000001C82000" />
-			<BodyPropertiesMax version="4" age="33" weight="0.4" build="0.85" key="0000100216B400C1C66F69A052632C57D98458CAA8CA55C96B66BB47ACB9C85407ABA6780A886647000000000000000000000000000000000000000001C82000" />
+			<BodyProperties version="4" age="30" weight="0.4123" build="1" key="0002140080B405DAC66F69AF52B32CF7D98458CAA8CA55C96B66BB47ACB9C85402EF66250E886647000000000000000000000000000000000000000001C82000" />
+			<BodyPropertiesMax version="4" age="30" weight="0.4123" build="1" key="0002140080B405DAC66F69AF52B32CF7D98458CAA8CA55C96B66BB47ACB9C85402EF66250E886647000000000000000000000000000000000000000001C82000" />
 		</face>
 		<Traits>
 			<Trait id="Honor" value="1" />
 			<Trait id="Valor" value="1" />
 			<Trait id="Generosity" value="1" />
-			<Trait id="Calculating" value="1" />
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="170" />
-			<skill id="TwoHanded" value="90" />
-			<skill id="Athletics" value="170" />
+			<skill id="OneHanded" value="190" />
+			<skill id="TwoHanded" value="60" />
 			<skill id="Throwing" value="110" />
-			<skill id="Leadership" value="150" />
+			<skill id="Athletics" value="190" />
 			<skill id="Tactics" value="90" />
-			<skill id="Steward" value="80" />
-			<skill id="Mariner" value="170" />
-			<skill id="Boatswain" value="190" />
-			<skill id="Shipmaster" value="110" />
+			<skill id="Roguery" value="180" />
+			<skill id="Charm" value="110" />
+			<skill id="Leadership" value="220" />
+			<skill id="Steward" value="90" />
+			<skill id="Mariner" value="250" />
+			<skill id="Boatswain" value="250" />
+			<skill id="Shipmaster" value="290" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_bosuns_word" />
-				<equipment slot="Item1" id="Item.western_javelin_3_t4" />
-				<equipment slot="Item2" id="Item.highland_scouts_shield" />
-				<equipment slot="Body" id="Item.padded_leather_overcoat" />
-				<equipment slot="Cape" id="Item.stitched_leather_shoulders" />
-				<equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
-				<equipment slot="Leg" id="Item.folded_town_boots" />
+				<equipment slot="Head" id="Item.pilgrim_hood" />
+				<equipment slot="Body" id="Item.stitched_leather_vest" />
+				<equipment slot="Cape" id="Item.battania_civil_cape" />
+				<equipment slot="Gloves" id="Item.strapped_leather_bracers" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.hooked_cleaver" />
-				<equipment slot="Body" id="Item.footmans_tunic" />
-				<equipment slot="Leg" id="Item.folded_town_boots" />
+				<equipment slot="Body" id="Item.leather_coat_over_cloth" />
+				<equipment slot="Cape" id="Item.battania_shoulder_strap" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>
@@ -199,7 +200,7 @@
 		id="ce_silver"
 		name="{=ce_name_silver}John Silver"
 		voice="ironic"
-		age="34"
+		age="31"
 		level="20"
 		default_group="Infantry"
 		is_template="false"
@@ -207,41 +208,38 @@
 		culture="Culture.empire"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="34" weight="0.4" build="0.5" key="0005100C8000030952722B57125576F5232384586361A9027B355D2470527234029AB02409682751000000000000000000000000000000000000000073201040" />
-			<BodyPropertiesMax version="4" age="34" weight="0.4" build="0.5" key="0005100C8000030952722B57125576F5232384586361A9027B355D2470527234029AB02409682751000000000000000000000000000000000000000073201040" />
+			<BodyProperties version="4" age="31" weight="0.4" build="0.5" key="0005100C8000034252722B57125576F5232384586361A9027B355D2470527234029AB02409682751000000000000000000000000000000000000000073201040" />
+			<BodyPropertiesMax version="4" age="31" weight="0.4" build="0.5" key="0005100C8000034252722B57125576F5232384586361A9027B355D2470527234029AB02409682751000000000000000000000000000000000000000073201040" />
 		</face>
 		<Traits>
 			<Trait id="Honor" value="-1" />
 			<Trait id="Calculating" value="2" />
-			<Trait id="Valor" value="1" />
-			<Trait id="Generosity" value="1" />
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="Charm" value="200" />
-			<skill id="Roguery" value="190" />
-			<skill id="Steward" value="150" />
+			<skill id="OneHanded" value="90" />
+			<skill id="TwoHanded" value="30" />
+			<skill id="Athletics" value="70" />
+			<skill id="Tactics" value="200" />
+			<skill id="Roguery" value="220" />
+			<skill id="Charm" value="300" />
 			<skill id="Leadership" value="120" />
 			<skill id="Trade" value="110" />
-			<skill id="Tactics" value="110" />
-			<skill id="OneHanded" value="100" />
-			<skill id="Athletics" value="60" />
+			<skill id="Steward" value="150" />
 			<skill id="Mariner" value="90" />
 			<skill id="Boatswain" value="100" />
+			<skill id="Shipmaster" value="50" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.ce_cooks_crutch" />
-				<equipment slot="Item1" id="Item.hooked_cleaver" />
+				<equipment slot="Item0" id="Item.peasant_hammer_2_t1" />
 				<equipment slot="Body" id="Item.studded_leather_coat" />
-				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Gloves" id="Item.leather_gloves" />
 				<equipment slot="Leg" id="Item.wrapped_leather_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.hooked_cleaver" />
-				<equipment slot="Body" id="Item.tied_cloth_tunic" />
-				<equipment slot="Cape" id="Item.wrapped_scarf" />
+				<equipment slot="Body" id="Item.nordic_sloven" />
 				<equipment slot="Leg" id="Item.wrapped_leather_boots" />
 			</EquipmentRoster>
 		</Equipments>
@@ -259,38 +257,36 @@
 		culture="Culture.empire"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="28" weight="0.3" build="0.35" key="00006801904410066436583353C5743893B76C7627786754569AB47979575AE801E776130E7A225F00000000000000000000000000000000000000001CE41083" />
-			<BodyPropertiesMax version="4" age="28" weight="0.3" build="0.35" key="00006801904410066436583353C5743893B76C7627786754569AB47979575AE801E776130E7A225F00000000000000000000000000000000000000001CE41083" />
+			<BodyProperties version="4" age="28" weight="0.1744" build="0.2883" key="000018008044100E6436583353C5743893B76C7627786754569AB47989575AE301743615077A225F00000000000000000000000000000000000000003AE41083" />
+			<BodyPropertiesMax version="4" age="28" weight="0.1744" build="0.2883" key="000018008044100E6436583353C5743893B76C7627786754569AB47989575AE301743615077A225F00000000000000000000000000000000000000003AE41083" />
 		</face>
 		<Traits>
-			<Trait id="Calculating" value="2" />
-			<Trait id="Valor" value="1" />
 			<Trait id="Honor" value="-1" />
+			<Trait id="Valor" value="1" />
 			<Trait id="Mercy" value="-1" />
+			<Trait id="Calculating" value="2" />
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="Trade" value="200" />
-			<skill id="Steward" value="190" />
-			<skill id="Charm" value="140" />
-			<skill id="Leadership" value="130" />
-			<skill id="Roguery" value="110" />
-			<skill id="Tactics" value="80" />
 			<skill id="OneHanded" value="50" />
 			<skill id="Riding" value="50" />
+			<skill id="Tactics" value="80" />
+			<skill id="Roguery" value="110" />
+			<skill id="Charm" value="140" />
+			<skill id="Leadership" value="130" />
+			<skill id="Trade" value="200" />
+			<skill id="Steward" value="190" />
 			<skill id="Boatswain" value="50" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_letter_opener" />
-				<equipment slot="Body" id="Item.padded_leather_overcoat" />
-				<equipment slot="Cape" id="Item.wrapped_scarf" />
-				<equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
+				<equipment slot="Body" id="Item.cut_dress" />
 				<equipment slot="Leg" id="Item.fine_town_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.ce_letter_opener" />
-				<equipment slot="Body" id="Item.vlandian_dress" />
+				<equipment slot="Body" id="Item.cut_dress" />
 				<equipment slot="Leg" id="Item.fine_town_boots" />
 			</EquipmentRoster>
 		</Equipments>

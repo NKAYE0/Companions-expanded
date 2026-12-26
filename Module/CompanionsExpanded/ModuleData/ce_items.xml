@@ -59,9 +59,26 @@
 			<Piece id="spear_handle_1" Type="Handle" scale_factor="100" />
 		</Pieces>
 	</CraftedItem>
+	<!-- Billy's rapier with Realm of Thrones. -->
+	<CraftedItem
+		id="ce_bosuns_word_rot"
+		name="{=ce_billys_blade}Billy's Blade"
+		crafting_template="OneHandedSword"
+		culture="Culture.empire"
+		value="13232"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_billys_blade_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_billys_blade_guard" Type="Guard" scale_factor="100" />
+			<Piece id="ce_billys_blade_grip" Type="Handle" scale_factor="100" />
+			<Piece id="ce_billys_blade_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- Billy's sword without Realm of Thrones. -->
 	<CraftedItem
 		id="ce_bosuns_word"
-		name="{=ce_bosuns_word}The Bosun's Word"
+		name="{=ce_billys_blade}Billy's Blade"
 		crafting_template="OneHandedSword"
 		culture="Culture.vlandia"
 		value="700"

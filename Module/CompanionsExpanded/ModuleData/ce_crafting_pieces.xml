@@ -61,4 +61,33 @@
 			<Material id="Iron3" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Billy's Blade. The same as the rapier from Realm of Thrones. -->
+	<CraftingPiece id="ce_billys_blade_blade" name="{=ce_billys_piece_blade}Billy's Blade" tier="5" piece_type="Blade" mesh="Rapier_Blade" culture="Culture.empire" length="98" weight="0.7" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="Rapier_Scabbard">
+			<Thrust damage_type="Pierce" damage_factor="4.0" />
+			<Swing damage_type="Cut" damage_factor="4.0" />
+		</BladeData>
+		<Materials>
+			<Material id="Iron5" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_billys_blade_guard" name="{=ce_billys_blade_piece_guard}Billy's Guard" tier="5" piece_type="Guard" mesh="Rapier_Guard" culture="Culture.empire" length="3" weight="0.20" is_hidden="true">
+		<BuildData next_piece_offset="0" />
+		<StatContributions armor_bonus="3" />
+		<Materials>
+			<Material id="Iron4" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_billys_blade_grip" name="{=ce_billys_blade_piece_grip}Billy's Grip" tier="5" piece_type="Handle" mesh="Rapier_Handle" culture="Culture.empire" length="11" weight="0.2" is_hidden="true">
+		<BuildData piece_offset="0" previous_piece_offset="0" next_piece_offset="0" />
+		<Materials>
+			<Material id="Iron5" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_billys_blade_pommel" name="{=ce_billys_blade_piece_pommel}Billy's Pommel" tier="5" piece_type="Pommel" mesh="Rapier_Pommel" culture="Culture.empire" length="2" weight="0.2" is_hidden="true">
+		<Materials>
+			<Material id="Iron3" count="1" />
+		</Materials>
+	</CraftingPiece>
 </CraftingPieces>

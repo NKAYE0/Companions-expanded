@@ -13,23 +13,22 @@
 	<Companion id="ce_meribald" price="1500" rot_price="8000" rot_culture="river">
 		<Battle slot="Body" item="bracken_garb" />
 	</Companion>
-	<Companion id="ce_bones" price="5000" rot_price="20000" rot_culture="dragonstone">
-		<Battle slot="Body" item="pirate_armor1" />
-		<Battle slot="Cape" item="pirate_shoulders" />
+	<Companion id="ce_bones" price="5000" rot_price="20000" rot_culture="sturgia">
+		<Battle slot="Item0" item="ce_bosuns_word_rot" />
+		<Battle slot="Body" item="ironborn_armor" />
 		<Battle slot="Gloves" item="pirate_bracers" />
 		<Battle slot="Leg" item="pirate_boots" />
+		<Civilian slot="Body" item="ironborn_garb" />
+		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>
 	<Companion id="ce_silver" price="4000" rot_price="17000" rot_culture="empire">
-		<Battle slot="Body" item="pirate_armor2" />
+		<Battle slot="Body" item="pirate_armor3" />
 		<Battle slot="Gloves" item="pirate_bracers" />
 		<Battle slot="Leg" item="pirate_boots" />
-		<Civilian slot="Body" item="braavosi_garb" />
+		<Civilian slot="Body" item="nightswatch_garb" />
+		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>
-	<Companion id="ce_eleanor" price="3500" rot_price="12500" rot_culture="empire">
-		<Battle slot="Leg" item="andal_noble_boots2" />
-		<Civilian slot="Body" item="andal_noble_dress5" />
-		<Civilian slot="Leg" item="andal_noble_female_shoes" />
-	</Companion>
+	<Companion id="ce_eleanor" price="3500" rot_price="12500" rot_culture="empire" />
 	<Companion id="ce_flokmar" price="6000" rot_price="21000" rot_culture="sturgia">
 		<Battle slot="Body" item="ironborn_leather_armor" />
 		<Battle slot="Leg" item="ironborn_boots" />
