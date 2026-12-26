@@ -312,8 +312,8 @@
 		culture="Culture.sturgia"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="39" weight="0.15" build="0.4" key="0000180600000500BC7048192589DD69784A747472708A0097A86A068116A60B00EDB0030E7AC393000000000000000000000000000000000000000053B82002" />
-			<BodyPropertiesMax version="4" age="39" weight="0.15" build="0.4" key="0000180600000500BC7048192589DD69784A747472708A0097A86A068116A60B00EDB0030E7AC393000000000000000000000000000000000000000053B82002" />
+			<BodyProperties version="4" age="39" weight="0.1284" build="0.4769" key="000060015B0004C0BC7048192589DD69786A747472708A0097A86A068116A60B03D720370D7AC39300000000000000000000000000000000000000004BC02006" />
+			<BodyPropertiesMax version="4" age="39" weight="0.1284" build="0.4769" key="000060015B0004C0BC7048192589DD69786A747472708A0097A86A068116A60B03D720370D7AC39300000000000000000000000000000000000000004BC02006" />
 		</face>
 		<Traits>
 			<Trait id="Valor" value="2" />
@@ -340,11 +340,9 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.ce_keelbiter" />
-				<equipment slot="Item1" id="Item.western_javelin_3_t4" />
+				<equipment slot="Item0" id="Item.vlandia_axe_1_t3" />
 				<equipment slot="Body" id="Item.sleeveless_fur_coat" />
 				<equipment slot="Cape" id="Item.wolf_shoulder" />
-				<equipment slot="Gloves" id="Item.strapped_leather_bracers" />
 				<equipment slot="Leg" id="Item.battania_fur_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
