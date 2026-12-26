@@ -16,4 +16,14 @@
 			<AvailablePiece id="ce_reforged_blade_pommel" />
 		</xsl:copy>
 	</xsl:template>
+	<!-- Lets Wit be used in one hand. -->
+	<xsl:template match="WeaponDescription[@id='OneHandedSword']/AvailablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<AvailablePiece id="ce_wit_blade" />
+			<AvailablePiece id="ce_wit_guard" />
+			<AvailablePiece id="ce_wit_grip" />
+			<AvailablePiece id="ce_wit_pommel" />
+		</xsl:copy>
+	</xsl:template>
 </xsl:stylesheet>

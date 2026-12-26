@@ -7,16 +7,11 @@
 		<Battle slot="Body" item="nightswatch_garb" />
 		<Civilian slot="Leg" item="ranger_boots" />
 	</Companion>
-	<Companion id="ce_dunstan" price="9000" rot_price="52000" rot_culture="crownlands">
+	<Companion id="ce_dunstan" price="9000" rot_price="40500" rot_culture="crownlands">
 		<Battle slot="Head" item="dunc_helmet" />
-		<Battle slot="Body" item="chain_armor_long_tabbard" />
-		<Battle slot="Cape" item="tabard_pauldrons2" />
-		<Battle slot="Gloves" item="common_bracers" />
-		<Battle slot="Leg" item="common_boots" />
-		<Civilian slot="Body" item="andal_robe5" />
 	</Companion>
 	<Companion id="ce_meribald" price="1500" rot_price="8000" rot_culture="river">
-		<Civilian slot="Body" item="andal_robe5" />
+		<Battle slot="Body" item="bracken_garb" />
 	</Companion>
 	<Companion id="ce_bones" price="5000" rot_price="20000" rot_culture="dragonstone">
 		<Battle slot="Body" item="pirate_armor1" />
@@ -47,7 +42,7 @@
 		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>
 	<Companion id="ce_jack" price="9000" rot_price="84500" rot_culture="tyroshi" partner="ce_anne">
-		<Battle slot="Item0" item="rapier" />
+		<Battle slot="Item0" item="ce_calicos_wit_rot" />
 		<Battle slot="Gloves" item="pirate_bracers" />
 		<Battle slot="Leg" item="pirate_boots" />
 	</Companion>

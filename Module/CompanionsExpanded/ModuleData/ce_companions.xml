@@ -58,7 +58,7 @@
 		id="ce_dunstan"
 		name="{=ce_name_dunstan}Ser Dunstan the Tall"
 		voice="earnest"
-		age="26"
+		age="19"
 		level="24"
 		default_group="Infantry"
 		is_template="false"
@@ -66,42 +66,39 @@
 		culture="Culture.vlandia"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="26" weight="0.75" build="1.0" key="000010050000300233821857532569D41066841B71415A515D56762987126334018A901308692C53000000000000000000000000000000000000000057F81042" />
-			<BodyPropertiesMax version="4" age="26" weight="0.75" build="1.0" key="000010050000300233821857532569D41066841B71415A515D56762987126334018A901308692C53000000000000000000000000000000000000000057F81042" />
+			<BodyProperties version="4" age="19" weight="0.8225" build="0.0787" key="0000A808C000301B33821857532569D41066841B71415A515D5676298712633400F1C0030F692C53000000000000000000000000000000000000000053F81042" />
+			<BodyPropertiesMax version="4" age="19" weight="0.8225" build="0.0787" key="0000A808C000301B33821857532569D41066841B71415A515D5676298712633400F1C0030F692C53000000000000000000000000000000000000000053F81042" />
 		</face>
 		<Traits>
 			<Trait id="Honor" value="2" />
-			<Trait id="Valor" value="2" />
-			<Trait id="Mercy" value="1" />
+			<Trait id="Valor" value="1" />
+			<Trait id="Mercy" value="2" />
 			<Trait id="Generosity" value="1" />
-			<Trait id="Calculating" value="-1" />
+			<Trait id="Calculating" value="-2" />
 		</Traits>
 		<skills>
 			<skill id="OneHanded" value="190" />
 			<skill id="TwoHanded" value="140" />
 			<skill id="Polearm" value="130" />
-			<skill id="Athletics" value="200" />
 			<skill id="Riding" value="120" />
-			<skill id="Leadership" value="70" />
-			<skill id="Charm" value="50" />
+			<skill id="Athletics" value="230" />
 			<skill id="Crafting" value="40" />
+			<skill id="Charm" value="110" />
+			<skill id="Leadership" value="70" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.ce_old_mans_sword" />
-				<equipment slot="Item1" id="Item.ce_falling_star_shield" />
-				<equipment slot="Item2" id="Item.vlandia_lance_1_t3" />
-				<equipment slot="Head" id="Item.full_helm_over_mail_coif" />
-				<equipment slot="Body" id="Item.hauberk" />
-				<equipment slot="Cape" id="Item.mail_shoulders" />
-				<equipment slot="Gloves" id="Item.mail_mitten" />
-				<equipment slot="Leg" id="Item.mail_chausses" />
+				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
+				<equipment slot="Item1" id="Item.vlandia_lance_1_t3" />
+				<equipment slot="Body" id="Item.aserai_civil_f" />
+				<equipment slot="Cape" id="Item.padded_leather_shoulders" />
+				<equipment slot="Gloves" id="Item.leather_gloves" />
+				<equipment slot="Leg" id="Item.sturgia_boots_a" />
 				<equipment slot="Horse" id="Item.sumpter_horse" />
 				<equipment slot="HorseHarness" id="Item.light_harness" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.vlandia_sword_2_t3" />
-				<equipment slot="Body" id="Item.hemp_tunic" />
+				<equipment slot="Body" id="Item.aserai_civil_f" />
 				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Leg" id="Item.strapped_leather_boots" />
 			</EquipmentRoster>
@@ -111,7 +108,7 @@
 		id="ce_meribald"
 		name="{=ce_name_meribald}Septon Meribald"
 		voice="softspoken"
-		age="58"
+		age="65"
 		level="16"
 		default_group="Infantry"
 		is_template="false"
@@ -119,33 +116,31 @@
 		culture="Culture.vlandia"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="58" weight="0.55" build="0.55" key="0005280B4000340038716B50212852B8845A7E6426849A2395757F277207138603AA90350A848C3400000000000000000000000000000000000000006B500002" />
-			<BodyPropertiesMax version="4" age="58" weight="0.55" build="0.55" key="0005280B4000340038716B50212852B8845A7E6426849A2395757F277207138603AA90350A848C3400000000000000000000000000000000000000006B500002" />
+			<BodyProperties version="4" age="65" weight="0" build="0.0077" key="0005CC0AD70039C038716B50212852B8845A7E6426849A2395757F27C20713860B8000BF08848C3400000000000000000000000000000000000000007F000002" />
+			<BodyPropertiesMax version="4" age="65" weight="0" build="0.0077" key="0005CC0AD70039C038716B50212852B8845A7E6426849A2395757F27C20713860B8000BF08848C3400000000000000000000000000000000000000007F000002" />
 		</face>
 		<Traits>
+			<Trait id="Honor" value="2" />
 			<Trait id="Mercy" value="2" />
 			<Trait id="Generosity" value="2" />
-			<Trait id="Honor" value="1" />
-			<Trait id="Valor" value="1" />
 		</Traits>
 		<skills>
-			<skill id="Medicine" value="190" />
-			<skill id="Charm" value="130" />
-			<skill id="Steward" value="110" />
-			<skill id="Scouting" value="120" />
+			<skill id="OneHanded" value="50" />
+			<skill id="Polearm" value="50" />
 			<skill id="Athletics" value="130" />
-			<skill id="TwoHanded" value="70" />
-			<skill id="Polearm" value="60" />
+			<skill id="Scouting" value="130" />
+			<skill id="Charm" value="130" />
+			<skill id="Leadership" value="60" />
+			<skill id="Steward" value="110" />
+			<skill id="Medicine" value="240" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.ce_walking_staff" />
 				<equipment slot="Head" id="Item.pilgrim_hood" />
-				<equipment slot="Body" id="Item.patched_gambeson" />
-				<equipment slot="Gloves" id="Item.roughtied_leather_bracers" />
+				<equipment slot="Body" id="Item.peasant_costume" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Body" id="Item.ragged_robes" />
+				<equipment slot="Body" id="Item.peasant_costume" />
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>

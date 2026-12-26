@@ -16,4 +16,14 @@
 			<UsablePiece piece_id="ce_reforged_blade_pommel" />
 		</xsl:copy>
 	</xsl:template>
+	<!-- Adds Wit's parts to the one-handed sword design. -->
+	<xsl:template match="CraftingTemplate[@id='OneHandedSword']/UsablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<UsablePiece piece_id="ce_wit_blade" />
+			<UsablePiece piece_id="ce_wit_guard" />
+			<UsablePiece piece_id="ce_wit_grip" />
+			<UsablePiece piece_id="ce_wit_pommel" />
+		</xsl:copy>
+	</xsl:template>
 </xsl:stylesheet>
