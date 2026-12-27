@@ -617,9 +617,9 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.sturgia_2haxe_1_t4" />
+				<equipment slot="Item0" id="Item.ce_gomli_axe" />
 				<equipment slot="Item1" id="Item.northern_throwing_axe_1_t1" />
-				<equipment slot="Head" id="Item.nasal_helmet_with_leather" />
+				<equipment slot="Head" id="Item.ce_gomli_helm" />
 				<equipment slot="Body" id="Item.sturgian_chainmale_shortsleeve" />
 				<equipment slot="Gloves" id="Item.northern_plated_gloves" />
 				<equipment slot="Leg" id="Item.battania_fur_boots" />

@@ -171,4 +171,23 @@
 			<Material id="Iron3" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Gomli's Axe. -->
+	<CraftingPiece id="ce_gomli_axe_head" name="{=ce_gomli_axe_piece_head}Gomli's Axe Head" tier="5" piece_type="Blade" mesh="ce_gomli_axe_head" culture="Culture.sturgia" distance_to_next_piece="15.2" distance_to_previous_piece="15.2" weight="0.9" is_hidden="true">
+		<BuildData piece_offset="-1.2" />
+		<BladeData stack_amount="3" blade_length="37.4" blade_width="19" physics_material="metal_weapon" body_name="bo_axe_longer_b">
+			<Swing damage_type="Cut" damage_factor="5.45" />
+		</BladeData>
+		<Flags>
+			<Flag name="CanBePickedUpFromCorpse" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_gomli_axe_handle" name="{=ce_gomli_axe_piece_handle}Gomli's Axe Handle" tier="5" piece_type="Handle" mesh="ce_gomli_axe_handle" culture="Culture.sturgia" length="96" weight="1.0" is_hidden="true" excluded_item_usage_features="widegrip">
+		<BuildData piece_offset="30" next_piece_offset="0" />
+		<Materials>
+			<Material id="Wood" count="1" />
+		</Materials>
+	</CraftingPiece>
 </CraftingPieces>

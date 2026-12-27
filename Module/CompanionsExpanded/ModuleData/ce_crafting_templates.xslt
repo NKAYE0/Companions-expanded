@@ -40,4 +40,12 @@
 			<UsablePiece piece_id="ce_valyrian_arakh_handle" />
 		</xsl:copy>
 	</xsl:template>
+	<!-- Adds the parts to the two-handed axe design. -->
+	<xsl:template match="CraftingTemplate[@id='TwoHandedAxe']/UsablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<UsablePiece piece_id="ce_gomli_axe_head" />
+			<UsablePiece piece_id="ce_gomli_axe_handle" />
+		</xsl:copy>
+	</xsl:template>
 </xsl:stylesheet>

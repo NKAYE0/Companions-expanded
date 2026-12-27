@@ -801,4 +801,53 @@
 			<Piece id="ce_dragon_slayer_pommel" Type="Pommel" scale_factor="100" />
 		</Pieces>
 	</CraftedItem>
+	<!-- Gomli's Axe. -->
+	<CraftedItem
+		id="ce_gomli_axe"
+		name="{=ce_gomli_axe}Gomli's Axe"
+		crafting_template="TwoHandedAxe"
+		culture="Culture.sturgia"
+		value="115000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_gomli_axe_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_gomli_axe_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_gomli_axe_rot"
+		name="{=ce_gomli_axe}Gomli's Axe"
+		crafting_template="TwoHandedAxe"
+		culture="Culture.sturgia"
+		value="270000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_gomli_axe_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_gomli_axe_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- Gomli's Helm. -->
+	<Item
+		id="ce_gomli_helm"
+		name="{=ce_gomli_helm}Gomli's Helm"
+		value="40000"
+		is_merchandise="false"
+		mesh="ce_gomli_helm"
+		culture="Culture.sturgia"
+		weight="3.0"
+		appearance="3"
+		Type="HeadArmor">
+		<ItemComponent>
+			<Armor
+				head_armor="56"
+				has_gender_variations="false"
+				hair_cover_type="all"
+				beard_cover_type="none"
+				material_type="Plate" />
+		</ItemComponent>
+		<Flags />
+	</Item>
 </Items>

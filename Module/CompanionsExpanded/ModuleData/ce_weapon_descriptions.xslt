@@ -50,4 +50,12 @@
 			<AvailablePiece id="ce_valyrian_arakh_handle" />
 		</xsl:copy>
 	</xsl:template>
+	<!-- Lets this axe be used in two hands. -->
+	<xsl:template match="WeaponDescription[@id='TwoHandedAxe']/AvailablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<AvailablePiece id="ce_gomli_axe_head" />
+			<AvailablePiece id="ce_gomli_axe_handle" />
+		</xsl:copy>
+	</xsl:template>
 </xsl:stylesheet>

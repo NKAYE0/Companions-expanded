@@ -57,8 +57,8 @@
 		<Civilian slot="Body" item="yiti_garb" />
 		<Civilian slot="Leg" item="yiti_boots" />
 	</Companion>
-	<Companion id="ce_gomli" price="9000" rot_price="48000" rot_culture="vale">
-		<Battle slot="Item0" item="northern_twoh_axe" />
+	<Companion id="ce_gomli" price="98000" rot_price="230000" rot_culture="vale">
+		<Battle slot="Item0" item="ce_gomli_axe_rot" />
 	</Companion>
 	<Companion id="ce_dexter" price="6000" rot_price="20000" rot_culture="empire">
 		<Battle slot="Item0" item="stark_dagger" />
