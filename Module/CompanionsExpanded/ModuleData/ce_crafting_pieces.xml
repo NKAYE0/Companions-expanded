@@ -90,4 +90,85 @@
 			<Material id="Iron3" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Ananyzapata, Bishop Heahmund's sword. -->
+	<CraftingPiece id="ce_ananyzapata_blade" name="{=ce_ananyzapata_piece_blade}Ananyzapata Blade" tier="5" piece_type="Blade" mesh="ce_ananyzapata_blade" culture="Culture.vlandia" length="90" weight="0.64" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="">
+			<Thrust damage_type="Pierce" damage_factor="3.8" />
+			<Swing damage_type="Cut" damage_factor="5.9" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_ananyzapata_guard" name="{=ce_ananyzapata_piece_guard}Ananyzapata Guard" tier="5" piece_type="Guard" mesh="ce_ananyzapata_guard" culture="Culture.vlandia" length="1.44" weight="0.24" is_hidden="true">
+		<BuildData next_piece_offset="1.34" previous_piece_offset="0" />
+		<StatContributions armor_bonus="4" />
+		<Materials>
+			<Material id="Iron4" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_ananyzapata_grip" name="{=ce_ananyzapata_piece_grip}Ananyzapata Grip" tier="5" piece_type="Handle" mesh="ce_ananyzapata_grip" culture="Culture.vlandia" length="13.5" weight="0.2" is_hidden="true">
+		<BuildData piece_offset="0" next_piece_offset="0" previous_piece_offset="0" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_ananyzapata_pommel" name="{=ce_ananyzapata_piece_pommel}Ananyzapata Pommel" tier="5" piece_type="Pommel" mesh="ce_ananyzapata_pommel" culture="Culture.vlandia" length="8" weight="0.2" is_hidden="true">
+		<Materials>
+			<Material id="Iron3" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- The Valyrian Steel Arakh, Kozharo's blade. -->
+	<CraftingPiece id="ce_valyrian_arakh_blade" name="{=ce_valyrian_arakh_piece_blade}Valyrian Arakh Blade" tier="5" piece_type="Blade" mesh="ce_valyrian_arakh_blade" culture="Culture.khuzait" length="76.4" weight="0.34" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="">
+			<Thrust damage_type="Pierce" damage_factor="1.85" />
+			<Swing damage_type="Cut" damage_factor="8.2" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_valyrian_arakh_handle" name="{=ce_valyrian_arakh_piece_handle}Valyrian Arakh Handle" tier="5" piece_type="Handle" mesh="ce_valyrian_arakh_handle" culture="Culture.khuzait" length="45.2" weight="0.5" is_hidden="true">
+		<BuildData piece_offset="5" next_piece_offset="0" previous_piece_offset="0" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- The Dragon Slayer, the Black Swordsman's blade. -->
+	<CraftingPiece id="ce_dragon_slayer_blade" name="{=ce_dragon_slayer_piece_blade}Dragon Slayer Blade" tier="5" piece_type="Blade" mesh="ce_dragon_slayer_blade" culture="Culture.vlandia" length="152" weight="1.7" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_two_handed" holster_mesh="">
+			<Thrust damage_type="Pierce" damage_factor="3.2" />
+			<Swing damage_type="Cut" damage_factor="5.7" />
+		</BladeData>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_dragon_slayer_guard" name="{=ce_dragon_slayer_piece_guard}Dragon Slayer Guard" tier="5" piece_type="Guard" mesh="ce_dragon_slayer_guard" culture="Culture.vlandia" length="5.2" weight="0.45" is_hidden="true">
+		<BuildData next_piece_offset="2.6" previous_piece_offset="0" />
+		<StatContributions armor_bonus="3" />
+		<Materials>
+			<Material id="Iron4" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_dragon_slayer_grip" name="{=ce_dragon_slayer_piece_grip}Dragon Slayer Grip" tier="5" piece_type="Handle" mesh="ce_dragon_slayer_grip" culture="Culture.vlandia" length="33" weight="0.3" is_hidden="true">
+		<BuildData piece_offset="-11" next_piece_offset="0" previous_piece_offset="0" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_dragon_slayer_pommel" name="{=ce_dragon_slayer_piece_pommel}Dragon Slayer Pommel" tier="5" piece_type="Pommel" mesh="ce_dragon_slayer_pommel" culture="Culture.vlandia" length="8.7" weight="0.5" is_hidden="true">
+		<Materials>
+			<Material id="Iron3" count="1" />
+		</Materials>
+	</CraftingPiece>
 </CraftingPieces>

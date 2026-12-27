@@ -90,6 +90,106 @@
 	<string id="ce_no_room.ce_jack" text="{=ce_jack_room}Ah. A small matter of arithmetic. There are two of us, and you do not have room for two. I will not leave Anne behind, and you would not enjoy asking her to stay. Make space for us both, then come and find me." />
 	<string id="backstory_d.ce_jack" text="{=ce_jack_d}Out of a ship, not out of work. There is a difference, though I grant it is slender. One fee brings the pair of us, so keep two places free in your company. Where she goes I go, and the other way about." />
 	<string id="ce_bio.ce_jack" text="{=ce_jack_bio}A schemer in loud calico who would like very much to be remembered. Jack Rackham wins with his wits, which is as well, because he leaves the sword work to Anne Bonny." />
+	<!-- Robin Hood -->
+	<string id="prebackstory.ce_robin" text="{=ce_robin_pre}Easy, friend. If that purse is as heavy as it looks, I could help you carry it." />
+	<string id="backstory_a.ce_robin" text="{=ce_robin_a}Robin Hood. The rich pay a toll in my woods, and the poor eat for a week. I keep my bow, my boots and a clear conscience." />
+	<string id="backstory_b.ce_robin" text="" />
+	<string id="backstory_c.ce_robin" text="" />
+	<string id="response_1.ce_robin" text="{=ce_robin_r1}The poor could use a man like you, and so could I." />
+	<string id="response_2.ce_robin" text="{=ce_robin_r2}So you are a thief." />
+	<string id="ce_answer_1.ce_robin" text="{=ce_robin_d1}Then we agree. Pay me fairly, and do not be surprised if most of it ends up in hungrier hands." />
+	<string id="backstory_d.ce_robin" text="{=ce_robin_d}A generous one. Point my bow at the right people and you will never want for a better shot." />
+	<string id="ce_bio.ce_robin" text="{=ce_robin_bio}An outlaw who owns little beyond his bow. Robin Hood takes from those with too much, gives to those with nothing, and very rarely misses." />
+	<!-- Ragnar -->
+	<string id="prebackstory.ce_ragnar" text="{=ce_ragnar_pre}You look at me and you do not look away. Good. Most look away." />
+	<string id="backstory_a.ce_ragnar" text="{=ce_ragnar_a}Ragnar. My own people sent me out. Vikings! They said I was too violent!!!" />
+	<string id="backstory_b.ce_ragnar" text="" />
+	<string id="backstory_c.ce_ragnar" text="" />
+	<string id="response_1.ce_ragnar" text="{=ce_ragnar_r1}I need someone the enemy will fear." />
+	<string id="response_2.ce_ragnar" text="{=ce_ragnar_r2}Can you tell friend from foe?" />
+	<string id="ce_answer_1.ce_ragnar" text="{=ce_ragnar_d1}Ha! Then give me an axe and stand well behind me." />
+	<string id="backstory_d.ce_ragnar" text="{=ce_ragnar_d}Mostly. Shout your name when you are close. Loudly." />
+	<string id="ce_bio.ce_ragnar" text="{=ce_ragnar_bio}A berserker cast out by his own people for being too violent, which takes some doing among his kind." />
+	<!-- Joji -->
+	<string id="prebackstory.ce_joji" text="{=ce_joji_pre}..." />
+	<string id="backstory_a.ce_joji" text="{=ce_joji_a}Joji. Pirate." />
+	<string id="backstory_b.ce_joji" text="" />
+	<string id="backstory_c.ce_joji" text="" />
+	<string id="response_1.ce_joji" text="{=ce_joji_r1}I need your sword." />
+	<string id="response_2.ce_joji" text="{=ce_joji_r2}You do not say much, do you?" />
+	<string id="ce_answer_1.ce_joji" text="{=ce_joji_d1}Good." />
+	<string id="backstory_d.ce_joji" text="{=ce_joji_d}No." />
+	<string id="ce_bio.ce_joji" text="{=ce_joji_bio}A pirate from the far east who lets his katana do most of the talking." />
+	<!-- Gomli -->
+	<string id="prebackstory.ce_gomli" text="{=ce_gomli_pre}Aye, down here! Mind where you are looking, tall one." />
+	<string id="backstory_a.ce_gomli" text="{=ce_gomli_a}Gomli, a dwarf of the deep halls. My folk cut stone, forge steel and settle arguments, and one good axe does for all three." />
+	<string id="backstory_b.ce_gomli" text="" />
+	<string id="backstory_c.ce_gomli" text="" />
+	<string id="response_1.ce_gomli" text="{=ce_gomli_r1}I would be proud to fight beside a dwarf." />
+	<string id="response_2.ce_gomli" text="{=ce_gomli_r2}Can you keep up on those legs?" />
+	<string id="ce_answer_1.ce_gomli" text="{=ce_gomli_d1}Then fill my mug, name my wage and show me the enemy!" />
+	<string id="backstory_d.ce_gomli" text="{=ce_gomli_d}I do not need to run. I need them to stand still. You will be counting my kills before you finish your own." />
+	<string id="ce_bio.ce_gomli" text="{=ce_gomli_bio}A dwarven warrior with a great axe, a greater beard and no patience for anyone who mentions his height." />
+	<!-- Dexter -->
+	<string id="prebackstory.ce_dexter" text="{=ce_dexter_pre}Good evening. Do sit. I was only watching that man over there. He has a secret." />
+	<string id="backstory_a.ce_dexter" text="{=ce_dexter_a}Dexter. I am good with knives, and I only use them on people who have earned it. I always make sure first." />
+	<string id="backstory_b.ce_dexter" text="" />
+	<string id="backstory_c.ce_dexter" text="" />
+	<string id="response_1.ce_dexter" text="{=ce_dexter_r1}There are plenty of guilty men where I am going." />
+	<string id="response_2.ce_dexter" text="{=ce_dexter_r2}And how do you decide who deserves it?" />
+	<string id="ce_answer_1.ce_dexter" text="{=ce_dexter_d1}Then I will be busy, and you will sleep better. My fee is reasonable." />
+	<string id="backstory_d.ce_dexter" text="{=ce_dexter_d}Carefully. I have rules. You have nothing to fear from me, so long as you stay a good person." />
+	<string id="ce_bio.ce_dexter" text="{=ce_dexter_bio}Quiet, polite and always tidy. Dexter carries nothing but knives and uses them only on those he is certain deserve it." />
+	<!-- Bishop Heahmund -->
+	<string id="prebackstory.ce_heahmund" text="{=ce_heahmund_pre}Peace be with you. If you have come for a sermon, sit. If you have come for a sword, sit closer." />
+	<string id="backstory_a.ce_heahmund" text="{=ce_heahmund_a}I am Heahmund, a bishop and a servant of the lord. I have prayed over the dying and I have made a good many of them. God has use for both hands." />
+	<string id="backstory_b.ce_heahmund" text="" />
+	<string id="backstory_c.ce_heahmund" text="" />
+	<string id="response_1.ce_heahmund" text="{=ce_heahmund_r1}Then let God's work and mine be the same." />
+	<string id="response_2.ce_heahmund" text="{=ce_heahmund_r2}A holy man, with that much blood on his sword?" />
+	<string id="ce_answer_1.ce_heahmund" text="{=ce_heahmund_d1}Amen to that. I will bless your men before the battle and lead them into it." />
+	<string id="backstory_d.ce_heahmund" text="{=ce_heahmund_d}I ask forgiveness every night. I have not yet been told to stop." />
+	<string id="ce_bio.ce_heahmund" text="{=ce_heahmund_bio}A bishop as devout as he is deadly. Heahmund prays before every battle and is first into it." />
+	<!-- Black Swordsman -->
+	<string id="prebackstory.ce_black_swordsman" text="{=ce_black_swordsman_pre}If you are here to stare at the sword, pay for my drink first." />
+	<string id="backstory_a.ce_black_swordsman" text="{=ce_black_swordsman_a}Names do not matter. They call me the Black Swordsman. I killed a dragon with this, in the far east. Believe it or do not." />
+	<string id="backstory_b.ce_black_swordsman" text="" />
+	<string id="backstory_c.ce_black_swordsman" text="" />
+	<string id="response_1.ce_black_swordsman" text="{=ce_black_swordsman_r1}Then you will do very well against men." />
+	<string id="response_2.ce_black_swordsman" text="{=ce_black_swordsman_r2}There are no dragons in the far east." />
+	<string id="ce_answer_1.ce_black_swordsman" text="{=ce_black_swordsman_d1}Men are easier. They break sooner. Pay me and stay out of my swing." />
+	<string id="backstory_d.ce_black_swordsman" text="{=ce_black_swordsman_d}Not any more." />
+	<string id="ce_bio.ce_black_swordsman" text="{=ce_black_swordsman_bio}A grim wanderer with a blade most men could not lift. He says he killed a dragon in the far east, and nobody has dared to call him a liar." />
+	<!-- Kozharo the Red Stallion -->
+	<string id="prebackstory.ce_kozharo" text="{=ce_kozharo_pre}You walked here? On your feet? Hm. I will hear you anyway." />
+	<string id="backstory_a.ce_kozharo" text="{=ce_kozharo_a}I am Kozharo, the Red Stallion. I have never cut my braid, for I have never lost. Now I sell my blade to those who are worth following." />
+	<string id="backstory_b.ce_kozharo" text="" />
+	<string id="backstory_c.ce_kozharo" text="" />
+	<string id="response_1.ce_kozharo" text="{=ce_kozharo_r1}Ride with me, and keep your braid long." />
+	<string id="response_2.ce_kozharo" text="{=ce_kozharo_r2}Why would such a warrior need my coin?" />
+	<string id="ce_answer_1.ce_kozharo" text="{=ce_kozharo_d1}Pay me, feed my horse, and your enemies will learn my name." />
+	<string id="backstory_d.ce_kozharo" text="{=ce_kozharo_d}My horse eats. And a rider who follows no one must be paid by someone." />
+	<string id="ce_bio.ce_kozharo" text="{=ce_kozharo_bio}An undefeated horselord turned sword for hire. Kozharo's braid is as long as the list of men who tried to cut it." />
+	<!-- Bulma -->
+	<string id="prebackstory.ce_bulma" text="{=ce_bulma_pre}Hands off! That took me three weeks to build, and you were about to lean on it." />
+	<string id="backstory_a.ce_bulma" text="{=ce_bulma_a}I am Bulma, the finest engineer you will ever meet. I once crossed half the world hunting seven lost jewels, with a compass I built myself. Dragons, bandits, idiots, nothing stopped me. So, what do you need built?" />
+	<string id="backstory_b.ce_bulma" text="" />
+	<string id="backstory_c.ce_bulma" text="" />
+	<string id="response_1.ce_bulma" text="{=ce_bulma_r1}Siege engines. Good ones." />
+	<string id="response_2.ce_bulma" text="{=ce_bulma_r2}Are you always this modest?" />
+	<string id="ce_answer_1.ce_bulma" text="{=ce_bulma_d1}Good ones? Please. Give me timber, rope and a decent wage, and I will give you brilliant ones. Walls hate me." />
+	<string id="backstory_d.ce_bulma" text="{=ce_bulma_d}Ha! Only when I am tired. You have a sharp tongue. I like that. Now, are you hiring me or not!" />
+	<string id="ce_bio.ce_bulma" text="{=ce_bulma_bio}A brilliant engineer with bright blue hair, a quick temper and no false modesty. Bulma can build nearly anything, and will happily tell you so." />
+	<!-- Jin Sakai -->
+	<string id="prebackstory.ce_jin" text="{=ce_jin_pre}Forgive me, I was listening to the wind. Please, sit." />
+	<string id="backstory_a.ce_jin" text="{=ce_jin_a}I am Jin Sakai, samurai, and the last of my house. My clan rode out against an invader and I alone rode back. I have tried to live as they would wish." />
+	<string id="backstory_b.ce_jin" text="" />
+	<string id="backstory_c.ce_jin" text="" />
+	<string id="response_1.ce_jin" text="{=ce_jin_r1}Honour like yours is hard to find. Fight beside me." />
+	<string id="response_2.ce_jin" text="{=ce_jin_r2}Does honour win battles?" />
+	<string id="ce_answer_1.ce_jin" text="{=ce_jin_d1}Then my sword is yours. I will face your enemies standing, and look them in the eye." />
+	<string id="backstory_d.ce_jin" text="{=ce_jin_d}Not always. But it decides who you are when the battle is over. Give me a cause worth serving and I will show you." />
+	<string id="ce_bio.ce_jin" text="{=ce_jin_bio}The last samurai of a fallen house. Jin Sakai fights with patience and a very sharp blade, and holds himself to a code few others would keep." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
 	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />

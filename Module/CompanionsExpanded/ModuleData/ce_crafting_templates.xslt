@@ -14,9 +14,13 @@
 			<UsablePiece piece_id="ce_reforged_blade_guard" />
 			<UsablePiece piece_id="ce_reforged_blade_grip" />
 			<UsablePiece piece_id="ce_reforged_blade_pommel" />
+			<UsablePiece piece_id="ce_dragon_slayer_blade" />
+			<UsablePiece piece_id="ce_dragon_slayer_guard" />
+			<UsablePiece piece_id="ce_dragon_slayer_grip" />
+			<UsablePiece piece_id="ce_dragon_slayer_pommel" />
 		</xsl:copy>
 	</xsl:template>
-	<!-- Adds the parts of Wit and Billy's Blade to the one-handed sword design. -->
+	<!-- Adds the parts to the one-handed sword design. -->
 	<xsl:template match="CraftingTemplate[@id='OneHandedSword']/UsablePieces">
 		<xsl:copy>
 			<xsl:apply-templates select="@*|node()" />
@@ -28,6 +32,12 @@
 			<UsablePiece piece_id="ce_billys_blade_guard" />
 			<UsablePiece piece_id="ce_billys_blade_grip" />
 			<UsablePiece piece_id="ce_billys_blade_pommel" />
+			<UsablePiece piece_id="ce_ananyzapata_blade" />
+			<UsablePiece piece_id="ce_ananyzapata_guard" />
+			<UsablePiece piece_id="ce_ananyzapata_grip" />
+			<UsablePiece piece_id="ce_ananyzapata_pommel" />
+			<UsablePiece piece_id="ce_valyrian_arakh_blade" />
+			<UsablePiece piece_id="ce_valyrian_arakh_handle" />
 		</xsl:copy>
 	</xsl:template>
 </xsl:stylesheet>

@@ -11,7 +11,7 @@ namespace CompanionsExpanded
     public class SubModule : MBSubModuleBase
     {
         private static readonly Harmony GameHarmony = new Harmony("companionsexpanded");
-        private static bool _hatHairPatched;
+        private static bool _hairPatched;
 
         // Applies the game patches once when the game starts.
         protected override void OnSubModuleLoad()
@@ -40,14 +40,16 @@ namespace CompanionsExpanded
             if (!(gameStarterObject is CampaignGameStarter starter))
                 return;
 
-            // This one touches classes that are only safe to use once the game has finished loading.
-            if (!_hatHairPatched)
+            // These touch classes that are only safe to use once the game has finished loading.
+            if (!_hairPatched)
             {
-                _hatHairPatched = true;
+                _hairPatched = true;
                 TryPatch("hat hair", () => HatHairPatch.Apply(GameHarmony));
+                TryPatch("hair color", () => HairColorPatch.Apply(GameHarmony));
             }
 
             CompanionLoadouts.Load();
+            HairColorPatch.Reset();
             starter.AddBehavior(new CompanionSpawnBehavior());
             starter.AddBehavior(new CompanionPairBehavior());
             starter.AddBehavior(new CompanionStoryBehavior());

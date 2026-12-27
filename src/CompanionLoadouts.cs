@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Xml;
 using TaleWorlds.CampaignSystem;
@@ -18,6 +19,8 @@ namespace CompanionsExpanded
         public string PartnerId;
         public bool IsEnabled;
         public bool JoinsWithPartner;
+        // Only set for hair the game has no color for.
+        public uint? HairColor;
         public readonly Dictionary<EquipmentIndex, string> RotBattle = new Dictionary<EquipmentIndex, string>();
         public readonly Dictionary<EquipmentIndex, string> RotCivilian = new Dictionary<EquipmentIndex, string>();
 
@@ -54,7 +57,8 @@ namespace CompanionsExpanded
                         RotCulture = node.GetAttribute("rot_culture"),
                         PartnerId = node.GetAttribute("partner"),
                         IsEnabled = node.GetAttribute("enabled") != "false",
-                        JoinsWithPartner = node.GetAttribute("joins_with_partner") == "true"
+                        JoinsWithPartner = node.GetAttribute("joins_with_partner") == "true",
+                        HairColor = ReadColor(node.GetAttribute("hair_color"))
                     };
                     // Realm of Thrones companions cost far more, so prices are raised to match.
                     if (IsRotActive && int.TryParse(node.GetAttribute("rot_price"), out int rotPrice))
@@ -68,6 +72,12 @@ namespace CompanionsExpanded
             {
                 SubModule.Log("could not read companion_loadouts.xml: " + e);
             }
+        }
+
+        // Reads a color written as #RRGGBB.
+        private static uint? ReadColor(string text)
+        {
+            return text.Length == 7 && uint.TryParse(text.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint color) ? 0xFF000000 | color : (uint?)null;
         }
 
         private static void ReadSlots(XmlElement node, string name, Dictionary<EquipmentIndex, string> target)

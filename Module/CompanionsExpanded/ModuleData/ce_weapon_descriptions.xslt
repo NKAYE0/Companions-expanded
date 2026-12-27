@@ -6,8 +6,22 @@
 			<xsl:apply-templates select="@*|node()" />
 		</xsl:copy>
 	</xsl:template>
-	<!-- Lets the sword be used in one hand or two. -->
-	<xsl:template match="WeaponDescription[@id='TwoHandedSword' or @id='OneHandedBastardSword' or @id='OneHandedBastardSwordAlternative']/AvailablePieces">
+	<!-- Lets these swords be used in two hands. -->
+	<xsl:template match="WeaponDescription[@id='TwoHandedSword']/AvailablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<AvailablePiece id="ce_reforged_blade_blade" />
+			<AvailablePiece id="ce_reforged_blade_guard" />
+			<AvailablePiece id="ce_reforged_blade_grip" />
+			<AvailablePiece id="ce_reforged_blade_pommel" />
+			<AvailablePiece id="ce_dragon_slayer_blade" />
+			<AvailablePiece id="ce_dragon_slayer_guard" />
+			<AvailablePiece id="ce_dragon_slayer_grip" />
+			<AvailablePiece id="ce_dragon_slayer_pommel" />
+		</xsl:copy>
+	</xsl:template>
+	<!-- Lets the Reforged Blade be used in one hand too. -->
+	<xsl:template match="WeaponDescription[@id='OneHandedBastardSword' or @id='OneHandedBastardSwordAlternative']/AvailablePieces">
 		<xsl:copy>
 			<xsl:apply-templates select="@*|node()" />
 			<AvailablePiece id="ce_reforged_blade_blade" />
@@ -16,7 +30,7 @@
 			<AvailablePiece id="ce_reforged_blade_pommel" />
 		</xsl:copy>
 	</xsl:template>
-	<!-- Lets Wit and Billy's Blade be used in one hand. -->
+	<!-- Lets these swords be used in one hand. -->
 	<xsl:template match="WeaponDescription[@id='OneHandedSword']/AvailablePieces">
 		<xsl:copy>
 			<xsl:apply-templates select="@*|node()" />
@@ -28,6 +42,12 @@
 			<AvailablePiece id="ce_billys_blade_guard" />
 			<AvailablePiece id="ce_billys_blade_grip" />
 			<AvailablePiece id="ce_billys_blade_pommel" />
+			<AvailablePiece id="ce_ananyzapata_blade" />
+			<AvailablePiece id="ce_ananyzapata_guard" />
+			<AvailablePiece id="ce_ananyzapata_grip" />
+			<AvailablePiece id="ce_ananyzapata_pommel" />
+			<AvailablePiece id="ce_valyrian_arakh_blade" />
+			<AvailablePiece id="ce_valyrian_arakh_handle" />
 		</xsl:copy>
 	</xsl:template>
 </xsl:stylesheet>

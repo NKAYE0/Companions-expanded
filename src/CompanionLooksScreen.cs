@@ -39,6 +39,7 @@ namespace CompanionsExpanded
         {
             LoadingWindow.EnableGlobalLoadingWindow();
             _companion = state.Companion;
+            HairColorPatch.Edited = _companion;
             // The game hides the age, weight and build sliders in a campaign unless this is on while the editor is built.
             bool shown = FaceGen.ShowDebugValues;
             FaceGen.ShowDebugValues = true;
@@ -91,6 +92,7 @@ namespace CompanionsExpanded
         protected override void OnFinalize()
         {
             base.OnFinalize();
+            HairColorPatch.Edited = null;
             if (LoadingWindow.IsLoadingWindowActive)
                 LoadingWindow.DisableGlobalLoadingWindow();
             Game.Current.GameStateManager.UnregisterActiveStateDisableRequest(this);

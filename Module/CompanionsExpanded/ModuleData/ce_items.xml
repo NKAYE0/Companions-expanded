@@ -709,4 +709,96 @@
 		<Flags
 			Civilian="true" />
 	</Item>
+	<!-- Ananyzapata, Bishop Heahmund's sword. -->
+	<CraftedItem
+		id="ce_ananyzapata"
+		name="{=ce_ananyzapata}Ananyzapata"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="110000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_ananyzapata_blade" Type="Blade" scale_factor="102" />
+			<Piece id="ce_ananyzapata_guard" Type="Guard" scale_factor="100" />
+			<Piece id="ce_ananyzapata_grip" Type="Handle" scale_factor="100" />
+			<Piece id="ce_ananyzapata_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_ananyzapata_rot"
+		name="{=ce_ananyzapata}Ananyzapata"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="265000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_ananyzapata_blade" Type="Blade" scale_factor="102" />
+			<Piece id="ce_ananyzapata_guard" Type="Guard" scale_factor="100" />
+			<Piece id="ce_ananyzapata_grip" Type="Handle" scale_factor="100" />
+			<Piece id="ce_ananyzapata_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The Valyrian Steel Arakh, Kozharo's blade. -->
+	<CraftedItem
+		id="ce_valyrian_arakh"
+		name="{=ce_valyrian_arakh}Valyrian Steel Arakh"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="100000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_valyrian_arakh_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_valyrian_arakh_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_valyrian_arakh_rot"
+		name="{=ce_valyrian_arakh}Valyrian Steel Arakh"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="240000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_valyrian_arakh_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_valyrian_arakh_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The Dragon Slayer, the Black Swordsman's blade. -->
+	<CraftedItem
+		id="ce_dragon_slayer"
+		name="{=ce_dragon_slayer}Dragon Slayer"
+		crafting_template="TwoHandedSword"
+		culture="Culture.vlandia"
+		value="170000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_dragon_slayer_blade" Type="Blade" scale_factor="106" />
+			<Piece id="ce_dragon_slayer_guard" Type="Guard" scale_factor="100" />
+			<Piece id="ce_dragon_slayer_grip" Type="Handle" scale_factor="100" />
+			<Piece id="ce_dragon_slayer_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_dragon_slayer_rot"
+		name="{=ce_dragon_slayer}Dragon Slayer"
+		crafting_template="TwoHandedSword"
+		culture="Culture.vlandia"
+		value="400000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_dragon_slayer_blade" Type="Blade" scale_factor="106" />
+			<Piece id="ce_dragon_slayer_guard" Type="Guard" scale_factor="100" />
+			<Piece id="ce_dragon_slayer_grip" Type="Handle" scale_factor="100" />
+			<Piece id="ce_dragon_slayer_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
 </Items>

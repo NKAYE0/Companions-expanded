@@ -45,6 +45,65 @@
 		<Battle slot="Gloves" item="pirate_bracers" />
 		<Battle slot="Leg" item="pirate_boots" />
 	</Companion>
+	<Companion id="ce_robin" price="6500" rot_price="36000" rot_culture="crownlands">
+		<Battle slot="Item0" item="noble_long_bow" />
+	</Companion>
+	<Companion id="ce_ragnar" price="5500" rot_price="22000" rot_culture="sturgia" />
+	<Companion id="ce_joji" price="6000" rot_price="60000" rot_culture="lyseni">
+		<Battle slot="Item0" item="katana" />
+		<Battle slot="Body" item="yiti_garb" />
+		<Battle slot="Leg" item="yiti_boots" />
+		<Civilian slot="Item0" item="none" />
+		<Civilian slot="Body" item="yiti_garb" />
+		<Civilian slot="Leg" item="yiti_boots" />
+	</Companion>
+	<Companion id="ce_gomli" price="9000" rot_price="48000" rot_culture="vale">
+		<Battle slot="Item0" item="northern_twoh_axe" />
+	</Companion>
+	<Companion id="ce_dexter" price="6000" rot_price="20000" rot_culture="empire">
+		<Battle slot="Item0" item="stark_dagger" />
+		<Civilian slot="Item0" item="stark_dagger" />
+	</Companion>
+	<Companion id="ce_heahmund" price="81000" rot_price="210000" rot_culture="reach">
+		<Battle slot="Item0" item="ce_ananyzapata_rot" />
+		<Civilian slot="Body" item="andal_robe3" />
+	</Companion>
+	<Companion id="ce_black_swordsman" price="107000" rot_price="310000" rot_culture="stormlands">
+		<Battle slot="Item0" item="ce_dragon_slayer_rot" />
+		<Battle slot="Body" item="ranger_armor" />
+		<Battle slot="Leg" item="ranger_boots" />
+		<Civilian slot="Body" item="nightswatch_garb" />
+		<Civilian slot="Leg" item="ranger_boots" />
+	</Companion>
+	<Companion id="ce_kozharo" price="62000" rot_price="195000" rot_culture="khuzait">
+		<Battle slot="Item0" item="ce_valyrian_arakh_rot" />
+		<Battle slot="Body" item="dothraki_armor5" />
+		<Battle slot="Cape" item="dothraki_shoulders3" />
+		<Battle slot="Gloves" item="dothraki_bracers" />
+		<Battle slot="Leg" item="dothraki_boots" />
+		<Battle slot="HorseHarness" item="dothraki_saddle" />
+		<Civilian slot="Body" item="dothraki_armor5" />
+		<Civilian slot="Gloves" item="dothraki_bracers" />
+		<Civilian slot="Leg" item="dothraki_boots" />
+	</Companion>
+	<Companion id="ce_bulma" price="5000" rot_price="23000" rot_culture="myrish" hair_color="#19AAFF">
+		<Battle slot="Body" item="tyroshi_garb" />
+		<Battle slot="Cape" item="wrapped_scarf" />
+		<Battle slot="Gloves" item="andal_noble_bracelet" />
+		<Civilian slot="Body" item="tyroshi_garb" />
+		<Civilian slot="Cape" item="wrapped_scarf" />
+		<Civilian slot="Gloves" item="andal_noble_bracelet" />
+	</Companion>
+	<Companion id="ce_jin" price="9000" rot_price="95000" rot_culture="qohorik">
+		<Battle slot="Item0" item="katana" />
+		<Battle slot="Body" item="samurai_armor" />
+		<Battle slot="Cape" item="samurai_shoulders" />
+		<Battle slot="Gloves" item="samurai_gloves" />
+		<Battle slot="Leg" item="samurai_shoes" />
+		<Civilian slot="Item0" item="none" />
+		<Civilian slot="Body" item="yiti_garb" />
+		<Civilian slot="Leg" item="samurai_shoes" />
+	</Companion>
 	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />
 		<Battle slot="Body" item="ashford_armor3" />
