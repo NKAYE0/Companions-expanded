@@ -45,9 +45,7 @@
 		<Battle slot="Gloves" item="pirate_bracers" />
 		<Battle slot="Leg" item="pirate_boots" />
 	</Companion>
-	<Companion id="ce_robin" price="6500" rot_price="36000" rot_culture="crownlands">
-		<Battle slot="Item0" item="noble_long_bow" />
-	</Companion>
+	<Companion id="ce_robin" price="6500" rot_price="36000" rot_culture="crownlands" />
 	<Companion id="ce_ragnar" price="5500" rot_price="22000" rot_culture="sturgia" />
 	<Companion id="ce_joji" price="15000" rot_price="45000" rot_culture="lyseni">
 		<Battle slot="Item0" item="ce_joji_katana_rot" />
@@ -105,7 +103,6 @@
 		<Civilian slot="Leg" item="samurai_shoes" />
 	</Companion>
 	<Companion id="ce_rodrick" price="8000" rot_price="45000" rot_culture="stormlands" rot_only="true">
-		<Battle slot="Head" item="stormlands_helmet" />
 		<Battle slot="Body" item="stormlands_armor" />
 		<Battle slot="Cape" item="stormlands_shoulders2" />
 		<Battle slot="Gloves" item="common_bracers" />
