@@ -147,8 +147,8 @@
 		<Civilian slot="Body" item="nightswatch_garb" />
 		<Civilian slot="Cape" item="blackwood_cloak" />
 	</Companion>
-	<Companion id="ce_ashen_ghost" price="9000" rot_price="40000" rot_culture="skagosi">
-		<Battle slot="Item0" item="northern_axe" />
+	<Companion id="ce_ashen_ghost" price="100000" rot_price="260000" rot_culture="skagosi">
+		<Battle slot="Item0" item="ce_ashen_axe_rot" />
 		<Battle slot="Leg" item="wildling_boots3" />
 		<Civilian slot="Leg" item="wildling_boots3" />
 	</Companion>

@@ -829,6 +829,34 @@
 			<Piece id="ce_gomli_axe_handle" Type="Handle" scale_factor="100" />
 		</Pieces>
 	</CraftedItem>
+	<!-- Leviathan Axe. -->
+	<CraftedItem
+		id="ce_ashen_axe"
+		name="{=ce_ashen_axe}Leviathan Axe"
+		crafting_template="OneHandedAxe"
+		culture="Culture.sturgia"
+		value="120000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_ashen_axe_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_ashen_axe_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_ashen_axe_rot"
+		name="{=ce_ashen_axe}Leviathan Axe"
+		crafting_template="OneHandedAxe"
+		culture="Culture.sturgia"
+		value="320000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_ashen_axe_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_ashen_axe_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
 	<!-- Afrar's Tachi. -->
 	<CraftedItem
 		id="ce_afrar_tachi"

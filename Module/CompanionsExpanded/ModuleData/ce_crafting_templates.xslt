@@ -54,4 +54,12 @@
 			<UsablePiece piece_id="ce_gomli_axe_handle" />
 		</xsl:copy>
 	</xsl:template>
+	<!-- Adds the parts to the one-handed axe design. -->
+	<xsl:template match="CraftingTemplate[@id='OneHandedAxe']/UsablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<UsablePiece piece_id="ce_ashen_axe_head" />
+			<UsablePiece piece_id="ce_ashen_axe_handle" />
+		</xsl:copy>
+	</xsl:template>
 </xsl:stylesheet>

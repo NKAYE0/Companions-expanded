@@ -1309,7 +1309,7 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.sturgia_axe_5_t5" />
+				<equipment slot="Item0" id="Item.ce_ashen_axe" />
 				<equipment slot="Body" id="Item.battanian_savage_armor" />
 				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
 				<equipment slot="Leg" id="Item.battania_fur_boots" />

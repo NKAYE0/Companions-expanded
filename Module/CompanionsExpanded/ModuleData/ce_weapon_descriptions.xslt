@@ -64,4 +64,12 @@
 			<AvailablePiece id="ce_gomli_axe_handle" />
 		</xsl:copy>
 	</xsl:template>
+	<!-- Lets this axe be used in one hand. -->
+	<xsl:template match="WeaponDescription[@id='OneHandedAxe']/AvailablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<AvailablePiece id="ce_ashen_axe_head" />
+			<AvailablePiece id="ce_ashen_axe_handle" />
+		</xsl:copy>
+	</xsl:template>
 </xsl:stylesheet>
