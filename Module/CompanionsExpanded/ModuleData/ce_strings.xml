@@ -190,6 +190,68 @@
 	<string id="ce_answer_1.ce_jin" text="{=ce_jin_d1}Then my sword is yours. I will face your enemies standing, and look them in the eye." />
 	<string id="backstory_d.ce_jin" text="{=ce_jin_d}Not always. But it decides who you are when the battle is over. Give me a cause worth serving and I will show you." />
 	<string id="ce_bio.ce_jin" text="{=ce_jin_bio}The last samurai of a fallen house. Jin Sakai fights with patience and a very sharp blade, and holds himself to a code few others would keep." />
+	<!-- Rodrick Storm -->
+	<string id="prebackstory.ce_rodrick" text="{=ce_rodrick_pre}Come round to my left, would you? I like to see who I am talking to." />
+	<string id="backstory_a.ce_rodrick" text="{=ce_rodrick_a}Rodrick Storm. I marched with Robert from the day he called his banners until the day the dragons fell. The rebellion took my right eye. I would still do it again." />
+	<string id="backstory_b.ce_rodrick" text="" />
+	<string id="backstory_c.ce_rodrick" text="" />
+	<string id="response_1.ce_rodrick" text="{=ce_rodrick_r1}I could use someone who has seen a real war." />
+	<string id="response_2.ce_rodrick" text="{=ce_rodrick_r2}Are you not a little old for this?" />
+	<string id="ce_answer_1.ce_rodrick" text="{=ce_rodrick_d1}Then you have found one. I will hold your line, and teach your recruits to stay alive in it." />
+	<string id="backstory_d.ce_rodrick" text="{=ce_rodrick_d}Old, aye. Now ask yourself how many in my trade ever get to be." />
+	<string id="ce_bio.ce_rodrick" text="{=ce_rodrick_bio}A battered old soldier of the Stormlands who fought for Robert in the rebellion and lost an eye doing it. Rodrick Storm is slower than he was, and harder to kill than ever." />
+	<string id="backstory_a.ce_rodrick_no_rot" text="{=ce_rodrick_no_rot_backstory_a}Rodrick Storm. When I was younger we rose against a tyrant king, and we brought him down. That war took my right eye. I would still do it again." />
+	<string id="ce_bio.ce_rodrick_no_rot" text="{=ce_rodrick_no_rot_ce_bio}A battered old soldier who once rose against a tyrant king and lost an eye doing it. Rodrick Storm is slower than he was, and harder to kill than ever." />
+	<!-- Afrar -->
+	<string id="prebackstory.ce_afrar" text="{=ce_afrar_pre}Sit, if you like. I was not going to stop you." />
+	<string id="backstory_a.ce_afrar" text="{=ce_afrar_a}Afrar. A man killed my father in front of me, and I followed him across half the world with a sword in my hand. That road is finished. I am still walking." />
+	<string id="backstory_b.ce_afrar" text="" />
+	<string id="backstory_c.ce_afrar" text="" />
+	<string id="response_1.ce_afrar" text="{=ce_afrar_r1}Then walk with me." />
+	<string id="response_2.ce_afrar" text="{=ce_afrar_r2}What happened to the man?" />
+	<string id="ce_answer_1.ce_afrar" text="{=ce_afrar_d1}Fine. Keep the pay fair and the talk short." />
+	<string id="backstory_d.ce_afrar" text="{=ce_afrar_d}He saw me coming. It did not help him." />
+	<string id="ce_bio.ce_afrar" text="{=ce_afrar_bio}A tall, silent swordsman who crossed half the world to avenge his father. Afrar has nothing left to chase, and nobody has yet been quick enough to give him a rest." />
+	<!-- Finan -->
+	<string id="prebackstory.ce_finan" text="{=ce_finan_pre}You have the look of someone about to buy me a drink. Bless you for it." />
+	<string id="backstory_a.ce_finan" text="{=ce_finan_a}Finan is the name. I was born to a good house, lost it to a bad brother, and pulled an oar in chains for my trouble. Now I sell my sword, and the ale tastes wonderful." />
+	<string id="backstory_b.ce_finan" text="" />
+	<string id="backstory_c.ce_finan" text="" />
+	<string id="response_1.ce_finan" text="{=ce_finan_r1}Drink up, then. I have work for you." />
+	<string id="response_2.ce_finan" text="{=ce_finan_r2}Can you fight as well as you drink?" />
+	<string id="ce_answer_1.ce_finan" text="{=ce_finan_d1}Work and ale, and it is not even dark yet! I like you already." />
+	<string id="backstory_d.ce_finan" text="{=ce_finan_d}Better, and I drink very well. Come and watch. Bring a cup." />
+	<string id="ce_bio.ce_finan" text="{=ce_finan_bio}A cheerful sellsword with a quick blade and a quicker smile. Finan will drink with anyone, fight beside most of them, and charm the rest." />
+	<!-- Hit -->
+	<string id="prebackstory.ce_hit" text="{=ce_hit_pre}You took eleven steps from the door. I could have stopped you at the second." />
+	<string id="backstory_a.ce_hit" text="{=ce_hit_a}I am Hit. I am paid once, and I strike once. I do not leave work unfinished." />
+	<string id="backstory_b.ce_hit" text="" />
+	<string id="backstory_c.ce_hit" text="" />
+	<string id="response_1.ce_hit" text="{=ce_hit_r1}I would rather have you with me than against me." />
+	<string id="response_2.ce_hit" text="{=ce_hit_r2}And if someone paid you to kill me?" />
+	<string id="ce_answer_1.ce_hit" text="{=ce_hit_d1}A sensible choice. Pay in full, and tell me who stands in your way." />
+	<string id="backstory_d.ce_hit" text="{=ce_hit_d}Then we would not be speaking. I suggest you hire me first." />
+	<string id="ce_bio.ce_hit" text="{=ce_hit_bio}A legendary assassin whose name is spoken quietly, if at all. Hit is calm, exact and very expensive, and he has never needed a second attempt." />
+	<!-- Daryl Dixon -->
+	<string id="prebackstory.ce_daryl" text="{=ce_daryl_pre}You're loud. Heard you before you got through the door." />
+	<string id="backstory_a.ce_daryl" text="{=ce_daryl_a}Daryl Dixon. I hunt, I track, and I don't miss much with a crossbow. Had a brother. Been on my own since." />
+	<string id="backstory_b.ce_daryl" text="" />
+	<string id="backstory_c.ce_daryl" text="" />
+	<string id="response_1.ce_daryl" text="{=ce_daryl_r1}Come with us. We look after our own." />
+	<string id="response_2.ce_daryl" text="{=ce_daryl_r2}Do you always talk this much?" />
+	<string id="ce_answer_1.ce_daryl" text="{=ce_daryl_d1}Yeah. Alright. I'll keep you fed. Just don't scare off the deer." />
+	<string id="backstory_d.ce_daryl" text="{=ce_daryl_d}Nope. This is me being friendly." />
+	<string id="ce_bio.ce_daryl" text="{=ce_daryl_bio}A hunter who trusts his crossbow more than most people. Daryl Dixon says little and grumbles often, but he does not leave friends behind." />
+	<!-- Willim Thatcher -->
+	<string id="prebackstory.ce_willim" text="{=ce_willim_pre}Mind the horse outside, please. He is older than he looks, and he looks very old." />
+	<string id="backstory_a.ce_willim" text="{=ce_willim_a}Willim Thatcher, and my father mended roofs. They say only nobles may ride in the lists, so I borrowed some armour and a better name, and put a good few nobles in the dirt." />
+	<string id="backstory_b.ce_willim" text="" />
+	<string id="backstory_c.ce_willim" text="" />
+	<string id="response_1.ce_willim" text="{=ce_willim_r1}You can change your stars. Ride with me." />
+	<string id="response_2.ce_willim" text="{=ce_willim_r2}You ride to war in that armour?" />
+	<string id="ce_answer_1.ce_willim" text="{=ce_willim_d1}Do you mean it? Then point me at your enemies and stand clear of the lance!" />
+	<string id="backstory_d.ce_willim" text="{=ce_willim_d}It has held so far. Mostly. Nobody looks at the armour once they have met the lance." />
+	<string id="ce_bio.ce_willim" text="{=ce_willim_bio}A thatcher's son who talked his way into the lists and won. Willim has poor armour, an old horse, and one of the finest lance arms in the land." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
 	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />

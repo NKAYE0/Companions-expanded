@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Conversation;
 using TaleWorlds.Core;
@@ -32,15 +34,37 @@ namespace CompanionsExpanded
         // Said when the player tries to hire a pair without two free slots.
         private const string NoRoom = "ce_no_room";
 
+        private const string Bio = "ce_bio";
+
+        // Ending for lines that are only used without Realm of Thrones.
+        private const string WithoutRot = "_no_rot";
+
         private bool _pickedFirstReply;
 
         public override void RegisterEvents()
         {
             CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, AddShortcuts);
+            CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, _ => UseLinesWithoutRot());
         }
 
         public override void SyncData(IDataStore dataStore)
         {
+        }
+
+        // Swaps in the lines written for playing without Realm of Thrones.
+        private static void UseLinesWithoutRot()
+        {
+            if (CompanionLoadouts.IsRotActive)
+                return;
+
+            foreach (string textId in TextIds.Concat(new[] { FirstAnswer, Bio }))
+            {
+                foreach (CompanionLoadout loadout in CompanionLoadouts.All)
+                {
+                    if (GameTexts.TryGetText(textId, out TextObject text, loadout.Id + WithoutRot))
+                        Game.Current.GameTextManager.GetGameText(textId).SetVariationWithId(loadout.Id, text, new List<GameTextManager.ChoiceTag>());
+                }
+            }
         }
 
         // Adds a line for every way of jumping over missing story parts.

@@ -104,6 +104,41 @@
 		<Civilian slot="Body" item="yiti_garb" />
 		<Civilian slot="Leg" item="samurai_shoes" />
 	</Companion>
+	<Companion id="ce_rodrick" price="8000" rot_price="45000" rot_culture="stormlands">
+		<Battle slot="Head" item="stormlands_helmet" />
+		<Battle slot="Body" item="stormlands_armor" />
+		<Battle slot="Cape" item="stormlands_shoulders2" />
+		<Battle slot="Gloves" item="common_bracers" />
+		<Battle slot="Leg" item="baratheon_boots" />
+		<Civilian slot="Body" item="stormlands_garb" />
+		<Civilian slot="Leg" item="baratheon_boots" />
+	</Companion>
+	<Companion id="ce_afrar" price="7000" rot_price="80000" rot_culture="qohorik">
+		<Battle slot="Item0" item="katana" />
+		<Battle slot="Body" item="yiti_gambeson" />
+		<Battle slot="Leg" item="yiti_boots" />
+		<Civilian slot="Item0" item="none" />
+		<Civilian slot="Body" item="yiti_garb" />
+		<Civilian slot="Leg" item="yiti_boots" />
+	</Companion>
+	<Companion id="ce_finan" price="6000" rot_price="24000" rot_culture="river">
+		<Battle slot="Body" item="north_leather" />
+		<Civilian slot="Body" item="northern_garb2" />
+	</Companion>
+	<Companion id="ce_hit" price="10000" rot_price="55000" rot_culture="empire">
+		<Battle slot="Item0" item="mallister_dagger" />
+		<Battle slot="Body" item="lorathi_armor" />
+		<Battle slot="Leg" item="lorathi_boots" />
+		<Civilian slot="Item0" item="mallister_dagger" />
+		<Civilian slot="Body" item="lorathi_garb" />
+		<Civilian slot="Leg" item="lorathi_boots" />
+	</Companion>
+	<Companion id="ce_daryl" price="6000" rot_price="26000" rot_culture="battania">
+		<Battle slot="Item3" item="stark_dagger" />
+		<Battle slot="Body" item="bronn_armor2" />
+		<Civilian slot="Item0" item="stark_dagger" />
+	</Companion>
+	<Companion id="ce_willim" price="5000" rot_price="16000" rot_culture="reach" />
 	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />
 		<Battle slot="Body" item="ashford_armor3" />
