@@ -541,7 +541,7 @@
 		Type="HeadArmor">
 		<ItemComponent>
 			<Armor
-				head_armor="14"
+				head_armor="35"
 				has_gender_variations="false"
 				hair_cover_type="type1"
 				material_type="Leather" />
@@ -557,12 +557,12 @@
 		mesh="ce_anne_coat"
 		culture="Culture.vlandia"
 		subtype="body_armor"
-		weight="9"
+		weight="7"
 		appearance="1"
 		Type="BodyArmor">
 		<ItemComponent>
 			<Armor
-				body_armor="42"
+				body_armor="45"
 				leg_armor="14"
 				arm_armor="24"
 				has_gender_variations="false"
@@ -594,7 +594,7 @@
 			<Weapon
 				weapon_class="Dagger"
 				weapon_balance="100"
-				speed_rating="116"
+				speed_rating="130"
 				thrust_speed="103"
 				missile_speed="0"
 				weapon_length="55"
@@ -632,7 +632,7 @@
 			<Weapon
 				weapon_class="Dagger"
 				weapon_balance="100"
-				speed_rating="116"
+				speed_rating="130"
 				thrust_speed="103"
 				missile_speed="0"
 				weapon_length="55"
@@ -672,7 +672,7 @@
 			<Weapon
 				weapon_class="Dagger"
 				weapon_balance="100"
-				speed_rating="116"
+				speed_rating="130"
 				thrust_speed="103"
 				missile_speed="0"
 				weapon_length="55"

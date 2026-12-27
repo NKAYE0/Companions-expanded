@@ -76,7 +76,8 @@ namespace CompanionsExpanded
                 Option(HireEveryone, "{=ce_tool_hire}Bring every companion to my party, free"),
                 Option(PickLooks, "{=ce_tool_looks}Change a companion's looks"),
                 Option(Export, "{=ce_tool_export}Send gear and looks to the review page"),
-                Option(PickReset, "{=ce_tool_reset}Put companions back to their mod defaults")
+                Option(PickReset, "{=ce_tool_reset}Put chosen companions back to their mod defaults"),
+                Option(AskResetAll, "{=ce_tool_reset_all}Set all companions to default gear and appearance")
             };
             Ask("{=ce_tool_title}Companion setup", "{=ce_tool_text}To change gear, close this and use your inventory screen. In cheat mode it lists every item in the game.",
                 options, 1, picked => ((Action)picked[0].Identifier)());
@@ -123,6 +124,41 @@ namespace CompanionsExpanded
                     ResetToDefaults(hero);
                 Say(new TextObject("{=ce_tool_was_reset}{COUNT} companions are back to their mod defaults.").SetTextVariable("COUNT", heroes.Count), true);
             });
+        }
+
+        // Asks first, because the gear they wear now is lost.
+        private static void AskResetAll()
+        {
+            InformationManager.ShowInquiry(new InquiryData(
+                new TextObject("{=ce_tool_reset_all_title}Set all companions to default?").ToString(),
+                new TextObject("{=ce_tool_reset_all_text}Every companion from this mod, hired or not, gets their default gear and appearance back. The gear they are wearing now is replaced and lost.").ToString(),
+                true, true, GameTexts.FindText("str_yes").ToString(), GameTexts.FindText("str_no").ToString(), () => _next = ResetAll, null), true);
+        }
+
+        private static void ResetAll()
+        {
+            int done = 0, failed = 0;
+            foreach (CompanionLoadout loadout in CompanionLoadouts.All.Where(l => l.IsEnabled).ToList())
+            {
+                Hero hero = CompanionLoadouts.FindHero(loadout.Id);
+                // Anyone who leads or serves another clan as a lord is left alone.
+                if (hero == null || (hero.IsLord && hero.Clan != Clan.PlayerClan))
+                    continue;
+                try
+                {
+                    ResetToDefaults(hero);
+                    done++;
+                }
+                catch (Exception e)
+                {
+                    failed++;
+                    SubModule.Log("could not reset " + loadout.Id + ": " + e);
+                }
+            }
+            if (done > 0 || failed == 0)
+                Say(new TextObject("{=ce_tool_was_reset}{COUNT} companions are back to their mod defaults.").SetTextVariable("COUNT", done), true);
+            if (failed > 0)
+                Say(new TextObject("{=ce_tool_reset_failed}{COUNT} companions could not be reset. The details are in the game's log file.").SetTextVariable("COUNT", failed), false);
         }
 
         private static void ResetToDefaults(Hero hero)
