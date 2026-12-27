@@ -252,6 +252,26 @@
 	<string id="ce_answer_1.ce_willim" text="{=ce_willim_d1}Do you mean it? Then point me at your enemies and stand clear of the lance!" />
 	<string id="backstory_d.ce_willim" text="{=ce_willim_d}It has held so far. Mostly. Nobody looks at the armour once they have met the lance." />
 	<string id="ce_bio.ce_willim" text="{=ce_willim_bio}A thatcher's son who talked his way into the lists and won. Willim has poor armour, an old horse, and one of the finest lance arms in the land." />
+	<!-- Django -->
+	<string id="prebackstory.ce_django" text="{=ce_django_pre}You are staring. Man with your face on a bounty sheet does not usually stare." />
+	<string id="backstory_a.ce_django" text="{=ce_django_a}Django. I was a slave until I got my hands on the key. Now I hunt men with a price on their heads, and I will not lie to you, I enjoy the work." />
+	<string id="backstory_b.ce_django" text="" />
+	<string id="backstory_c.ce_django" text="" />
+	<string id="response_1.ce_django" text="{=ce_django_r1}I have a fight coming, and the coin to pay for it." />
+	<string id="response_2.ce_django" text="{=ce_django_r2}What happened to the man who held your chains?" />
+	<string id="ce_answer_1.ce_django" text="{=ce_django_d1}Then we are in business. Half now, half when they are on the ground." />
+	<string id="backstory_d.ce_django" text="{=ce_django_d}I took his whip away from him. Then I took everything else. Now, are you hiring?" />
+	<string id="ce_bio.ce_django" text="{=ce_django_bio}An escaped slave who made himself a bounty hunter. Django is quick with a crossbow and slow to trust, and for the right payment he will stand in anybody's fight." />
+	<!-- Count Serenno -->
+	<string id="prebackstory.ce_serenno" text="{=ce_serenno_pre}Good evening. Do sit down. You have been deciding whether to speak to me for some time now." />
+	<string id="backstory_a.ce_serenno" text="{=ce_serenno_a}I am Count Serenno. I gave up my seat and my lands when I grew tired of serving fools. The sword I kept. I have crossed blades for sixty years, and I have yet to grow bored of it." />
+	<string id="backstory_b.ce_serenno" text="" />
+	<string id="backstory_c.ce_serenno" text="" />
+	<string id="response_1.ce_serenno" text="{=ce_serenno_r1}I would be honoured to have such a swordsman with me." />
+	<string id="response_2.ce_serenno" text="{=ce_serenno_r2}Are you not too old to be fighting duels?" />
+	<string id="ce_answer_1.ce_serenno" text="{=ce_serenno_d1}Naturally. You have manners, which is rare, and ambition, which is useful. I accept." />
+	<string id="backstory_d.ce_serenno" text="{=ce_serenno_d}I have been asked that before, always by younger men. None of them asked twice." />
+	<string id="ce_bio.ce_serenno" text="{=ce_serenno_bio}An old nobleman in dark robes who left his title behind and kept his sword. Count Serenno is courteous, patient and merciless, and few living men can match his blade." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
 	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />

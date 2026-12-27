@@ -49,8 +49,8 @@
 		<Battle slot="Item0" item="noble_long_bow" />
 	</Companion>
 	<Companion id="ce_ragnar" price="5500" rot_price="22000" rot_culture="sturgia" />
-	<Companion id="ce_joji" price="6000" rot_price="60000" rot_culture="lyseni">
-		<Battle slot="Item0" item="katana" />
+	<Companion id="ce_joji" price="15000" rot_price="45000" rot_culture="lyseni">
+		<Battle slot="Item0" item="ce_joji_katana_rot" />
 		<Battle slot="Body" item="yiti_garb" />
 		<Battle slot="Leg" item="yiti_boots" />
 		<Civilian slot="Item0" item="none" />
@@ -113,8 +113,8 @@
 		<Civilian slot="Body" item="stormlands_garb" />
 		<Civilian slot="Leg" item="baratheon_boots" />
 	</Companion>
-	<Companion id="ce_afrar" price="7000" rot_price="80000" rot_culture="qohorik">
-		<Battle slot="Item0" item="katana" />
+	<Companion id="ce_afrar" price="80000" rot_price="215000" rot_culture="qohorik">
+		<Battle slot="Item0" item="ce_afrar_tachi_rot" />
 		<Battle slot="Body" item="yiti_gambeson" />
 		<Battle slot="Leg" item="yiti_boots" />
 		<Civilian slot="Item0" item="none" />
@@ -139,6 +139,14 @@
 		<Civilian slot="Item0" item="stark_dagger" />
 	</Companion>
 	<Companion id="ce_willim" price="5000" rot_price="16000" rot_culture="reach" />
+	<Companion id="ce_django" price="7000" rot_price="18000" rot_culture="ghiscari" />
+	<Companion id="ce_serenno" price="40000" rot_price="100000" rot_culture="crownlands">
+		<Battle slot="Item0" item="ce_serenno_blade_rot" />
+		<Battle slot="Body" item="nightswatch_garb" />
+		<Battle slot="Cape" item="blackwood_cloak" />
+		<Civilian slot="Body" item="nightswatch_garb" />
+		<Civilian slot="Cape" item="blackwood_cloak" />
+	</Companion>
 	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />
 		<Battle slot="Body" item="ashford_armor3" />

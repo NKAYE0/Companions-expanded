@@ -190,4 +190,67 @@
 			<Material id="Wood" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Afrar's Tachi. -->
+	<CraftingPiece id="ce_afrar_tachi_blade" name="{=ce_afrar_tachi_piece_blade}Afrar's Tachi Blade" tier="5" piece_type="Blade" mesh="ce_afrar_tachi_blade" culture="Culture.khuzait" length="88.31" weight="0.48" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_afrar_tachi_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="3.28" />
+			<Swing damage_type="Cut" damage_factor="9.05" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_afrar_tachi_handle" name="{=ce_afrar_tachi_piece_handle}Afrar's Tachi Handle" tier="5" piece_type="Handle" mesh="ce_afrar_tachi_handle" culture="Culture.khuzait" length="29.73" weight="0.18" is_hidden="true">
+		<BuildData piece_offset="-5.5" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="3" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- Joji's Katana. -->
+	<CraftingPiece id="ce_joji_katana_blade" name="{=ce_joji_katana_piece_blade}Joji's Katana Blade" tier="5" piece_type="Blade" mesh="ce_joji_katana_blade" culture="Culture.khuzait" length="71.26" weight="0.87" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_joji_katana_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="2.58" />
+			<Swing damage_type="Cut" damage_factor="5.36" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron5" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_joji_katana_handle" name="{=ce_joji_katana_piece_handle}Joji's Katana Handle" tier="5" piece_type="Handle" mesh="ce_joji_katana_handle" culture="Culture.khuzait" length="25.84" weight="0.06" is_hidden="true">
+		<BuildData piece_offset="-5" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="2" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- The Count's Blade, Count Serenno's sword. -->
+	<CraftingPiece id="ce_serenno_blade_blade" name="{=ce_serenno_blade_piece_blade}Count's Blade" tier="5" piece_type="Blade" mesh="ce_serenno_blade_blade" culture="Culture.empire" length="96.90" weight="0.72" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_serenno_blade_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="4.98" />
+			<Swing damage_type="Cut" damage_factor="4.83" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_serenno_blade_handle" name="{=ce_serenno_blade_piece_handle}Count's Handle" tier="5" piece_type="Handle" mesh="ce_serenno_blade_handle" culture="Culture.empire" length="19.40" weight="0.08" is_hidden="true">
+		<BuildData piece_offset="0" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="4" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
 </CraftingPieces>

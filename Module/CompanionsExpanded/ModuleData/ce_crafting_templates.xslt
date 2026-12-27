@@ -38,6 +38,12 @@
 			<UsablePiece piece_id="ce_ananyzapata_pommel" />
 			<UsablePiece piece_id="ce_valyrian_arakh_blade" />
 			<UsablePiece piece_id="ce_valyrian_arakh_handle" />
+			<UsablePiece piece_id="ce_afrar_tachi_blade" />
+			<UsablePiece piece_id="ce_afrar_tachi_handle" />
+			<UsablePiece piece_id="ce_joji_katana_blade" />
+			<UsablePiece piece_id="ce_joji_katana_handle" />
+			<UsablePiece piece_id="ce_serenno_blade_blade" />
+			<UsablePiece piece_id="ce_serenno_blade_handle" />
 		</xsl:copy>
 	</xsl:template>
 	<!-- Adds the parts to the two-handed axe design. -->

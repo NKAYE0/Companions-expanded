@@ -562,8 +562,8 @@
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="150" />
-			<skill id="TwoHanded" value="280" />
+			<skill id="OneHanded" value="280" />
+			<skill id="TwoHanded" value="150" />
 			<skill id="Athletics" value="230" />
 			<skill id="Scouting" value="90" />
 			<skill id="Tactics" value="90" />
@@ -573,7 +573,7 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.khuzait_sword_2_t3" />
+				<equipment slot="Item0" id="Item.ce_joji_katana" />
 				<equipment slot="Body" id="Item.studded_leather_waistcoat" />
 				<equipment slot="Gloves" id="Item.eastern_wrapped_armguards" />
 				<equipment slot="Leg" id="Item.woven_leather_boots" />
@@ -975,8 +975,8 @@
 			<Trait id="Calculating" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="190" />
-			<skill id="TwoHanded" value="310" />
+			<skill id="OneHanded" value="310" />
+			<skill id="TwoHanded" value="190" />
 			<skill id="Athletics" value="270" />
 			<skill id="Scouting" value="150" />
 			<skill id="Tactics" value="90" />
@@ -984,7 +984,7 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.khuzait_sword_3_t3" />
+				<equipment slot="Item0" id="Item.ce_afrar_tachi" />
 				<equipment slot="Body" id="Item.short_padded_robe" />
 				<equipment slot="Gloves" id="Item.eastern_wrapped_armguards" />
 				<equipment slot="Leg" id="Item.wrapped_shoes" />
@@ -1181,6 +1181,100 @@
 				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
 				<equipment slot="Body" id="Item.patched_gambeson" />
 				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_django"
+		name="{=ce_name_django}Django"
+		voice="curt"
+		age="35"
+		level="25"
+		default_group="Ranged"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.aserai"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="35" weight="0.35" build="0.65" key="003FD40FC000135AAA7776B6AB99CBE6A6218B6874824635EADBC76C82526786000000000000000000000000000000000000000000000000000000000B841002" />
+			<BodyPropertiesMax version="4" age="35" weight="0.35" build="0.65" key="003FD40FC000135AAA7776B6AB99CBE6A6218B6874824635EADBC76C82526786000000000000000000000000000000000000000000000000000000000B841002" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="1" />
+			<Trait id="Valor" value="2" />
+			<Trait id="Mercy" value="-1" />
+			<Trait id="Generosity" value="-1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="180" />
+			<skill id="Crossbow" value="310" />
+			<skill id="Throwing" value="120" />
+			<skill id="Riding" value="190" />
+			<skill id="Athletics" value="170" />
+			<skill id="Scouting" value="180" />
+			<skill id="Tactics" value="70" />
+			<skill id="Roguery" value="130" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.crossbow_e" />
+				<equipment slot="Item1" id="Item.bolt_d" />
+				<equipment slot="Item2" id="Item.bolt_d" />
+				<equipment slot="Item3" id="Item.short_sword_t3" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Gloves" id="Item.leather_gloves" />
+				<equipment slot="Leg" id="Item.eastern_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.short_sword_t3" />
+				<equipment slot="Body" id="Item.leather_coat_over_cloth" />
+				<equipment slot="Leg" id="Item.eastern_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_serenno"
+		name="{=ce_name_serenno}Count Serenno"
+		voice="ironic"
+		age="72"
+		level="28"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.empire"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="72" weight="0.3" build="0.5" key="000A5000000013441F7304AEB347E72316E486629511623BD001002962E3A002000000000000000000000000000000000000000000000000000000004DCC3002" />
+			<BodyPropertiesMax version="4" age="72" weight="0.3" build="0.5" key="000A5000000013441F7304AEB347E72316E486629511623BD001002962E3A002000000000000000000000000000000000000000000000000000000004DCC3002" />
+		</face>
+		<Traits>
+			<Trait id="Valor" value="1" />
+			<Trait id="Mercy" value="-1" />
+			<Trait id="Calculating" value="2" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="330" />
+			<skill id="Riding" value="110" />
+			<skill id="Athletics" value="150" />
+			<skill id="Tactics" value="250" />
+			<skill id="Leadership" value="200" />
+			<skill id="Charm" value="210" />
+			<skill id="Roguery" value="120" />
+			<skill id="Steward" value="80" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_serenno_blade" />
+				<equipment slot="Body" id="Item.monk_robe" />
+				<equipment slot="Cape" id="Item.battania_woodland_cloak" />
+				<equipment slot="Gloves" id="Item.leather_gloves" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.empire_sword_4_t4" />
+				<equipment slot="Body" id="Item.monk_robe" />
+				<equipment slot="Cape" id="Item.battania_woodland_cloak" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>

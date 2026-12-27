@@ -829,6 +829,90 @@
 			<Piece id="ce_gomli_axe_handle" Type="Handle" scale_factor="100" />
 		</Pieces>
 	</CraftedItem>
+	<!-- Afrar's Tachi. -->
+	<CraftedItem
+		id="ce_afrar_tachi"
+		name="{=ce_afrar_tachi}Afrar's Tachi"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="110000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_afrar_tachi_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_afrar_tachi_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_afrar_tachi_rot"
+		name="{=ce_afrar_tachi}Afrar's Tachi"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="265000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_afrar_tachi_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_afrar_tachi_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- Joji's Katana. -->
+	<CraftedItem
+		id="ce_joji_katana"
+		name="{=ce_joji_katana}Joji's Katana"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="12000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_joji_katana_blade" Type="Blade" scale_factor="101" />
+			<Piece id="ce_joji_katana_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_joji_katana_rot"
+		name="{=ce_joji_katana}Joji's Katana"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="26000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_joji_katana_blade" Type="Blade" scale_factor="101" />
+			<Piece id="ce_joji_katana_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The Count's Blade, Count Serenno's sword. -->
+	<CraftedItem
+		id="ce_serenno_blade"
+		name="{=ce_serenno_blade}The Count's Blade"
+		crafting_template="OneHandedSword"
+		culture="Culture.empire"
+		value="45000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_serenno_blade_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_serenno_blade_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_serenno_blade_rot"
+		name="{=ce_serenno_blade}The Count's Blade"
+		crafting_template="OneHandedSword"
+		culture="Culture.empire"
+		value="110000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_serenno_blade_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_serenno_blade_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
 	<!-- Gomli's Helm. -->
 	<Item
 		id="ce_gomli_helm"
