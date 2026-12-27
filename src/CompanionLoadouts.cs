@@ -56,7 +56,7 @@ namespace CompanionsExpanded
                         Price = int.Parse(node.GetAttribute("price")),
                         RotCulture = node.GetAttribute("rot_culture"),
                         PartnerId = node.GetAttribute("partner"),
-                        IsEnabled = node.GetAttribute("enabled") != "false",
+                        IsEnabled = node.GetAttribute("enabled") != "false" && (IsRotActive || node.GetAttribute("rot_only") != "true"),
                         JoinsWithPartner = node.GetAttribute("joins_with_partner") == "true",
                         HairColor = ReadColor(node.GetAttribute("hair_color"))
                     };

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- price, price with Realm of Thrones, optional partner and Realm of Thrones gear for each companion. enabled="false" keeps a companion out of the game. -->
+<!-- price, price with Realm of Thrones, optional partner and Realm of Thrones gear for each companion. enabled="false" keeps a companion out of the game. rot_only="true" keeps them out unless Realm of Thrones is on. -->
 <CompanionLoadouts>
 	<Companion id="ce_strider" price="95000" rot_price="245000" rot_culture="battania">
 		<Battle slot="Item0" item="ce_reforged_blade_rot" />
@@ -104,7 +104,7 @@
 		<Civilian slot="Body" item="yiti_garb" />
 		<Civilian slot="Leg" item="samurai_shoes" />
 	</Companion>
-	<Companion id="ce_rodrick" price="8000" rot_price="45000" rot_culture="stormlands">
+	<Companion id="ce_rodrick" price="8000" rot_price="45000" rot_culture="stormlands" rot_only="true">
 		<Battle slot="Head" item="stormlands_helmet" />
 		<Battle slot="Body" item="stormlands_armor" />
 		<Battle slot="Cape" item="stormlands_shoulders2" />
@@ -140,12 +140,33 @@
 	</Companion>
 	<Companion id="ce_willim" price="5000" rot_price="16000" rot_culture="reach" />
 	<Companion id="ce_django" price="7000" rot_price="18000" rot_culture="ghiscari" />
-	<Companion id="ce_serenno" price="40000" rot_price="100000" rot_culture="crownlands">
+	<Companion id="ce_serenno" price="85000" rot_price="220000" rot_culture="crownlands">
 		<Battle slot="Item0" item="ce_serenno_blade_rot" />
 		<Battle slot="Body" item="nightswatch_garb" />
 		<Battle slot="Cape" item="blackwood_cloak" />
 		<Civilian slot="Body" item="nightswatch_garb" />
 		<Civilian slot="Cape" item="blackwood_cloak" />
+	</Companion>
+	<Companion id="ce_ashen_ghost" price="9000" rot_price="40000" rot_culture="skagosi">
+		<Battle slot="Item0" item="northern_axe" />
+		<Battle slot="Leg" item="wildling_boots3" />
+		<Civilian slot="Leg" item="wildling_boots3" />
+	</Companion>
+	<Companion id="ce_asirpa" price="5500" rot_price="22000" rot_culture="freefolk">
+		<Battle slot="Item3" item="wildling_knife" />
+		<Battle slot="Body" item="wilding_garb" />
+		<Battle slot="Cape" item="fm_civ_shoulder2" />
+		<Battle slot="Leg" item="wildling_boots3" />
+		<Civilian slot="Body" item="wilding_garb" />
+		<Civilian slot="Cape" item="fm_civ_shoulder2" />
+		<Civilian slot="Leg" item="wildling_boots3" />
+	</Companion>
+	<Companion id="ce_edward" price="7000" rot_price="38000" rot_culture="sturgia">
+		<Battle slot="Item0" item="velaryon_cutlass" />
+		<Battle slot="Body" item="pirate_armor2" />
+		<Battle slot="Gloves" item="pirate_bracers" />
+		<Battle slot="Leg" item="pirate_boots" />
+		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>
 	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />

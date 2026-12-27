@@ -1279,6 +1279,148 @@
 		</Equipments>
 	</NPCCharacter>
 	<NPCCharacter
+		id="ce_ashen_ghost"
+		name="{=ce_name_ashen_ghost}The Ashen Ghost"
+		voice="curt"
+		age="48"
+		level="28"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.sturgia"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="48" weight="0.75" build="1" key="0000880F00FC39400976648D4A50F090A355866295A096007441CA49868306860000000000000000000000000000000000000000000000000000000005FC2005" />
+			<BodyPropertiesMax version="4" age="48" weight="0.75" build="1" key="0000880F00FC39400976648D4A50F090A355866295A096007441CA49868306860000000000000000000000000000000000000000000000000000000005FC2005" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="1" />
+			<Trait id="Valor" value="2" />
+			<Trait id="Mercy" value="-1" />
+			<Trait id="Calculating" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="330" />
+			<skill id="TwoHanded" value="260" />
+			<skill id="Throwing" value="240" />
+			<skill id="Athletics" value="300" />
+			<skill id="Scouting" value="120" />
+			<skill id="Tactics" value="130" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.sturgia_axe_5_t5" />
+				<equipment slot="Body" id="Item.battanian_savage_armor" />
+				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
+				<equipment slot="Leg" id="Item.battania_fur_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.battanian_savage_armor" />
+				<equipment slot="Leg" id="Item.battania_fur_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_asirpa"
+		name="{=ce_name_asirpa}Asirpa"
+		voice="earnest"
+		age="18"
+		level="22"
+		default_group="Ranged"
+		is_template="false"
+		is_hero="false"
+		is_female="true"
+		culture="Culture.sturgia"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="18" weight="0.2" build="0.3" key="001B180F0058000DDEA9D66A5AA67B5CD95DB788988A264799CA48859B6E377400000000000000000000000000000000000000000000000000000000587020C2" />
+			<BodyPropertiesMax version="4" age="18" weight="0.2" build="0.3" key="001B180F0058000DDEA9D66A5AA67B5CD95DB788988A264799CA48859B6E377400000000000000000000000000000000000000000000000000000000587020C2" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="2" />
+			<Trait id="Valor" value="1" />
+			<Trait id="Mercy" value="1" />
+			<Trait id="Generosity" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="90" />
+			<skill id="Bow" value="300" />
+			<skill id="Athletics" value="220" />
+			<skill id="Scouting" value="310" />
+			<skill id="Tactics" value="90" />
+			<skill id="Roguery" value="60" />
+			<skill id="Medicine" value="150" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.woodland_yew_bow" />
+				<equipment slot="Item1" id="Item.barbed_arrows" />
+				<equipment slot="Item2" id="Item.barbed_arrows" />
+				<equipment slot="Item3" id="Item.seax" />
+				<equipment slot="Body" id="Item.khuzait_dress_b" />
+				<equipment slot="Cape" id="Item.wolf_shoulder" />
+				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
+				<equipment slot="Leg" id="Item.battania_fur_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.seax" />
+				<equipment slot="Body" id="Item.khuzait_dress_b" />
+				<equipment slot="Cape" id="Item.wolf_shoulder" />
+				<equipment slot="Leg" id="Item.battania_fur_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_edward"
+		name="{=ce_name_edward}Edward Kenway"
+		voice="ironic"
+		age="30"
+		level="26"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.vlandia"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="30" weight="0.3" build="0.6" key="0002100300FC15C14700587737B250769A9C8935A6C6A10192D45F2D7EB120760000000000000000000000000000000000000000000000000000000037647042" />
+			<BodyPropertiesMax version="4" age="30" weight="0.3" build="0.6" key="0002100300FC15C14700587737B250769A9C8935A6C6A10192D45F2D7EB120760000000000000000000000000000000000000000000000000000000037647042" />
+		</face>
+		<Traits>
+			<Trait id="Valor" value="2" />
+			<Trait id="Generosity" value="-1" />
+			<Trait id="Calculating" value="1" />
+			<Trait id="NavalSoldier" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="290" />
+			<skill id="Throwing" value="150" />
+			<skill id="Athletics" value="240" />
+			<skill id="Scouting" value="120" />
+			<skill id="Tactics" value="120" />
+			<skill id="Roguery" value="230" />
+			<skill id="Charm" value="200" />
+			<skill id="Leadership" value="130" />
+			<skill id="Trade" value="150" />
+			<skill id="Mariner" value="250" />
+			<skill id="Boatswain" value="180" />
+			<skill id="Shipmaster" value="200" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ridged_sabre_sword_t4" />
+				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Gloves" id="Item.leather_gloves" />
+				<equipment slot="Leg" id="Item.turndown_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.simple_sabre_sword_t2" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.turndown_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
 		id="ce_aldric"
 		name="{=ce_name_aldric}Ser Aldric Vane"
 		voice="curt"

@@ -200,8 +200,6 @@
 	<string id="ce_answer_1.ce_rodrick" text="{=ce_rodrick_d1}Then you have found one. I will hold your line, and teach your recruits to stay alive in it." />
 	<string id="backstory_d.ce_rodrick" text="{=ce_rodrick_d}Old, aye. Now ask yourself how many in my trade ever get to be." />
 	<string id="ce_bio.ce_rodrick" text="{=ce_rodrick_bio}A battered old soldier of the Stormlands who fought for Robert in the rebellion and lost an eye doing it. Rodrick Storm is slower than he was, and harder to kill than ever." />
-	<string id="backstory_a.ce_rodrick_no_rot" text="{=ce_rodrick_no_rot_backstory_a}Rodrick Storm. When I was younger we rose against a tyrant king, and we brought him down. That war took my right eye. I would still do it again." />
-	<string id="ce_bio.ce_rodrick_no_rot" text="{=ce_rodrick_no_rot_ce_bio}A battered old soldier who once rose against a tyrant king and lost an eye doing it. Rodrick Storm is slower than he was, and harder to kill than ever." />
 	<!-- Afrar -->
 	<string id="prebackstory.ce_afrar" text="{=ce_afrar_pre}Sit, if you like. I was not going to stop you." />
 	<string id="backstory_a.ce_afrar" text="{=ce_afrar_a}Afrar. A man killed my father in front of me, and I followed him across half the world with a sword in my hand. That road is finished. I am still walking." />
@@ -272,6 +270,36 @@
 	<string id="ce_answer_1.ce_serenno" text="{=ce_serenno_d1}Naturally. You have manners, which is rare, and ambition, which is useful. I accept." />
 	<string id="backstory_d.ce_serenno" text="{=ce_serenno_d}I have been asked that before, always by younger men. None of them asked twice." />
 	<string id="ce_bio.ce_serenno" text="{=ce_serenno_bio}An old nobleman in dark robes who left his title behind and kept his sword. Count Serenno is courteous, patient and merciless, and few living men can match his blade." />
+	<!-- The Ashen Ghost -->
+	<string id="prebackstory.ce_ashen_ghost" text="{=ce_ashen_ghost_pre}What." />
+	<string id="backstory_a.ce_ashen_ghost" text="{=ce_ashen_ghost_a}They call me the Ashen Ghost. I had another name, in a warmer land. It is not worth remembering, and neither is what I did there." />
+	<string id="backstory_b.ce_ashen_ghost" text="" />
+	<string id="backstory_c.ce_ashen_ghost" text="" />
+	<string id="response_1.ce_ashen_ghost" text="{=ce_ashen_ghost_r1}I need your axe. I will not ask about the rest." />
+	<string id="response_2.ce_ashen_ghost" text="{=ce_ashen_ghost_r2}What did you do there?" />
+	<string id="ce_answer_1.ce_ashen_ghost" text="{=ce_ashen_ghost_d1}Good. Then we have nothing more to discuss. Lead." />
+	<string id="backstory_d.ce_ashen_ghost" text="{=ce_ashen_ghost_d}No. Ask me to fight, or leave me to my drink." />
+	<string id="ce_bio.ce_ashen_ghost" text="{=ce_ashen_ghost_bio}A pale giant of a man, bald, bearded and seldom pleased. The Ashen Ghost says little about where he came from and less about what he left behind. His axe is easier to understand." />
+	<!-- Asirpa -->
+	<string id="prebackstory.ce_asirpa" text="{=ce_asirpa_pre}You walk like a bear with a sore foot. I heard you from the street." />
+	<string id="backstory_a.ce_asirpa" text="{=ce_asirpa_a}I am Asirpa. My father taught me to hunt before I could reach the bowstring. In the north we take only what we need, and we thank it. People down here do neither." />
+	<string id="backstory_b.ce_asirpa" text="" />
+	<string id="backstory_c.ce_asirpa" text="" />
+	<string id="response_1.ce_asirpa" text="{=ce_asirpa_r1}I could use a guide like you. We look after our own." />
+	<string id="response_2.ce_asirpa" text="{=ce_asirpa_r2}Are you not a little young for the road?" />
+	<string id="ce_answer_1.ce_asirpa" text="{=ce_asirpa_d1}Then I will look after you as well. If you do wrong by innocent people, though, I will tell you so to your face." />
+	<string id="backstory_d.ce_asirpa" text="{=ce_asirpa_d}I have tracked wolves alone through snow up to my chest. Keep up, and I will teach you." />
+	<string id="ce_bio.ce_asirpa" text="{=ce_asirpa_bio}A young huntress from the far north, wrapped in a white fur cloak a size too big for her. Asirpa can follow any trail and seldom needs a second arrow, and she does not forgive those who harm the innocent." />
+	<!-- Edward Kenway -->
+	<string id="prebackstory.ce_edward" text="{=ce_edward_pre}Evening. You look like someone with coin to spend and trouble to spend it on." />
+	<string id="backstory_a.ce_edward" text="{=ce_edward_a}Edward Kenway, out of Wales by way of every port that would have me. I went to sea to come home a rich man. I have been rich four times now. It never keeps." />
+	<string id="backstory_b.ce_edward" text="" />
+	<string id="backstory_c.ce_edward" text="" />
+	<string id="response_1.ce_edward" text="{=ce_edward_r1}Then let us make it five." />
+	<string id="response_2.ce_edward" text="{=ce_edward_r2}And what do you do when the coin runs out?" />
+	<string id="ce_answer_1.ce_edward" text="{=ce_edward_d1}Now that is how you talk to a pirate! Name a fair share and I am your man." />
+	<string id="backstory_d.ce_edward" text="{=ce_edward_d}Find more. There is always a fatter ship. So what are you offering?" />
+	<string id="ce_bio.ce_edward" text="{=ce_edward_bio}A Welsh sailor who found that piracy paid better. Edward Kenway has a quick blade, a quicker tongue, and has never once walked away from a profit." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
 	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />

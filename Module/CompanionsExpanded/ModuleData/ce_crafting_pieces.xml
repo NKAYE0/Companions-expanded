@@ -233,11 +233,11 @@
 		</Materials>
 	</CraftingPiece>
 	<!-- The Count's Blade, Count Serenno's sword. -->
-	<CraftingPiece id="ce_serenno_blade_blade" name="{=ce_serenno_blade_piece_blade}Count's Blade" tier="5" piece_type="Blade" mesh="ce_serenno_blade_blade" culture="Culture.empire" length="96.90" weight="0.72" is_hidden="true">
+	<CraftingPiece id="ce_serenno_blade_blade" name="{=ce_serenno_blade_piece_blade}Count's Blade" tier="5" piece_type="Blade" mesh="ce_serenno_blade_blade" culture="Culture.empire" length="96.90" weight="0.44" is_hidden="true">
 		<BuildData previous_piece_offset="0" />
 		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_serenno_blade_scabbard">
-			<Thrust damage_type="Pierce" damage_factor="4.98" />
-			<Swing damage_type="Cut" damage_factor="4.83" />
+			<Thrust damage_type="Pierce" damage_factor="6.2" />
+			<Swing damage_type="Cut" damage_factor="8.1" />
 		</BladeData>
 		<Flags>
 			<Flag name="Civilian" type="ItemFlags" />
@@ -246,7 +246,7 @@
 			<Material id="Iron6" count="1" />
 		</Materials>
 	</CraftingPiece>
-	<CraftingPiece id="ce_serenno_blade_handle" name="{=ce_serenno_blade_piece_handle}Count's Handle" tier="5" piece_type="Handle" mesh="ce_serenno_blade_handle" culture="Culture.empire" length="19.40" weight="0.08" is_hidden="true">
+	<CraftingPiece id="ce_serenno_blade_handle" name="{=ce_serenno_blade_piece_handle}Count's Handle" tier="5" piece_type="Handle" mesh="ce_serenno_blade_handle" culture="Culture.empire" length="19.40" weight="0.1" is_hidden="true">
 		<BuildData piece_offset="0" next_piece_offset="0" previous_piece_offset="0" />
 		<StatContributions armor_bonus="4" />
 		<Materials>
