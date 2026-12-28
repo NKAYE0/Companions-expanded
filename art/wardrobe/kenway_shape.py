@@ -173,9 +173,9 @@ worn += [p.rig(lambda q: np.repeat(W, len(q), 0)) for p in skull]
 # ---------- hood ----------
 
 T = np.array([  # height, middle, half width, front, back, how round the front is
-    (1.866, .035, .004, .040, .030, 2.0), (1.862, .035, .034, .085, .000, 1.9), (1.846, .035, .068, .142, -.040, 1.7), (1.820, .035, .092, .186, -.070, 1.45), (1.788, .035, .107, .208, -.090, 1.35), (1.752, .035, .114, .204, -.103, 1.4),
-    (1.710, .035, .117, .188, -.110, 1.5), (1.665, .033, .118, .170, -.112, 1.7), (1.620, .030, .117, .154, -.111, 1.9), (1.580, .025, .117, .142, -.112, 2.0), (1.545, .018, .122, .138, -.120, 2.0), (1.512, .010, .138, .143, -.134, 2.0),
-    (1.480, .005, .160, .156, -.150, 2.0), (1.448, .004, .178, .170, -.162, 2.0), (1.420, .004, .186, .180, -.170, 2.0)])
+    (1.842, .035, .004, .040, .030, 2.0), (1.839, .035, .030, .080, .004, 1.9), (1.827, .035, .058, .130, -.034, 1.7), (1.804, .036, .078, .170, -.058, 1.45), (1.775, .037, .090, .192, -.074, 1.32), (1.742, .037, .096, .184, -.084, 1.4),
+    (1.705, .036, .098, .166, -.089, 1.5), (1.660, .033, .098, .148, -.091, 1.7), (1.615, .028, .097, .133, -.091, 1.9), (1.575, .022, .098, .123, -.095, 2.0), (1.540, .014, .107, .123, -.107, 2.0), (1.508, .008, .126, .134, -.124, 2.0),
+    (1.478, .004, .149, .150, -.142, 2.0), (1.448, .004, .170, .167, -.157, 2.0), (1.420, .004, .180, .177, -.167, 2.0)])
 t = turn(49)
 s = np.abs(np.sin(t))
 P = np.zeros((len(T), 49, 3))
@@ -183,12 +183,18 @@ for i, (z, c, a, f, b, k) in enumerate(T):
     front = np.clip(1 - s ** k, 0, 1) ** (1 / 1.9)
     P[i] = np.stack([a * np.sin(t), np.where(np.cos(t) > 0, c + (f - c) * front, c + (c - b) * np.cos(t)), z + 0 * t], 1)
 k = smooth(1.60, 1.44, P[..., 2])
-P[..., 2] += -.030 * k * np.cos(t)[None] ** 2 - .008 * smooth(1.70, 1.80, P[..., 2]) * smooth(.12, .20, P[..., 1])
+P[..., 2] += -.030 * k * np.cos(t)[None] ** 2 - .016 * smooth(1.70, 1.78, P[..., 2]) * smooth(.10, .19, P[..., 1])
 mid = np.stack([0 * P[..., 0], .02 + 0 * P[..., 0], P[..., 2]], -1)
 way = (P - mid) / np.maximum(np.linalg.norm(P - mid, axis=2, keepdims=True), 1e-6)
 P += way * (.006 * k * np.sin(t * 7 + 1)[None] + .0045 * smooth(1.66, 1.56, P[..., 2]) * np.sin(P[..., 2] * 150 + 3 * np.cos(t)[None]) * smooth(1.44, 1.50, P[..., 2]))[..., None]
+# The opening is marked before the cloth is moved off the chin, so nothing is left floating in front of the face.
+opening = lambda P: np.where(P[..., 1] > .03, np.abs(P[..., 0]) - curve(P[..., 2], [1.40, 1.46, 1.52, 1.58, 1.64, 1.69, 1.73, 1.768], [.0, .028, .052, .068, .076, .070, .046, .0]) + 9 * (P[..., 2] > 1.768), 1.0)
+face = opening(P)
 P[10:] = clear(P[10:], .030, SKIN)
-P[4:11] = clear(P[4:11], .014, HEAD)
+# Room for the ears, evened out so the sides stay smooth and match.
+push = clear(P[3:11], .008, HEAD) - P[3:11]
+push = np.stack([np.maximum(np.abs(push[..., 0]), blur(np.abs(push[..., 0]), 3, True)) * np.sign(P[3:11, :, 0]), blur(push[..., 1], 3, True), 0 * push[..., 2]], -1)
+P[3:11] += (push + push[:, ::-1] * [-1, 1, 1]) / 2
 P[9:] = clear(P[9:], .015, tree([vest, sling, neck]))
 hood = sheet("hood", P, mid, weight=1.25, wrap=1)
 z = hood.P[:, 2]
@@ -196,8 +202,7 @@ W = np.zeros((len(z), 28))
 up = smooth(1.52, 1.62, z)
 W[:, 13] = up
 hood.W = W + (1 - up)[:, None] * (follow(hood.P, "torso", 16, .03) * (1 - .45 * smooth(1.46, 1.55, z))[:, None] + np.eye(28)[12] * (.45 * smooth(1.46, 1.55, z))[:, None])
-gate = curve(z, [1.40, 1.46, 1.52, 1.58, 1.65, 1.71, 1.755, 1.795], [.0, .030, .062, .084, .094, .076, .044, .0])
-hood = clip(hood, np.where(hood.P[:, 1] > .03, np.abs(hood.P[:, 0]) - gate + 9 * (z > 1.795), 1.0))
+hood = clip(hood, np.minimum(face.ravel(), opening(hood.P)))
 x, y, z = hood.P.T
 hood = clip(hood, z - np.where(y > -.02, 1.396 + .062 * smooth(.02, .13, np.abs(x)) * smooth(-.02, .05, y), 0))
 cover = [hood] + edge(hood, .007, True, "blue") + piping(hood, .0032, "cream")

@@ -50,7 +50,15 @@ NEAR = {"all": bones(BG < 3), "torso": bones((ARMS < .35) & (BG == 0)), "legs": 
 
 
 def follow(P, where="all", count=10, soft=.010):
-    """Copies the way the nearby body moves."""
+    """Copies the way the nearby body moves. Cuffs copy the wrist closely, because it bends within a few centimetres."""
+    if str(where).startswith("arm") and count > 4:
+        near = smooth(.47, .55, np.abs(P[:, 0]))[:, None]
+        if near.any():
+            return copy_bones(P, where, count, soft) * (1 - near) + copy_bones(P, where, 4, .003) * near
+    return copy_bones(P, where, count, soft)
+
+
+def copy_bones(P, where, count, soft):
     k, ids = NEAR[where]
     W = np.zeros((len(P), 28))
     for i, p in enumerate(P):

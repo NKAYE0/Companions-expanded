@@ -364,3 +364,30 @@ def box(name, at, normal, up, wide, tall, deep, area, round_off=.004):
     c, w, h = round_off * 1.6, wide / 2, tall / 2
     o = np.array([(-w + c, -h), (w - c, -h), (w, -h + c), (w, h - c), (w - c, h), (-w + c, h), (-w, h - c), (-w, -h + c), (-w + c, -h)])
     return plate(name, o, at, normal, up, deep, area, round_off)
+
+
+# The body shape the game uses to keep capes off the wearer: both ends of each capsule and how thick it is there.
+CAPE_BODY = [
+    ((-0.1, 0.009, 0.916), (-0.116, -0.004, 0.717), 0.19, 0.18),
+    ((0.1, 0.001, 0.915), (0.116, -0.012, 0.716), 0.19, 0.18),
+    ((0.0, 0.022, 0.912), (0.0, 0.017, 1.112), 0.22, 0.21),
+    ((0.0, 0.048, 1.03), (0.0, 0.051, 1.11), 0.25, 0.24),
+    ((-0.086, -0.027, 1.43), (-0.184, -0.027, 1.408), 0.12, 0.12),
+    ((0.091, -0.014, 1.437), (0.188, -0.013, 1.412), 0.12, 0.12),
+    ((0.132, -0.007, 0.497), (0.155, -0.042, 0.21), 0.16, 0.14),
+    ((-0.133, -0.007, 0.498), (-0.156, -0.042, 0.211), 0.16, 0.14),
+    ((0.0, 0.044, 1.306), (0.0, 0.04, 1.476), 0.23, 0.18)]
+
+
+def off_cape_body(P, gap, times=12):
+    """Moves a cape backwards until it starts outside the game's cape body, so the game does not have to push it out."""
+    P = P.copy()
+    for _ in range(times):
+        lack = np.zeros(P.shape[:-1])
+        for a, b, r, s in CAPE_BODY:
+            a, b = np.array(a), np.array(b)
+            t = np.clip((P - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+            lack = np.maximum(lack, gap + r + (s - r) * t - np.linalg.norm(P - a - t[..., None] * (b - a), axis=-1))
+        lack = np.maximum(lack, blur(lack[..., None], 2)[..., 0])
+        P[..., 1] -= lack
+    return P

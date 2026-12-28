@@ -19,12 +19,16 @@ m, o = arm_part("sleeve", .130, .652, lambda x: curve(x, [.13, .20, .30, .42, .5
 m = ribs(m, o, lambda t, a: .0026 * smooth(.05, .3, t) * np.sin(t * 60 + 1.6 * np.sin(a + 1)) * (.55 + .45 * np.cos(a)) + .002 * np.sin(t * 23 + 2 * a))
 sleeve = sheet("sleeve", m, o, weight=1.0, wrap=1).rig("arm1")
 body += both([sleeve] + edge(sleeve, .003, False))
-m, o = arm_part("sleeve in", .60, .652, .018, 3, 13)
-q = Part("sleeve in", m.reshape(-1, 3), triangles(3, 13), swatch_uv("black", m[..., 0].ravel(), m[..., 1].ravel()), "black")
-if ((q.P - o.reshape(-1, 3)) * q.N).sum() > 0:
+# The lining sits right behind the last part of the sleeve, so the open cuff is never see-through.
+r = 13
+n = sleeve.N.reshape(32, 19, 3)[-r:]
+m = sleeve.P.reshape(32, 19, 3)[-r:] - n * .003
+q = Part("sleeve in", m.reshape(-1, 3), triangles(r, 19), swatch_uv("black", m[..., 0].ravel(), m[..., 1].ravel()), "black")
+if (q.N * n.reshape(-1, 3)).sum() > 0:
     q.flip()
 q.baked = False
-body += both(q.rig("arm1"))
+q.W = sleeve.W.reshape(32, 19, -1)[-r:].reshape(r * 19, -1).copy()
+body += both(q)
 
 rows = np.concatenate([np.linspace(1.93, 1.36, 11), np.linspace(1.29, .985, 11)])
 coat, axis = torso(rows, curve(rows, [.98, 1.1, 1.3, 1.6, 1.93], [.016, .018, .017, .014, .010]), 57)
@@ -65,16 +69,25 @@ body.append(fixed(plate("buckle", box, at, (0, 1.0, 0), (0, 0, 1.0), .010, bevel
 # ---------- cloak ----------
 
 neckpts = [(-.082, .148, 1.420), (-.108, .098, 1.462), (-.122, .020, 1.512), (-.104, -.060, 1.528), (-.055, -.102, 1.522), (0, -.114, 1.518), (.055, -.102, 1.522), (.104, -.060, 1.528), (.122, .020, 1.512), (.108, .098, 1.462), (.082, .148, 1.420)]
-edges = [(.082, .148, 1.420), (.155, .130, 1.425), (.225, .070, 1.430), (.262, -.045, 1.36), (.300, -.135, 1.14), (.375, -.190, .80), (.420, -.210, .48), (.450, -.215, .15)]
-spine = [(0, -.114, 1.518), (0, -.165, 1.44), (0, -.190, 1.30), (0, -.205, 1.10), (0, -.260, .82), (0, -.310, .48), (0, -.340, .13)]
-start, top = cape_sheet(neckpts, edges, spine, rows=32, cols=57, ripple=.045, folds=9, gap=.036)
-fall = hang(start, frames=25 if QUICK else 50, bend=3, extra=[solid([over, upper])], tidy=.25)
+edges = [(.082, .148, 1.420), (.155, .130, 1.425), (.232, .062, 1.425), (.268, -.045, 1.345), (.285, -.130, 1.12), (.318, -.185, .80), (.340, -.205, .48), (.355, -.210, .15)]
+spine = [(0, -.114, 1.518), (0, -.165, 1.44), (0, -.190, 1.30), (0, -.205, 1.10), (0, -.240, .82), (0, -.268, .48), (0, -.282, .13)]
+start, top = cape_sheet(neckpts, edges, spine, rows=32, cols=57, ripple=.024, folds=9, gap=.036)
+fall = hang(start, frames=25 if QUICK else 50, bend=2.0, extra=[solid([over, upper])], tidy=.10)
+# Below the hips the edges are gathered in, so the sword at the side hangs next to the cloak and not through it.
+room = curve(fall[..., 2], [.13, .30, .50, .85, 1.05], [.285, .278, .258, .226, .240])
+wide = np.maximum(np.abs(fall[..., 0]).max(1, keepdims=True), 1e-6)
+fall[..., 0] *= 1 - (1 - np.minimum(room / wide, 1)) * smooth(1.12, .88, fall[..., 2])
+free = smooth(1.40, 1.28, fall[..., 2])[..., None]
+fall = fall * (1 - free) + off_cape_body(fall, .008) * free
 mid = np.repeat(fall.mean(1, keepdims=True) * [0, 0, 1] + [0, .1, 0], 57, 1)
 cloak = sheet("cloak", fall, mid, weight=.72)
 if (cloak.N[cloak.P[:, 2] < .9] @ [0, 1.0, 0]).sum() > 0:
     cloak.flip()
 cloak.rig(cape_weights)
-cloak.C = smooth(1.32, .25, cloak.P[:, 2]) * .9
+# The shoulders of the cloak sink with the arms, so the sleeves stay under it.
+k = (.65 * smooth(.13, .24, np.abs(cloak.P[:, 0])) * smooth(1.20, 1.36, cloak.P[:, 2]))[:, None]
+cloak.W = cloak.W * (1 - k) + follow(cloak.P, "all", 14, .03) * k
+cloak.C = smooth(1.28, .42, cloak.P[:, 2]) * .95
 inner = cloak.copy(name="cloak inside", region="cloak inside", baked=True)
 far = np.abs(np.linspace(-1, 1, cloak.grid[1]))[None] + 0 * cloak.P[:, 0].reshape(cloak.grid)
 inner.P = cloak.P - cloak.N * (.005 - .002 * smooth(.6, .85, far).reshape(-1, 1))

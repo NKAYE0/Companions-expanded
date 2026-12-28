@@ -13,6 +13,7 @@ spec.loader.exec_module(fbx)
 
 OUTFITS = ("gomli", "heahmund", "serenno", "swordsman", "kenway")
 CAPES = {"ce_gomli_cape": "cape", "ce_serenno_cloak": "cloak"}
+EVEN = {"ce_serenno_cloak": 29}  # capes whose moving sheet gets this many evenly spread columns
 REACH = .45  # how far, in metres, the loosest part of a cape may swing
 
 plain = fbx.geometry
@@ -44,7 +45,14 @@ def four_bones(W):
 def simple_cape(d, item, field):
     """A light single sheet of the cape for the game to simulate."""
     G = d[f"field|{field}|P"].astype(float)
-    G = G[np.unique(np.r_[0:len(G) - 1:2, len(G) - 1])]
+    if item in EVEN:
+        # The points are spread evenly along every row and slightly smoothed, because thin slivers crash the kit.
+        for _ in range(2):
+            G[:, 1:-1] = (G[:, :-2] + 2 * G[:, 1:-1] + G[:, 2:]) / 4
+        step = np.concatenate([np.zeros((len(G), 1)), np.cumsum(np.linalg.norm(np.diff(G, axis=1), axis=2), 1)], 1)
+        G = np.stack([np.stack([np.interp(np.linspace(0, s[-1], EVEN[item]), s, g[:, k]) for k in range(3)], 1) for g, s in zip(G, step)])
+    else:
+        G = G[np.unique(np.r_[0:len(G) - 1:2, len(G) - 1])]
     r, c = G.shape[:2]
     P = G.reshape(-1, 3)
     i = (np.arange(r - 1)[:, None] * c + np.arange(c - 1)).ravel()

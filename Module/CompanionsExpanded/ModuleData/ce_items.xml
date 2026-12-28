@@ -1149,7 +1149,6 @@
 				arm_armor="14"
 				has_gender_variations="false"
 				covers_body="false"
-				body_mesh_type="shoulders"
 				material_type="Plate" />
 		</ItemComponent>
 		<Flags
