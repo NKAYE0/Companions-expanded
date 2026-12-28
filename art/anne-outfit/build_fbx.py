@@ -122,8 +122,9 @@ def geometry(uid, d):
     return text, d["W"][first]
 
 
-def write(name, bones):
-    files = [os.path.join(OUT, name + ".npz")] + sorted(glob.glob(os.path.join(OUT, name + ".lod*.npz")))
+def write(name, bones, models=None):
+    """One file can hold several models that share a material."""
+    files = [(m + (f".lod{k}" if k else ""), path) for m in models or [name] for k, path in enumerate([os.path.join(OUT, m + ".npz")] + sorted(glob.glob(os.path.join(OUT, m + ".lod*.npz"))))]
     order = {int(b["name"].rsplit("_", 1)[1]): i for i, b in bones.items() if b["name"].rsplit("_", 1)[1].isdigit()}
     assert sorted(order) == list(range(28)), sorted(order)
     new = {i: 5000 + k for k, i in enumerate(bones)}
@@ -140,8 +141,7 @@ def write(name, bones):
         count["Model"] += 1
         count["NodeAttribute"] += 1
 
-    for k, path in enumerate(files):
-        label = name + (f".lod{k}" if k else "")
+    for k, (label, path) in enumerate(files):
         mesh, model, skin = 1000 + k, 2000 + k, 10000 + 100 * k
         text, W = geometry(mesh, np.load(path))
         objects += text

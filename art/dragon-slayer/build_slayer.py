@@ -326,7 +326,7 @@ def grip():
     r = wrap_step(zs[:, None], a[None] / (2 * np.pi))
     P = np.stack(np.broadcast_arrays((1.80 * swell[:, None] + r) * np.cos(a), (1.62 * swell[:, None] + r) * np.sin(a), zs[:, None]), -1)
     parts = [grid(P, UV["grip"](.1 + zs[:, None] + GRIP / 2, a[None] / (2 * np.pi) * AROUND), P * [0, 0, 1])]
-    return join(parts + rag())
+    return join(parts)
 
 
 def paint_grip():
@@ -361,57 +361,6 @@ def linen(c, lean=0.0):
     c.paint(np.array([.335, .250, .150]) * (1 + .16 * cloud + .07 * weave + .07 * fine)[..., None], rough=.88, metal=0)
     c.height += .0042 * weave + .0026 * fine
     c.paint([.17, .115, .065], rough=.85, mask=.40 * smooth(.25, 1.0, c.clouds(2)))
-
-
-def cloth(path, across, wide, long, folds, seed, tears):
-    """A loose torn end of the wrapping, narrow at the knot and spread out at the bottom."""
-    rows, cols = 17, 33
-    k, v = np.linspace(0, 1, rows), np.linspace(-1, 1, cols)
-    line = follow(path, 60)
-    luck = np.random.default_rng(seed)
-    ragged = 1 - .05 * luck.random(cols) - .06 * np.sin(v * 5 + seed)
-    for at, deep in tears:
-        ragged -= deep * np.clip(1 - np.abs(v - at) / .16, 0, 1) ** 1.3
-    reach = k[:, None] * ragged[None]
-    spot = np.stack([np.interp(reach, np.linspace(0, 1, 60), line[:, i]) for i in range(3)], -1)
-    way = np.gradient(line, axis=0)
-    way = np.stack([np.interp(reach, np.linspace(0, 1, 60), way[:, i]) for i in range(3)], -1)
-    way /= np.linalg.norm(way, axis=-1, keepdims=True)
-    face = np.cross(np.broadcast_to(across, way.shape), way)
-    face /= np.linalg.norm(face, axis=-1, keepdims=True)
-    half = .45 + (wide / 2 - .45) * smooth(-.05, .95, reach) ** 1.1
-    bend = np.sin(v[None] * np.pi * folds + 1.3 * reach + seed) + .35 * np.sin(v[None] * np.pi * folds * 2.3 + 2 * seed)
-    P = spot + np.asarray(across) * (half * v[None] * (1 - .06 * np.abs(bend)))[..., None] + face * (bend * (.20 + .34 * reach) * wide / 6)[..., None]
-    du, dv = np.gradient(P, axis=0), np.gradient(P, axis=1)
-    n = np.cross(du, dv)
-    n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
-    uv = UV["cloth"](4.0 + 3.7 * v[None] * (.35 + .65 * reach), .2 + reach * long)
-    return [grid(P + n * .045, uv, P - n), grid(P - n * .045, uv, P + n)]
-
-
-def rag():
-    """The knot beside the pommel with two torn ends hanging from it."""
-    low = -GRIP / 2
-    parts = []
-    a = np.linspace(0, 2 * np.pi, 21)
-    b = np.linspace(0, 2 * np.pi, 9)
-    for z, r, tilt in ((low + 1.05, .36, .16), (low + 1.62, .33, -.20)):
-        q = np.stack([(1.98 + r * .55 * np.cos(b)[None]) * np.cos(a)[:, None], (1.82 + r * .55 * np.cos(b)[None]) * np.sin(a)[:, None], z + r * np.sin(b)[None] + tilt * np.cos(a)[:, None]], -1)
-        mid = np.stack([1.98 * np.cos(a), 1.82 * np.sin(a), z + tilt * np.cos(a)], 1)[:, None]
-        parts.append(grid(q, UV["cloth"](.3 + a[:, None] * 1.1, 1.0 + b[None] * .35), mid))
-    d = np.array([np.cos(.62), np.sin(.62), 0])
-    side = np.array([-d[1], d[0], 0])
-    knot = d * 2.42 + [0, 0, low + 1.25]
-    p, t = np.linspace(-np.pi / 2, np.pi / 2, 8), np.linspace(0, 2 * np.pi, 15)
-    lump = 1 + .10 * np.sin(3 * t)[None] * np.cos(p)[:, None]
-    q = knot + (d * (.62 * np.cos(p)[:, None] * np.cos(t) * lump)[..., None] + side * (.80 * np.cos(p)[:, None] * np.sin(t) * lump)[..., None] + np.array([0, 0, 1]) * (.78 * np.sin(p)[:, None] + 0 * t)[..., None])
-    parts.append(grid(q, UV["cloth"](1 + t[None] * .9, 1 + (p[:, None] + 1.6) * .8), knot))
-    z = np.array([0, 0, 1.0])
-    parts += cloth([knot + d * .15, knot + d * 1.0 - z * .9, knot + d * 1.75 - z * 4.0, knot + d * 2.0 - z * 8.6, knot + d * 2.9 - z * 13.2], side, 9.4, 15, 2.1, 3, ((-.55, .20), (.06, .10), (.60, .30)))
-    turn = d * np.cos(.9) + side * np.sin(.9)
-    over = -d * np.sin(.9) + side * np.cos(.9)
-    parts += cloth([knot + side * .3, knot + turn * .9 - z * .6 + side * .3, knot + turn * 1.7 - z * 4.6, knot + turn * 1.5 - z * 10.5, knot + turn * 2.3 - z * 17.5], over, 5.0, 17.5, 1.4, 5, ((-.25, .22), (.50, .10)))
-    return parts
 
 
 def paint_cloth():

@@ -962,4 +962,300 @@
 		</ItemComponent>
 		<Flags />
 	</Item>
+	<!-- Gomli's outfit. -->
+	<Item
+		id="ce_gomli_armour"
+		name="{=ce_gomli_armour}Gomli's Hauberk"
+		value="75000"
+		is_merchandise="false"
+		mesh="ce_gomli_armour"
+		culture="Culture.sturgia"
+		subtype="body_armor"
+		weight="16"
+		appearance="3"
+		Type="BodyArmor">
+		<ItemComponent>
+			<Armor
+				body_armor="54"
+				leg_armor="18"
+				arm_armor="20"
+				has_gender_variations="false"
+				covers_body="true"
+				material_type="Chainmail" />
+		</ItemComponent>
+		<Flags
+			UseTeamColor="false" />
+	</Item>
+	<Item
+		id="ce_gomli_bracers"
+		name="{=ce_gomli_bracers}Gomli's Bracers"
+		value="6500"
+		is_merchandise="false"
+		mesh="ce_gomli_bracers"
+		culture="Culture.sturgia"
+		weight="1.4"
+		appearance="3"
+		Type="HandArmor">
+		<ItemComponent>
+			<Armor
+				arm_armor="26"
+				covers_hands="false"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags />
+	</Item>
+	<Item
+		id="ce_gomli_boots"
+		name="{=ce_gomli_boots}Gomli's Boots"
+		value="6500"
+		is_merchandise="false"
+		mesh="ce_gomli_boots"
+		culture="Culture.sturgia"
+		weight="2.0"
+		appearance="3"
+		Type="LegArmor">
+		<ItemComponent>
+			<Armor
+				leg_armor="26"
+				covers_legs="true"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_gomli_cape"
+		name="{=ce_gomli_cape}Gomli's Cloak"
+		value="6000"
+		is_merchandise="false"
+		mesh="ce_gomli_cape"
+		culture="Culture.sturgia"
+		subtype="body_armor"
+		weight="1.5"
+		appearance="2"
+		Type="Cape">
+		<ItemComponent>
+			<Armor
+				body_armor="12"
+				arm_armor="6"
+				material_type="Cloth" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<!-- Bishop Heahmund's outfit. -->
+	<Item
+		id="ce_heahmund_armour"
+		name="{=ce_heahmund_armour}Bishop's War Coat"
+		value="50000"
+		is_merchandise="false"
+		mesh="ce_heahmund_armour"
+		culture="Culture.vlandia"
+		subtype="body_armor"
+		weight="13"
+		appearance="3"
+		Type="BodyArmor">
+		<ItemComponent>
+			<Armor
+				body_armor="50"
+				leg_armor="16"
+				arm_armor="18"
+				has_gender_variations="false"
+				covers_body="true"
+				material_type="Chainmail" />
+		</ItemComponent>
+		<Flags
+			UseTeamColor="false" />
+	</Item>
+	<Item
+		id="ce_heahmund_bracers"
+		name="{=ce_heahmund_bracers}Bishop's Bracers"
+		value="5500"
+		is_merchandise="false"
+		mesh="ce_heahmund_bracers"
+		culture="Culture.vlandia"
+		weight="1.2"
+		appearance="2"
+		Type="HandArmor">
+		<ItemComponent>
+			<Armor
+				arm_armor="24"
+				covers_hands="false"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags />
+	</Item>
+	<!-- The Count's outfit. -->
+	<Item
+		id="ce_serenno_tunic"
+		name="{=ce_serenno_tunic}The Count's Tunic"
+		value="24000"
+		is_merchandise="false"
+		mesh="ce_serenno_tunic"
+		culture="Culture.empire"
+		subtype="body_armor"
+		weight="6"
+		appearance="2"
+		Type="BodyArmor">
+		<ItemComponent>
+			<Armor
+				body_armor="42"
+				leg_armor="14"
+				arm_armor="18"
+				has_gender_variations="false"
+				covers_body="true"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true"
+			UseTeamColor="false" />
+	</Item>
+	<Item
+		id="ce_serenno_cloak"
+		name="{=ce_serenno_cloak}The Count's Cloak"
+		value="12000"
+		is_merchandise="false"
+		mesh="ce_serenno_cloak"
+		culture="Culture.empire"
+		subtype="body_armor"
+		weight="1.6"
+		appearance="2"
+		Type="Cape">
+		<ItemComponent>
+			<Armor
+				body_armor="15"
+				arm_armor="8"
+				material_type="Cloth" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<!-- The Black Swordsman's armour. The arms stay bare. -->
+	<Item
+		id="ce_swordsman_armour"
+		name="{=ce_swordsman_armour}Black Swordsman's Armour"
+		value="80000"
+		is_merchandise="false"
+		mesh="ce_swordsman_armour"
+		culture="Culture.vlandia"
+		subtype="body_armor"
+		weight="17"
+		appearance="3"
+		Type="BodyArmor">
+		<ItemComponent>
+			<Armor
+				body_armor="56"
+				leg_armor="20"
+				arm_armor="14"
+				has_gender_variations="false"
+				covers_body="false"
+				body_mesh_type="shoulders"
+				material_type="Plate" />
+		</ItemComponent>
+		<Flags
+			UseTeamColor="false" />
+	</Item>
+	<Item
+		id="ce_swordsman_bracers"
+		name="{=ce_swordsman_bracers}Black Swordsman's Iron Hand"
+		value="8500"
+		is_merchandise="false"
+		mesh="ce_swordsman_bracers"
+		culture="Culture.vlandia"
+		weight="2.0"
+		appearance="3"
+		Type="HandArmor">
+		<ItemComponent>
+			<Armor
+				arm_armor="28"
+				covers_hands="false"
+				material_type="Plate" />
+		</ItemComponent>
+		<Flags />
+	</Item>
+	<!-- Edward Kenway's outfit. -->
+	<Item
+		id="ce_kenway_hood"
+		name="{=ce_kenway_hood}Kenway's Hood"
+		value="3000"
+		is_merchandise="false"
+		mesh="ce_kenway_hood"
+		culture="Culture.vlandia"
+		weight="0.4"
+		appearance="2"
+		Type="HeadArmor">
+		<ItemComponent>
+			<Armor
+				head_armor="35"
+				has_gender_variations="false"
+				hair_cover_type="all"
+				beard_cover_type="none"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_kenway_shoulders"
+		name="{=ce_kenway_shoulders}Kenway's Mantle"
+		value="8000"
+		is_merchandise="false"
+		mesh="ce_kenway_shoulders"
+		culture="Culture.vlandia"
+		subtype="body_armor"
+		weight="1.2"
+		appearance="2"
+		Type="Cape">
+		<ItemComponent>
+			<Armor
+				body_armor="12"
+				arm_armor="8"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_kenway_coat"
+		name="{=ce_kenway_coat}Kenway's Coat"
+		value="24000"
+		is_merchandise="false"
+		mesh="ce_kenway_coat"
+		culture="Culture.vlandia"
+		subtype="body_armor"
+		weight="7"
+		appearance="2"
+		Type="BodyArmor">
+		<ItemComponent>
+			<Armor
+				body_armor="45"
+				leg_armor="16"
+				arm_armor="20"
+				has_gender_variations="false"
+				covers_body="true"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true"
+			UseTeamColor="false" />
+	</Item>
+	<Item
+		id="ce_kenway_bracers"
+		name="{=ce_kenway_bracers}Kenway's Bracers"
+		value="5500"
+		is_merchandise="false"
+		mesh="ce_kenway_bracers"
+		culture="Culture.vlandia"
+		weight="1.0"
+		appearance="2"
+		Type="HandArmor">
+		<ItemComponent>
+			<Armor
+				arm_armor="24"
+				covers_hands="false"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
 </Items>
