@@ -251,6 +251,27 @@
 			<Material id="Iron2" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Old Katana, Takeshi's rusty sword. -->
+	<CraftingPiece id="ce_old_katana_blade" name="{=ce_old_katana_piece_blade}Old Katana Blade" tier="3" piece_type="Blade" mesh="ce_joji_katana_blade" culture="Culture.khuzait" length="71.26" weight="0.87" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_joji_katana_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="2.31" />
+			<Swing damage_type="Cut" damage_factor="4.70" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_old_katana_handle" name="{=ce_old_katana_piece_handle}Old Katana Handle" tier="3" piece_type="Handle" mesh="ce_joji_katana_handle" culture="Culture.khuzait" length="25.84" weight="0.06" is_hidden="true">
+		<BuildData piece_offset="-5" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="2" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
 	<!-- The Count's Blade, Count Serenno's sword. -->
 	<CraftingPiece id="ce_serenno_blade_blade" name="{=ce_serenno_blade_piece_blade}Count's Blade" tier="5" piece_type="Blade" mesh="ce_serenno_blade_blade" culture="Culture.empire" length="96.90" weight="0.44" is_hidden="true">
 		<BuildData previous_piece_offset="0" />

@@ -120,8 +120,8 @@ def weld_corners(P, UV, T, N):
     return rows[:, :3], rows[:, 3:5], rows[:, 5:], inverse.reshape(-1, 3)
 
 
-def export(folder, file, title, pieces, place):
-    """Writes the model file and the viewer's copy of it."""
+def export(folder, file, title, pieces, place, colours=None):
+    """Writes the model file and the viewer's copy of it. colours can give each point a colour."""
     view, total, base = [], 0, 1
     with open(os.path.join(folder, file + ".obj"), "w") as obj:
         obj.write(f"# {title}. One unit is one metre, Z points at the tip.\n")
@@ -140,6 +140,8 @@ def export(folder, file, title, pieces, place):
                       + "".join("f " + " ".join(f"{i + base}/{i + base}/{i + base}" for i in t) + "\n" for t in T))
             base += len(P)
             view.append({"name": part, "p": np.round(P + [0, 0, place[part]], 4).ravel().tolist(), "n": np.round(N, 4).ravel().tolist(), "uv": np.round(UV, 5).ravel().tolist(), "i": T.ravel().tolist()})
+            if colours:
+                view[-1]["c"] = np.round(colours(P, UV), 4).ravel().tolist()
     with open(os.path.join(folder, file + ".json"), "w") as f:
         json.dump(view, f, separators=(",", ":"))
     print("total triangles", total)

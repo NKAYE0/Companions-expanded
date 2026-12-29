@@ -158,6 +158,44 @@
 		<Battle slot="Leg" item="pirate_boots" />
 		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>
+	<Companion id="ce_vanor" price="3500" rot_price="16500" rot_culture="tyroshi">
+		<Battle slot="Body" item="step_gambeson3" />
+		<Battle slot="Gloves" item="pirate_bracers" />
+		<Battle slot="Leg" item="pirate_boots" />
+		<Civilian slot="Body" item="tyroshi_garb" />
+		<Civilian slot="Leg" item="pirate_boots" />
+	</Companion>
+	<Companion id="ce_garrick" price="4500" rot_price="20000" rot_culture="river">
+		<Battle slot="Body" item="riverlands_gambeson" />
+		<Battle slot="Leg" item="common_boots" />
+		<Civilian slot="Body" item="riverlands_garb" />
+		<Civilian slot="Leg" item="andal_boots" />
+	</Companion>
+	<Companion id="ce_wexley" price="2500" rot_price="11000" rot_culture="reach">
+		<Battle slot="Body" item="andal_robe2" />
+		<Battle slot="Leg" item="andal_civ_boots" />
+		<Civilian slot="Body" item="andal_robe2" />
+		<Civilian slot="Leg" item="andal_civ_boots" />
+	</Companion>
+	<Companion id="ce_takeshi" price="4500" rot_price="23500" rot_culture="volantine">
+		<Battle slot="Body" item="yiti_gambeson" />
+		<Battle slot="Gloves" item="samurai_gloves" />
+		<Battle slot="Leg" item="samurai_shoes" />
+		<Civilian slot="Body" item="yiti_garb" />
+		<Civilian slot="Leg" item="samurai_shoes" />
+	</Companion>
+	<Companion id="ce_elizabeth" price="3000" rot_price="13000" rot_culture="vale">
+		<Battle slot="Body" item="andal_dress6" />
+		<Battle slot="Cape" item="andal_noble_female_cape" />
+		<Civilian slot="Body" item="andal_noble_dress4" />
+		<Civilian slot="Leg" item="andal_noble_female_shoes" />
+	</Companion>
+	<Companion id="ce_bastian" price="3000" rot_price="13000" rot_culture="pentoshi">
+		<Battle slot="Body" item="pentoshi_tunic" />
+		<Battle slot="Leg" item="essos_boots" />
+		<Civilian slot="Body" item="pentoshi_tunic" />
+		<Civilian slot="Leg" item="essos_boots" />
+	</Companion>
 	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />
 		<Battle slot="Body" item="ashford_armor3" />

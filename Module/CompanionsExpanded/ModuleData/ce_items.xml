@@ -913,6 +913,20 @@
 			<Piece id="ce_joji_katana_handle" Type="Handle" scale_factor="100" />
 		</Pieces>
 	</CraftedItem>
+	<!-- Old Katana, Takeshi's rusty sword. -->
+	<CraftedItem
+		id="ce_old_katana"
+		name="{=ce_old_katana}Old Katana"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="4000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_old_katana_blade" Type="Blade" scale_factor="101" />
+			<Piece id="ce_old_katana_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
 	<!-- The Count's Blade, Count Serenno's sword. -->
 	<CraftedItem
 		id="ce_serenno_blade"

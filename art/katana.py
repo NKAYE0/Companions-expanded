@@ -10,7 +10,7 @@ UV = {}
 
 
 def settings(**own):
-    k = SimpleNamespace(**own)
+    k = SimpleNamespace(**dict(dict(rust=0), **own))
     k.seat = k.handle / 2                 # where the blade leaves the guard
     k.tip = k.seat + k.blade
     k.guard_low = k.seat - .14 - k.guard_thick
@@ -317,6 +317,22 @@ def wrap_field(k, a, t):
 
 # ---------- painting ----------
 
+def age(c, amount, near=0.0):
+    """Covers metal in rust: a thin brown film, rough orange patches and dark pits. "near" adds more rust in chosen spots."""
+    broad = c.clouds(3.2) + near
+    film = smooth(-.75, .55, broad + .35 * c.noise(.35) + amount - .5)
+    crust = smooth(.25, .75, broad + .55 * c.clouds(.8) + amount - .5)
+    pits = smooth(.70, 1.15, c.specks(.07) + .5 * c.specks(.18)) * smooth(-.1, .6, broad + amount - .5)
+    grain = c.noise(.05)
+    old = c.metal > .3
+    c.paint(c.colour * [.62, .50, .40], rough=np.maximum(c.rough, .50), metal=c.metal * .85, mask=film * .85 * old)
+    tone = (1 + .30 * grain + .25 * c.noise(.3))[..., None]
+    c.paint(np.array([.150, .058, .022]) * tone, rough=.86, metal=.12, mask=crust * .92 * old)
+    c.paint(np.array([.245, .098, .030]) * tone, rough=.90, metal=.05, mask=crust * smooth(.2, 1.0, c.clouds(.7)) * .65 * old)
+    c.paint([.030, .016, .011], rough=.92, metal=.1, mask=pits * .85 * old)
+    c.height += (.004 * crust * (1 + .8 * grain) - .008 * pits) * old
+
+
 def paint_blade(k):
     c = Canvas(k.blade + .5, k.wide + .4, k.px)
     a, v = c.s + k.seat - .3, c.t - .15
@@ -363,6 +379,12 @@ def paint_blade(k):
     if k.stain:
         spot = smooth(.55, 1.25, c.clouds(2.4)) * smooth(-.2, .8, c.noise(.25))
         c.paint([.17, .145, .115], rough=.45, metal=.8, mask=spot * k.stain)
+    if k.rust:
+        # Most of it grows from the collar, along the back and at the point. The cutting edge has small bites out of its shine.
+        near = .55 * np.exp(-(a - k.seat - k.collar) / 7) + .35 * np.exp(-(k.tip - a) / 5) + .30 * smooth(.35, 1.0, q) - .25
+        age(c, k.rust, near)
+        bite = smooth(.75, 1.1, c.noise(.35, 9)) * smooth(.13, .02, e)
+        c.paint([.045, .026, .018], rough=.85, metal=.3, mask=bite * .8)
     c.shade *= 1 - .5 * smooth(k.seat + k.collar + .5, k.seat + k.collar, a)
     return c
 
@@ -480,6 +502,8 @@ def paint_metal(k, kind, wide, tall):
     if k.wear > 300 and metal > .5 and kind != "guard":
         c.paint(np.array(colour) * .32, rough=.6, mask=smooth(.1, 1.0, c.clouds(1.0)) * .6)
         c.tint(1 + .3 * smooth(.3, 1.2, c.noise(.5)))
+    if k.rust and metal > .5:
+        age(c, k.rust)
     return c
 
 
@@ -499,6 +523,15 @@ def paint_sheath(k):
         c.height += .0016 * c.noise(.8)
         rub = smooth(.5, 1.5, c.clouds(3.5)) * smooth(-.2, .8, c.noise(1.6, .1))
         c.paint([.030, .017, .011], rough=.5, mask=rub * .75)
+        if k.rust:
+            # Lacquer flaked away down to dry grey wood, and dull where it is left.
+            c.rough += .22
+            lost = c.clouds(4) + .6 * c.noise(5, .25) + .4 * c.noise(.5, .08)
+            chip = smooth(.62, .70, lost)
+            grain = c.noise(7, .06)
+            c.paint(np.array([.115, .078, .050]) * (1 + .30 * grain + .15 * c.clouds(2))[..., None], rough=.85, mask=chip)
+            c.shade *= 1 - .5 * np.exp(-((lost - .64) / .05) ** 2)
+            c.height -= .012 * chip - .003 * grain * chip
     marks = c.scratches(k.wear, 2.0, .0016, 0, .9)
     c.rough += .05 * marks
     c.shade *= .55 + .45 * smooth(k.mouth - .1, k.mouth + .35, c.s)

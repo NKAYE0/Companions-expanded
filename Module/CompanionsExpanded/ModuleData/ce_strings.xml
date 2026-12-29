@@ -300,6 +300,66 @@
 	<string id="ce_answer_1.ce_edward" text="{=ce_edward_d1}Now that is how you talk to a pirate! Name a fair share and I am your man." />
 	<string id="backstory_d.ce_edward" text="{=ce_edward_d}Find more. There is always a fatter ship. So what are you offering?" />
 	<string id="ce_bio.ce_edward" text="{=ce_edward_bio}A Welsh sailor who found that piracy paid better. Edward Kenway has a quick blade, a quicker tongue, and has never once walked away from a profit." />
+	<!-- James Vanor -->
+	<string id="prebackstory.ce_vanor" text="{=ce_vanor_pre}Sit, sit. If you're buying, I'm the best company in the room." />
+	<string id="backstory_a.ce_vanor" text="{=ce_vanor_a}James Vanor. I swabbed decks, then I robbed them, and I was good at both. Then my captain and I disagreed over a chest of silver, and I woke up on a beach with my blade and nine coins. I have since lost the nine coins." />
+	<string id="backstory_b.ce_vanor" text="" />
+	<string id="backstory_c.ce_vanor" text="" />
+	<string id="response_1.ce_vanor" text="{=ce_vanor_r1}There is silver on my road too. Come and earn some." />
+	<string id="response_2.ce_vanor" text="{=ce_vanor_r2}Why should I trust you?" />
+	<string id="ce_answer_1.ce_vanor" text="{=ce_vanor_d1}Now you're speaking my language. Just don't ask me to march in a straight line." />
+	<string id="backstory_d.ce_vanor" text="{=ce_vanor_d}You shouldn't. Pay me fairly and keep me out of parades, and I'll surprise us both." />
+	<string id="ce_bio.ce_vanor" text="{=ce_vanor_bio}A deckhand turned raider, put ashore by his own captain over a prize neither would share. James Vanor drinks, gambles and lies with great charm, and finds his courage when there is something worth fighting for." />
+	<!-- Garrick Holt -->
+	<string id="prebackstory.ce_garrick" text="{=ce_garrick_pre}If this is about the money I owe, he left an hour ago." />
+	<string id="backstory_a.ce_garrick" text="{=ce_garrick_a}Garrick Holt. Twenty years of other men's wars. I have served good captains and bad ones, and left a few of each when the pay stopped. Better men than me are buried in all those places." />
+	<string id="backstory_b.ce_garrick" text="" />
+	<string id="backstory_c.ce_garrick" text="" />
+	<string id="response_1.ce_garrick" text="{=ce_garrick_r1}I pay on time, every time." />
+	<string id="response_2.ce_garrick" text="{=ce_garrick_r2}You don't make yourself sound like much of a soldier." />
+	<string id="ce_answer_1.ce_garrick" text="{=ce_garrick_d1}Then you're already the best captain I've had. I'll moan about the food, the rain and the walking. Take no notice." />
+	<string id="backstory_d.ce_garrick" text="{=ce_garrick_d}I'm not. I'm just still here. There's a trick to that, and it'll cost you to learn it." />
+	<string id="ce_bio.ce_garrick" text="{=ce_garrick_bio}An ageing sellsword who has fought for half the banners in the land and deserted several of them. Garrick Holt is no hero, but he has outlived a good many, and he can tell you exactly how." />
+	<!-- Edric Wexley -->
+	<string id="prebackstory.ce_wexley" text="{=ce_wexley_pre}Oh! Forgive me. People who walk up to me lately have mostly been unpleasant. I have kept a tally." />
+	<string id="backstory_a.ce_wexley" text="{=ce_wexley_a}Edric Wexley. I was raised in a monastery, among books. History, medicine, the natural sciences. Then my benefactor chose the wrong side of a quarrel, and I left by a window. I had read a great deal about travelling. It was not accurate." />
+	<string id="backstory_b.ce_wexley" text="" />
+	<string id="backstory_c.ce_wexley" text="" />
+	<string id="response_1.ce_wexley" text="{=ce_wexley_r1}My people need a healer. Come with us." />
+	<string id="response_2.ce_wexley" text="{=ce_wexley_r2}Have you ever been in a fight?" />
+	<string id="ce_answer_1.ce_wexley" text="{=ce_wexley_d1}A healer? Yes. Yes, I can do that. Point me at the wounded and please, not at the enemy." />
+	<string id="backstory_d.ce_wexley" text="{=ce_wexley_d}I have read eleven accounts of them. I should be excellent, in theory. In practice I would much rather mend your people afterwards." />
+	<string id="ce_bio.ce_wexley" text="{=ce_wexley_bio}A scholar who fled his monastery with more learning than sense. Edric Wexley will explain anything to anyone, and is frightened of nearly everything except a wounded friend who needs him." />
+	<!-- Takeshi Arakawa -->
+	<string id="prebackstory.ce_takeshi" text="{=ce_takeshi_pre}You may sit. I am not waiting for anyone." />
+	<string id="backstory_a.ce_takeshi" text="{=ce_takeshi_a}I am Takeshi Arakawa. I served a lord in the east until he gave me an order no honourable man could follow. I refused, and he took my home and my name from me. I have walked west ever since." />
+	<string id="backstory_b.ce_takeshi" text="" />
+	<string id="backstory_c.ce_takeshi" text="" />
+	<string id="response_1.ce_takeshi" text="{=ce_takeshi_r1}I would never ask that of you. Will you serve with me?" />
+	<string id="response_2.ce_takeshi" text="{=ce_takeshi_r2}What was the order?" />
+	<string id="ce_answer_1.ce_takeshi" text="{=ce_takeshi_d1}Then I have a road again. I am not the swordsman I hoped to be, but I will not leave your side." />
+	<string id="backstory_d.ce_takeshi" text="{=ce_takeshi_d}There were children in the house. That is all I will say. If you would have refused as well, I will follow you." />
+	<string id="ce_bio.ce_takeshi" text="{=ce_takeshi_bio}A retainer cast out of a distant eastern land for refusing a dishonourable order. Takeshi Arakawa is quiet, worn by the road and slow to draw his sword, but his word has never been broken." />
+	<!-- Lady Elizabeth -->
+	<string id="prebackstory.ce_elizabeth" text="{=ce_elizabeth_pre}If my father sent you, you may tell him the answer is still no." />
+	<string id="backstory_a.ce_elizabeth" text="{=ce_elizabeth_a}I am Lady Elizabeth. I was promised to a very powerful lord. He is also a very large one, and twice my age. I was never asked, so I took my horse and left before the wedding breakfast." />
+	<string id="backstory_b.ce_elizabeth" text="" />
+	<string id="backstory_c.ce_elizabeth" text="" />
+	<string id="response_1.ce_elizabeth" text="{=ce_elizabeth_r1}You are free to choose with us. Ride along." />
+	<string id="response_2.ce_elizabeth" text="{=ce_elizabeth_r2}Do you know what life on the road is like?" />
+	<string id="ce_answer_1.ce_elizabeth" text="{=ce_elizabeth_d1}Then I choose to. I know which lords hate each other and why, which I am told is worth something." />
+	<string id="backstory_d.ce_elizabeth" text="{=ce_elizabeth_d}I have slept in a barn. Twice! I shall learn the rest, and I will thank you not to tell me I can't." />
+	<string id="ce_bio.ce_elizabeth" text="{=ce_elizabeth_bio}A young noblewoman who fled a marriage she never agreed to. Lady Elizabeth rides well, understands the quarrels of great houses, and has not yet worked out what things cost. Telling her no is the surest way to see it done." />
+	<!-- Bastian Crowe -->
+	<string id="prebackstory.ce_bastian" text="{=ce_bastian_pre}My friend! You have the look of someone about to make a very good decision." />
+	<string id="backstory_a.ce_bastian" text="{=ce_bastian_a}Bastian Crowe, merchant. I once owned three warehouses. Then I bought a shipload of spice that turned out to be mostly sawdust, with other people's money. They would like it back, so I travel." />
+	<string id="backstory_b.ce_bastian" text="" />
+	<string id="backstory_c.ce_bastian" text="" />
+	<string id="response_1.ce_bastian" text="{=ce_bastian_r1}I could use someone who knows the markets." />
+	<string id="response_2.ce_bastian" text="{=ce_bastian_r2}So you are running from your debts?" />
+	<string id="ce_answer_1.ce_bastian" text="{=ce_bastian_d1}And I could use a fresh start! I know what sells, where it sells, and who is lying about the price. If swords come out, I'll be guarding the wagons." />
+	<string id="backstory_d.ce_bastian" text="{=ce_bastian_d}Walking briskly from them. I mean to pay it all, once I'm rich again. That is where you come in." />
+	<string id="ce_bio.ce_bastian" text="{=ce_bastian_bio}A once respectable merchant with a great many creditors and no end of new ideas. Bastian Crowe knows prices, people and far-off places, and the quickest way out of any fight." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
 	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />

@@ -1425,6 +1425,299 @@
 		</Equipments>
 	</NPCCharacter>
 	<NPCCharacter
+		id="ce_vanor"
+		name="{=ce_name_vanor}James Vanor"
+		voice="ironic"
+		age="33"
+		level="20"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.vlandia"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="33" weight="0.3" build="0.5" key="00054008C00033439B7327F682825040968B8F976FC8BD05940718328CA3534A0000000000000000000000000000000000000000000000000000000032DC7000" />
+			<BodyPropertiesMax version="4" age="33" weight="0.3" build="0.5" key="00054008C00033439B7327F682825040968B8F976FC8BD05940718328CA3534A0000000000000000000000000000000000000000000000000000000032DC7000" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="-2" />
+			<Trait id="Valor" value="1" />
+			<Trait id="Generosity" value="-1" />
+			<Trait id="Calculating" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="130" />
+			<skill id="Throwing" value="110" />
+			<skill id="Athletics" value="130" />
+			<skill id="Scouting" value="60" />
+			<skill id="Tactics" value="40" />
+			<skill id="Roguery" value="220" />
+			<skill id="Charm" value="130" />
+			<skill id="Trade" value="70" />
+			<skill id="Mariner" value="120" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.simple_sabre_sword_t2" />
+				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
+				<equipment slot="Body" id="Item.leather_tunic" />
+				<equipment slot="Cape" id="Item.scarf" />
+				<equipment slot="Gloves" id="Item.leather_gloves" />
+				<equipment slot="Leg" id="Item.turndown_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.simple_sabre_sword_t2" />
+				<equipment slot="Body" id="Item.leather_coat_over_cloth" />
+				<equipment slot="Leg" id="Item.turndown_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_garrick"
+		name="{=ce_name_garrick}Garrick Holt"
+		voice="curt"
+		age="44"
+		level="21"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.vlandia"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="44" weight="0.55" build="0.6" key="00004C0AC058235A9B91745C7C4556B7758843B7B872749485893749A8C868520000000000000000000000000000000000000000000000000000000068B49082" />
+			<BodyPropertiesMax version="4" age="44" weight="0.55" build="0.6" key="00004C0AC058235A9B91745C7C4556B7758843B7B872749485893749A8C868520000000000000000000000000000000000000000000000000000000068B49082" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="-1" />
+			<Trait id="Valor" value="-1" />
+			<Trait id="Generosity" value="-1" />
+			<Trait id="Calculating" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="150" />
+			<skill id="TwoHanded" value="60" />
+			<skill id="Polearm" value="140" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Riding" value="50" />
+			<skill id="Athletics" value="140" />
+			<skill id="Scouting" value="70" />
+			<skill id="Tactics" value="120" />
+			<skill id="Roguery" value="70" />
+			<skill id="Leadership" value="50" />
+			<skill id="Medicine" value="40" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
+				<equipment slot="Item1" id="Item.western_spear_3_t3" />
+				<equipment slot="Item2" id="Item.worn_kite_shield" />
+				<equipment slot="Head" id="Item.cervelliere_over_arming_coif" />
+				<equipment slot="Body" id="Item.padded_coat" />
+				<equipment slot="Cape" id="Item.padded_leather_shoulders" />
+				<equipment slot="Gloves" id="Item.padded_mitten" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_wexley"
+		name="{=ce_name_wexley}Edric Wexley"
+		voice="earnest"
+		age="27"
+		level="17"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.empire"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="27" weight="0.2" build="0.2" key="0005BC01408820082A45DDBBA93A45C4566AA67BB588B6595893BC8BAE488B770000000000000000000000000000000000000000000000000000000038740082" />
+			<BodyPropertiesMax version="4" age="27" weight="0.2" build="0.2" key="0005BC01408820082A45DDBBA93A45C4566AA67BB588B6595893BC8BAE488B770000000000000000000000000000000000000000000000000000000038740082" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="1" />
+			<Trait id="Valor" value="-2" />
+			<Trait id="Mercy" value="2" />
+			<Trait id="Calculating" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="20" />
+			<skill id="Riding" value="30" />
+			<skill id="Athletics" value="40" />
+			<skill id="Scouting" value="20" />
+			<skill id="Tactics" value="60" />
+			<skill id="Charm" value="60" />
+			<skill id="Trade" value="50" />
+			<skill id="Steward" value="140" />
+			<skill id="Medicine" value="200" />
+			<skill id="Engineering" value="130" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.gladius_b" />
+				<equipment slot="Body" id="Item.monk_robe" />
+				<equipment slot="Cape" id="Item.wrapped_scarf" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.gladius_b" />
+				<equipment slot="Body" id="Item.monk_robe" />
+				<equipment slot="Cape" id="Item.wrapped_scarf" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_takeshi"
+		name="{=ce_name_takeshi}Takeshi Arakawa"
+		voice="softspoken"
+		age="35"
+		level="21"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.khuzait"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="35" weight="0.25" build="0.45" key="0015F80F000025C9B8708BD6CDC85229D3698B3ABDFE344CD22D3DD5388988680000000000000000000000000000000000000000000000000000000037341002" />
+			<BodyPropertiesMax version="4" age="35" weight="0.25" build="0.45" key="0015F80F000025C9B8708BD6CDC85229D3698B3ABDFE344CD22D3DD5388988680000000000000000000000000000000000000000000000000000000037341002" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="2" />
+			<Trait id="Valor" value="1" />
+			<Trait id="Mercy" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="170" />
+			<skill id="TwoHanded" value="130" />
+			<skill id="Bow" value="80" />
+			<skill id="Riding" value="60" />
+			<skill id="Athletics" value="150" />
+			<skill id="Scouting" value="70" />
+			<skill id="Tactics" value="70" />
+			<skill id="Charm" value="30" />
+			<skill id="Leadership" value="30" />
+			<skill id="Medicine" value="30" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_old_katana" />
+				<equipment slot="Body" id="Item.long_padded_robe" />
+				<equipment slot="Gloves" id="Item.eastern_wrapped_armguards" />
+				<equipment slot="Leg" id="Item.woven_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.ce_old_katana" />
+				<equipment slot="Body" id="Item.steppe_robe" />
+				<equipment slot="Leg" id="Item.woven_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_elizabeth"
+		name="{=ce_name_elizabeth}Lady Elizabeth"
+		voice="earnest"
+		age="21"
+		level="17"
+		default_group="Cavalry"
+		is_template="false"
+		is_hero="false"
+		is_female="true"
+		culture="Culture.vlandia"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="21" weight="0.25" build="0.25" key="000AAC0B80CC000EA57ADCB2AC5595949387B5763D982851349A362883A7789A00000000000000000000000000000000000000000000000000000000473C1083" />
+			<BodyPropertiesMax version="4" age="21" weight="0.25" build="0.25" key="000AAC0B80CC000EA57ADCB2AC5595949387B5763D982851349A362883A7789A00000000000000000000000000000000000000000000000000000000473C1083" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="1" />
+			<Trait id="Valor" value="1" />
+			<Trait id="Mercy" value="1" />
+			<Trait id="Generosity" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="30" />
+			<skill id="Bow" value="50" />
+			<skill id="Riding" value="170" />
+			<skill id="Athletics" value="40" />
+			<skill id="Scouting" value="60" />
+			<skill id="Tactics" value="70" />
+			<skill id="Charm" value="170" />
+			<skill id="Leadership" value="110" />
+			<skill id="Trade" value="50" />
+			<skill id="Steward" value="150" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.pugio" />
+				<equipment slot="Body" id="Item.vlandian_corset_dress" />
+				<equipment slot="Cape" id="Item.hood" />
+				<equipment slot="Gloves" id="Item.leather_gloves" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+				<equipment slot="Horse" id="Item.t2_vlandia_horse" />
+				<equipment slot="HorseHarness" id="Item.light_harness" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+				<equipment slot="Leg" id="Item.ladys_shoe" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_bastian"
+		name="{=ce_name_bastian}Bastian Crowe"
+		voice="ironic"
+		age="39"
+		level="18"
+		default_group="Ranged"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.empire"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="39" weight="0.65" build="0.4" key="001CA40980001344A982443A39718ED53DA28416A353712599A86A478E1846570000000000000000000000000000000000000000000000000000000008C040C4" />
+			<BodyPropertiesMax version="4" age="39" weight="0.65" build="0.4" key="001CA40980001344A982443A39718ED53DA28416A353712599A86A478E1846570000000000000000000000000000000000000000000000000000000008C040C4" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="-1" />
+			<Trait id="Valor" value="-1" />
+			<Trait id="Generosity" value="1" />
+			<Trait id="Calculating" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="50" />
+			<skill id="Crossbow" value="70" />
+			<skill id="Riding" value="60" />
+			<skill id="Athletics" value="40" />
+			<skill id="Scouting" value="70" />
+			<skill id="Roguery" value="90" />
+			<skill id="Charm" value="170" />
+			<skill id="Leadership" value="30" />
+			<skill id="Trade" value="230" />
+			<skill id="Steward" value="130" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.crossbow_h" />
+				<equipment slot="Item1" id="Item.bolt_e" />
+				<equipment slot="Item2" id="Item.pugio" />
+				<equipment slot="Head" id="Item.merchants_hat" />
+				<equipment slot="Body" id="Item.merchants_fur_coat" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Head" id="Item.merchants_hat" />
+				<equipment slot="Body" id="Item.merchants_fur_coat" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
 		id="ce_aldric"
 		name="{=ce_name_aldric}Ser Aldric Vane"
 		voice="curt"

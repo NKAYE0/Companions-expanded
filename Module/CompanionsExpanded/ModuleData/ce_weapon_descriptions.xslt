@@ -52,6 +52,8 @@
 			<AvailablePiece id="ce_afrar_tachi_handle" />
 			<AvailablePiece id="ce_joji_katana_blade" />
 			<AvailablePiece id="ce_joji_katana_handle" />
+			<AvailablePiece id="ce_old_katana_blade" />
+			<AvailablePiece id="ce_old_katana_handle" />
 			<AvailablePiece id="ce_serenno_blade_blade" />
 			<AvailablePiece id="ce_serenno_blade_handle" />
 		</xsl:copy>
