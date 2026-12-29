@@ -42,13 +42,20 @@ def geometry(uid, p):
     faces = index.ravel()[p["f"]].copy()
     faces[:, 2] = -faces[:, 2] - 1
     corner = p["f"].ravel()
+    # Colours are only written for models that have them.
+    colours = ""
+    if "vc" in p:
+        full = np.concatenate([p["vc"], np.ones((len(p["vc"]), 1))], 1)
+        colours = ('\t\tLayerElementColor: 0 {\n\t\t\tVersion: 101\n\t\t\tName: "Col"\n\t\t\tMappingInformationType: "ByPolygonVertex"\n\t\t\tReferenceInformationType: "IndexToDirect"\n'
+                   + array("Colors", full, "\t\t\t") + array("ColorIndex", corner, "\t\t\t") + "\t\t}\n")
     return (f'\tGeometry: {uid}, "Geometry::", "Mesh" {{\n' + array("Vertices", points) + array("PolygonVertexIndex", faces) + "\t\tGeometryVersion: 124\n"
             '\t\tLayerElementNormal: 0 {\n\t\t\tVersion: 101\n\t\t\tName: ""\n\t\t\tMappingInformationType: "ByPolygonVertex"\n\t\t\tReferenceInformationType: "Direct"\n'
             + array("Normals", p["vn"][corner], "\t\t\t") + "\t\t}\n"
             '\t\tLayerElementUV: 0 {\n\t\t\tVersion: 101\n\t\t\tName: "UVMap"\n\t\t\tMappingInformationType: "ByPolygonVertex"\n\t\t\tReferenceInformationType: "IndexToDirect"\n'
             + array("UV", p["vt"], "\t\t\t") + array("UVIndex", corner, "\t\t\t") + "\t\t}\n"
+            + colours +
             '\t\tLayerElementMaterial: 0 {\n\t\t\tVersion: 101\n\t\t\tName: ""\n\t\t\tMappingInformationType: "AllSame"\n\t\t\tReferenceInformationType: "IndexToDirect"\n\t\t\tMaterials: *1 {\n\t\t\t\ta: 0\n\t\t\t}\n\t\t}\n'
-            "\t\tLayer: 0 {\n\t\t\tVersion: 100\n" + "".join(f'\t\t\tLayerElement:  {{\n\t\t\t\tType: "{t}"\n\t\t\t\tTypedIndex: 0\n\t\t\t}}\n' for t in ("LayerElementNormal", "LayerElementMaterial", "LayerElementUV"))
+            "\t\tLayer: 0 {\n\t\t\tVersion: 100\n" + "".join(f'\t\t\tLayerElement:  {{\n\t\t\t\tType: "{t}"\n\t\t\t\tTypedIndex: 0\n\t\t\t}}\n' for t in ("LayerElementNormal", "LayerElementMaterial", "LayerElementUV") + (("LayerElementColor",) if colours else ()))
             + "\t\t}\n\t}\n")
 
 

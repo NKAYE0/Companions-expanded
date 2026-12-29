@@ -1,5 +1,6 @@
 """Makes lighter copies of each weapon part for when it is far away. Run: blender -b --python simplify_weapons.py -- folder-names"""
 import importlib.util
+import json
 import os
 import sys
 import bpy
@@ -7,7 +8,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEAPONS = {"ananyzapata": "ce_ananyzapata", "valyrian-arakh": "ce_valyrian_arakh", "dragon-slayer": "ce_dragon_slayer", "gomli-axe": "ce_gomli_axe",
-           "afrars-tachi": "ce_afrar_tachi", "jojis-katana": "ce_joji_katana", "old-katana": "ce_old_katana", "serennos-blade": "ce_serenno_blade", "ashen-axe": "ce_ashen_axe"}
+           "afrars-tachi": "ce_afrar_tachi", "jojis-katana": "ce_joji_katana", "old-katana": "ce_old_katana", "serennos-blade": "ce_serenno_blade", "ashen-axe": "ce_ashen_axe",
+           "guardian-shield": "ce_guardian_shield", "ragnar-axe": "ce_ragnar_axe", "daryl-crossbow": "ce_daryl_crossbow"}
 RATIOS = (.45, .18, .06)
 
 spec = importlib.util.spec_from_file_location("sword_fbx", os.path.join(HERE, "the-blade-reforged", "build_fbx.py"))
@@ -54,6 +56,23 @@ def lighten(name, v, vt, faces, ratio):
     return {"v": p[corners], "vt": np.clip(t.reshape(-1, 2)[corners], 0, 1), "vn": n, "f": np.arange(len(corners)).reshape(-1, 3)}
 
 
+def colour(parts, stem):
+    """Gives each part the colours saved with the full model. Lighter copies take them from the nearest spot of the same painted area."""
+    with open(stem + ".json") as f:
+        saved = {os.path.basename(stem) + "_" + q["name"]: np.array(q["c"]).reshape(-1, 3) for q in json.load(f) if "c" in q}
+    for name, p in parts.items():
+        first = name.split(".")[0]
+        if first not in saved:
+            continue
+        if name == first:
+            assert len(saved[first]) == len(p["v"])
+            p["vc"] = saved[first]
+            continue
+        full = np.concatenate([parts[first]["v"], parts[first]["vt"]], 1)
+        mine = np.concatenate([p["v"], p["vt"]], 1)
+        p["vc"] = np.array([saved[first][((full - q) ** 2).sum(1).argmin()] for q in mine])
+
+
 def main():
     chosen = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(WEAPONS)
     for folder in chosen:
@@ -64,6 +83,7 @@ def main():
             everything[name] = d
             for level, ratio in enumerate(RATIOS, 1):
                 everything[f"{name}.lod{level}"] = lighten(name, d["v"], d["vt"], d["f"], ratio)
+        colour(everything, os.path.join(out, weapon))
         sword.write_fbx(os.path.join(out, weapon + ".fbx"), everything, weapon)
         print("FBX", weapon, {k.replace(weapon + "_", ""): len(v["f"]) for k, v in everything.items()})
 

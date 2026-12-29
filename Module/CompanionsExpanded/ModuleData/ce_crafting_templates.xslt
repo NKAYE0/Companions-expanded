@@ -53,6 +53,8 @@
 		<xsl:copy>
 			<xsl:apply-templates select="@*|node()" />
 			<UsablePiece piece_id="ce_gomli_axe_head" />
+			<UsablePiece piece_id="ce_ragnar_axe_head" />
+			<UsablePiece piece_id="ce_ragnar_axe_handle" />
 			<UsablePiece piece_id="ce_gomli_axe_handle" />
 		</xsl:copy>
 	</xsl:template>

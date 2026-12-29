@@ -1271,4 +1271,202 @@
 		<Flags
 			Civilian="true" />
 	</Item>
+	<!-- Ragnar's Axe. -->
+	<CraftedItem
+		id="ce_ragnar_axe"
+		name="{=ce_ragnar_axe}Ragnar's Axe"
+		crafting_template="TwoHandedAxe"
+		culture="Culture.sturgia"
+		value="18000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_ragnar_axe_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_ragnar_axe_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same item, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_ragnar_axe_rot"
+		name="{=ce_ragnar_axe}Ragnar's Axe"
+		crafting_template="TwoHandedAxe"
+		culture="Culture.sturgia"
+		value="40000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_ragnar_axe_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_ragnar_axe_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- Guardian Shield, the Ashen Ghost's shield. -->
+	<Item
+		id="ce_guardian_shield"
+		name="{=ce_guardian_shield}Guardian Shield"
+		value="25000"
+		is_merchandise="false"
+		body_name="bo_cap_shield_sturgia_infantary_a"
+		shield_body_name="bo_shield_sturgia_infantary_a"
+		recalculate_body="false"
+		mesh="ce_guardian_shield_shield"
+		culture="Culture.sturgia"
+		weight="4.9"
+		difficulty="0"
+		appearance="1"
+		Type="Shield"
+		item_holsters="shield_round:shield_4"
+		has_lower_holster_priority="true"
+		holster_position_shift="0,0,0">
+		<ItemComponent>
+			<Weapon
+				weapon_class="LargeShield"
+				body_armor="14"
+				thrust_speed="86"
+				thrust_damage="5"
+				thrust_damage_type="Blunt"
+				speed_rating="86"
+				physics_material="metal_shield"
+				item_usage="hand_shield"
+				position="-0.02, 0.0, 0.0"
+				rotation="-15.0,-90.0,-10.0"
+				weapon_length="70"
+				center_of_mass="0, 0, 0"
+				hit_points="650">
+				<WeaponFlags
+					CanBlockRanged="true"
+					HasHitPoints="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			WoodenParry="true"
+			ForceAttachOffHandPrimaryItemBone="true"
+			HeldInOffHand="true" />
+	</Item>
+	<!-- The same item, priced for Realm of Thrones. -->
+	<Item
+		id="ce_guardian_shield_rot"
+		name="{=ce_guardian_shield}Guardian Shield"
+		value="55000"
+		is_merchandise="false"
+		body_name="bo_cap_shield_sturgia_infantary_a"
+		shield_body_name="bo_shield_sturgia_infantary_a"
+		recalculate_body="false"
+		mesh="ce_guardian_shield_shield"
+		culture="Culture.sturgia"
+		weight="4.9"
+		difficulty="0"
+		appearance="1"
+		Type="Shield"
+		item_holsters="shield_round:shield_4"
+		has_lower_holster_priority="true"
+		holster_position_shift="0,0,0">
+		<ItemComponent>
+			<Weapon
+				weapon_class="LargeShield"
+				body_armor="14"
+				thrust_speed="86"
+				thrust_damage="5"
+				thrust_damage_type="Blunt"
+				speed_rating="86"
+				physics_material="metal_shield"
+				item_usage="hand_shield"
+				position="-0.02, 0.0, 0.0"
+				rotation="-15.0,-90.0,-10.0"
+				weapon_length="70"
+				center_of_mass="0, 0, 0"
+				hit_points="650">
+				<WeaponFlags
+					CanBlockRanged="true"
+					HasHitPoints="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			WoodenParry="true"
+			ForceAttachOffHandPrimaryItemBone="true"
+			HeldInOffHand="true" />
+	</Item>
+	<!-- Daryl's Crossbow. -->
+	<Item
+		id="ce_daryl_crossbow"
+		name="{=ce_daryl_crossbow}Daryl's Crossbow"
+		value="22000"
+		is_merchandise="false"
+		body_name="bo_cross_bow_heavy"
+		mesh="ce_daryl_crossbow_crossbow"
+		culture="Culture.vlandia"
+		weight="2.6"
+		appearance="0.8"
+		difficulty="70"
+		Type="Crossbow"
+		AmmoOffset="0.0, 0.02131, 0.22975"
+		item_holsters="crossbow_back:bow_hip:mace_right_hip:bow_hip_2"
+		holster_position_shift="0.02,0,-0.4">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Crossbow"
+				ammo_class="Bolt"
+				ammo_limit="1"
+				thrust_speed="95"
+				speed_rating="65"
+				missile_speed="97"
+				weapon_length="90"
+				accuracy="100"
+				thrust_damage="100"
+				thrust_damage_type="Pierce"
+				item_usage="crossbow"
+				reload_phase_count="2"
+				physics_material="wood_weapon"
+				center_of_mass="0,0,0.4">
+				<WeaponFlags
+					RangedWeapon="true"
+					HasString="true"
+					CantReloadOnHorseback="true"
+					NotUsableWithOneHand="true"
+					TwoHandIdleOnMount="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags />
+	</Item>
+	<!-- The same item, priced for Realm of Thrones. -->
+	<Item
+		id="ce_daryl_crossbow_rot"
+		name="{=ce_daryl_crossbow}Daryl's Crossbow"
+		value="55000"
+		is_merchandise="false"
+		body_name="bo_cross_bow_heavy"
+		mesh="ce_daryl_crossbow_crossbow"
+		culture="Culture.vlandia"
+		weight="2.6"
+		appearance="0.8"
+		difficulty="70"
+		Type="Crossbow"
+		AmmoOffset="0.0, 0.02131, 0.22975"
+		item_holsters="crossbow_back:bow_hip:mace_right_hip:bow_hip_2"
+		holster_position_shift="0.02,0,-0.4">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Crossbow"
+				ammo_class="Bolt"
+				ammo_limit="1"
+				thrust_speed="95"
+				speed_rating="65"
+				missile_speed="97"
+				weapon_length="90"
+				accuracy="100"
+				thrust_damage="100"
+				thrust_damage_type="Pierce"
+				item_usage="crossbow"
+				reload_phase_count="2"
+				physics_material="wood_weapon"
+				center_of_mass="0,0,0.4">
+				<WeaponFlags
+					RangedWeapon="true"
+					HasString="true"
+					CantReloadOnHorseback="true"
+					NotUsableWithOneHand="true"
+					TwoHandIdleOnMount="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags />
+	</Item>
 </Items>

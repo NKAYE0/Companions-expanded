@@ -252,9 +252,9 @@
 		</Materials>
 	</CraftingPiece>
 	<!-- Old Katana, Takeshi's rusty sword. -->
-	<CraftingPiece id="ce_old_katana_blade" name="{=ce_old_katana_piece_blade}Old Katana Blade" tier="3" piece_type="Blade" mesh="ce_joji_katana_blade" culture="Culture.khuzait" length="71.26" weight="0.87" is_hidden="true">
+	<CraftingPiece id="ce_old_katana_blade" name="{=ce_old_katana_piece_blade}Old Katana Blade" tier="3" piece_type="Blade" mesh="ce_old_katana_blade" culture="Culture.khuzait" length="71.26" weight="0.87" is_hidden="true">
 		<BuildData previous_piece_offset="0" />
-		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_joji_katana_scabbard">
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_old_katana_scabbard">
 			<Thrust damage_type="Pierce" damage_factor="2.31" />
 			<Swing damage_type="Cut" damage_factor="4.70" />
 		</BladeData>
@@ -265,7 +265,7 @@
 			<Material id="Iron2" count="1" />
 		</Materials>
 	</CraftingPiece>
-	<CraftingPiece id="ce_old_katana_handle" name="{=ce_old_katana_piece_handle}Old Katana Handle" tier="3" piece_type="Handle" mesh="ce_joji_katana_handle" culture="Culture.khuzait" length="25.84" weight="0.06" is_hidden="true">
+	<CraftingPiece id="ce_old_katana_handle" name="{=ce_old_katana_piece_handle}Old Katana Handle" tier="3" piece_type="Handle" mesh="ce_old_katana_handle" culture="Culture.khuzait" length="25.84" weight="0.06" is_hidden="true">
 		<BuildData piece_offset="-5" next_piece_offset="0" previous_piece_offset="0" />
 		<StatContributions armor_bonus="2" />
 		<Materials>
@@ -291,6 +291,25 @@
 		<StatContributions armor_bonus="4" />
 		<Materials>
 			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- Ragnar's axe. -->
+	<CraftingPiece id="ce_ragnar_axe_head" name="{=ce_ragnar_axe_piece_head}Ragnar's Axe Head" tier="5" piece_type="Blade" mesh="ce_ragnar_axe_head" culture="Culture.sturgia" distance_to_next_piece="9.5" distance_to_previous_piece="18.4" weight="0.9" is_hidden="true">
+		<BuildData piece_offset="-22.85" />
+		<BladeData stack_amount="3" blade_length="27.9" blade_width="22.2" physics_material="metal_weapon" body_name="bo_axe_longer_b">
+			<Swing damage_type="Cut" damage_factor="4.25" />
+		</BladeData>
+		<Flags>
+			<Flag name="CanBePickedUpFromCorpse" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_ragnar_axe_handle" name="{=ce_ragnar_axe_piece_handle}Ragnar's Axe Handle" tier="5" piece_type="Handle" mesh="ce_ragnar_axe_handle" culture="Culture.sturgia" length="120" weight="0.9" is_hidden="true" excluded_item_usage_features="widegrip">
+		<BuildData piece_offset="41" next_piece_offset="0" />
+		<Materials>
+			<Material id="Wood" count="1" />
 		</Materials>
 	</CraftingPiece>
 </CraftingPieces>

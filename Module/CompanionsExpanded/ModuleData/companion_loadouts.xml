@@ -46,7 +46,9 @@
 		<Battle slot="Leg" item="pirate_boots" />
 	</Companion>
 	<Companion id="ce_robin" price="6500" rot_price="36000" rot_culture="crownlands" />
-	<Companion id="ce_ragnar" price="5500" rot_price="22000" rot_culture="sturgia" />
+	<Companion id="ce_ragnar" price="16000" rot_price="45000" rot_culture="sturgia">
+		<Battle slot="Item0" item="ce_ragnar_axe_rot" />
+	</Companion>
 	<Companion id="ce_joji" price="15000" rot_price="45000" rot_culture="lyseni">
 		<Battle slot="Item0" item="ce_joji_katana_rot" />
 		<Battle slot="Body" item="yiti_garb" />
@@ -129,7 +131,8 @@
 		<Civilian slot="Body" item="lorathi_garb" />
 		<Civilian slot="Leg" item="lorathi_boots" />
 	</Companion>
-	<Companion id="ce_daryl" price="6000" rot_price="26000" rot_culture="battania">
+	<Companion id="ce_daryl" price="18000" rot_price="55000" rot_culture="battania">
+		<Battle slot="Item0" item="ce_daryl_crossbow_rot" />
 		<Battle slot="Item3" item="stark_dagger" />
 		<Battle slot="Body" item="bronn_armor2" />
 		<Civilian slot="Item0" item="stark_dagger" />
@@ -139,8 +142,9 @@
 	<Companion id="ce_serenno" price="107000" rot_price="242000" rot_culture="crownlands">
 		<Battle slot="Item0" item="ce_serenno_blade_rot" />
 	</Companion>
-	<Companion id="ce_ashen_ghost" price="100000" rot_price="260000" rot_culture="skagosi">
+	<Companion id="ce_ashen_ghost" price="115000" rot_price="300000" rot_culture="skagosi">
 		<Battle slot="Item0" item="ce_ashen_axe_rot" />
+		<Battle slot="Item1" item="ce_guardian_shield_rot" />
 		<Battle slot="Leg" item="wildling_boots3" />
 		<Civilian slot="Leg" item="wildling_boots3" />
 	</Companion>

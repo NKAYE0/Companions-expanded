@@ -528,7 +528,7 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.northern_axe_t3" />
+				<equipment slot="Item0" id="Item.ce_ragnar_axe" />
 				<equipment slot="Item1" id="Item.northern_throwing_axe_1_t1" />
 				<equipment slot="Body" id="Item.battanian_savage_armor" />
 				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
@@ -1119,7 +1119,7 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.crossbow_c" />
+				<equipment slot="Item0" id="Item.ce_daryl_crossbow" />
 				<equipment slot="Item1" id="Item.bolt_b" />
 				<equipment slot="Item2" id="Item.bolt_b" />
 				<equipment slot="Item3" id="Item.celtic_dagger" />
@@ -1309,6 +1309,7 @@
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_ashen_axe" />
+				<equipment slot="Item1" id="Item.ce_guardian_shield" />
 				<equipment slot="Body" id="Item.battanian_savage_armor" />
 				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
 				<equipment slot="Leg" id="Item.battania_fur_boots" />
