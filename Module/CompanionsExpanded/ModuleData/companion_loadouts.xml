@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- price, price with Realm of Thrones, optional partner and Realm of Thrones gear for each companion. enabled="false" keeps a companion out of the game. rot_only="true" keeps them out unless Realm of Thrones is on. -->
+<!-- price, price with Realm of Thrones, optional partner and Realm of Thrones gear for each companion. enabled="false" keeps a companion out of the game. rot_only="true" keeps them out unless Realm of Thrones is on, and war_sails_only="true" unless War Sails is on. -->
 <CompanionLoadouts>
 	<Companion id="ce_strider" price="95000" rot_price="245000" rot_culture="battania">
 		<Battle slot="Item0" item="ce_reforged_blade_rot" />
@@ -21,7 +21,7 @@
 		<Civilian slot="Body" item="ironborn_garb" />
 		<Civilian slot="Leg" item="pirate_boots" />
 	</Companion>
-	<Companion id="ce_silver" price="4000" rot_price="17000" rot_culture="empire">
+	<Companion id="ce_silver" price="4000" rot_price="17000" rot_culture="empire" war_sails_only="true">
 		<Battle slot="Body" item="pirate_armor3" />
 		<Battle slot="Gloves" item="pirate_bracers" />
 		<Battle slot="Leg" item="pirate_boots" />

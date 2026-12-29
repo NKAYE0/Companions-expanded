@@ -27,5 +27,18 @@
 			base_set="abdomen_right"
 			holster_position="0.100, -0.070, -0.220"
 			holster_rotation_yaw_pitch_roll="56.180, -100.210, 32.130" />
+		<!-- Across the back, for a blade held in the left hand. -->
+		<item_holster
+			id="ce_back_off_hand"
+			equip_action="act_equip_shield"
+			equip_action_left_stance="act_equip_shield_left_stance"
+			unequip_action="act_unequip_shield"
+			unequip_action_left_stance="act_unequip_shield_left_stance"
+			show_holster_when_drawn="true"
+			group_name="ce_back_left_blade"
+			holster_skeleton="holster_skeleton_back"
+			base_set="thorax_back_near_right"
+			holster_position="0.210, -0.200, 0.050"
+			holster_rotation_yaw_pitch_roll="6.070, -106.560, 5.980" />
 	</item_holsters>
 </base>

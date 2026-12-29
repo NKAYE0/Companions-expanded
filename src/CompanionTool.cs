@@ -8,6 +8,7 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.GameState;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Core.ImageIdentifiers;
 using TaleWorlds.Engine;
@@ -77,7 +78,9 @@ namespace CompanionsExpanded
                 Option(PickLooks, "{=ce_tool_looks}Change a companion's looks"),
                 Option(Export, "{=ce_tool_export}Send gear and looks to the review page"),
                 Option(PickReset, "{=ce_tool_reset}Put chosen companions back to their mod defaults"),
-                Option(AskResetAll, "{=ce_tool_reset_all}Set all companions to default gear and appearance")
+                Option(AskResetAll, "{=ce_tool_reset_all}Set all companions to default gear and appearance"),
+                Option(PickCampToMove, "{=ce_tool_camp}Move a quest's camp to the nearest hideout"),
+                Option(PickPlaceToVisit, "{=ce_tool_camp_go}Take me to a quest's location")
             };
             Ask("{=ce_tool_title}Companion setup", "{=ce_tool_text}To change gear, close this and use your inventory screen. In cheat mode it lists every item in the game.",
                 options, 1, picked => ((Action)picked[0].Identifier)());
@@ -201,6 +204,73 @@ namespace CompanionsExpanded
                 Say(new TextObject("{=ce_tool_exported}Saved {COUNT} companions. Open the review page and choose \"Bring in from game\".").SetTextVariable("COUNT", heroes.Count), true);
             else
                 Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
+        }
+
+        private static void PickCampToMove()
+        {
+            List<InquiryElement> options = CampHunt.All.Where(h => h.Camp != null).Select(h => new InquiryElement(h, QuestText.Find(h.TextGroup, "title").ToString(), null)).ToList();
+            Ask("{=ce_tool_camp_title}Which quest's camp should move?", "{=ce_tool_camp_text}It moves to the nearest hideout of the right kind: coastal for Jack Rackham, forest for Bulma, beyond the Wall for the Ashen Ghost.",
+                options, 1, picked => MoveCamp((CampHunt)picked[0].Identifier));
+        }
+
+        // Keeps the hideout nearest to the player for the quest.
+        private static void MoveCamp(CampHunt hunt)
+        {
+            Settlement camp = QuestCamps.FindNearest(hunt, MobileParty.MainParty.GetPosition2D);
+            if (hunt.Quest != null)
+                Say(new TextObject("{=ce_tool_camp_busy}That quest is already running. Load a save from before it started to move the camp."), false);
+            else if (camp == null)
+                Say(new TextObject("{=ce_tool_camp_none}There is no place for that quest on this map."), false);
+            else if (QuestCamps.Choose(hunt.Key, camp))
+                SayPlace("{=ce_tool_camp_set}The camp is now the one {REGION} ({ID}).", hunt, camp);
+            else
+                Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
+        }
+
+        private static void PickPlaceToVisit()
+        {
+            if (MobileParty.MainParty.CurrentSettlement != null || MobileParty.MainParty.IsCurrentlyAtSea)
+            {
+                Say(new TextObject("{=ce_tool_camp_leave}Leave this settlement or go ashore first, then try again."), false);
+                return;
+            }
+
+            List<InquiryElement> options = CampHunt.All.Where(h => h.Camp != null).Select(h => VisitOption(h.TextGroup, () =>
+            {
+                MoveParty(h.Camp.GatePosition);
+                SayPlace("{=ce_tool_camp_here}The camp is here, {REGION} ({ID}).", h, h.Camp);
+            })).ToList();
+            AddTown(options, "ce_lord", LordBattleBehavior.Quest);
+            AddTown(options, "ce_study", StudyBehavior.Quest);
+            Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_visit_text}Your party is moved there straight away.", options, 1, picked => ((Action)picked[0].Identifier)());
+        }
+
+        private static void AddTown(List<InquiryElement> options, string textGroup, string quest)
+        {
+            Settlement town = QuestCamps.FindTown(quest);
+            if (town != null)
+                options.Add(VisitOption(textGroup, () =>
+                {
+                    MoveParty(town.GatePosition);
+                    Say(new TextObject("{=ce_tool_town_here}This quest takes place at {TOWN}.").SetTextVariable("TOWN", town.Name), true);
+                }));
+        }
+
+        private static InquiryElement VisitOption(string textGroup, Action visit)
+        {
+            return new InquiryElement(visit, QuestText.Find(textGroup, "title").ToString(), null);
+        }
+
+        private static void MoveParty(CampaignVec2 place)
+        {
+            MobileParty.MainParty.Position = place;
+            MobileParty.MainParty.SetMoveModeHold();
+            (Game.Current.GameStateManager.ActiveState as MapState)?.Handler?.TeleportCameraToMainParty();
+        }
+
+        private static void SayPlace(string text, CampHunt hunt, Settlement camp)
+        {
+            Say(new TextObject(text).SetTextVariable("REGION", QuestText.Region(hunt.TextGroup, camp)).SetTextVariable("ID", camp.StringId), true);
         }
 
         private static IEnumerable<XElement> DescribeGear(string name, Equipment equipment)

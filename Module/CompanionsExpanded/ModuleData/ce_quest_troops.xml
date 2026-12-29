@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NPCCharacters>
+	<NPCCharacter
+		id="ce_treasure_deckhand"
+		name="{=ce_treasure_deckhand}Wrecker"
+		level="16"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="100" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="100" />
+			<skill id="TwoHanded" value="70" />
+			<skill id="Polearm" value="60" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="40" />
+			<skill id="Throwing" value="80" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.simple_sabre_sword_t2" />
+				<equipment slot="Item1" id="Item.bound_desert_round_shield" />
+				<equipment slot="Item2" id="Item.desert_throwing_knife" />
+				<equipment slot="Head" id="Item.tied_head_wrapping" />
+				<equipment slot="Body" id="Item.woven_leather_vest" />
+				<equipment slot="Cape" id="Item.scarf" />
+				<equipment slot="Gloves" id="Item.armwraps" />
+				<equipment slot="Leg" id="Item.ragged_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.falchion_sword_t2" />
+				<equipment slot="Item1" id="Item.sturgia_old_shield_a" />
+				<equipment slot="Item2" id="Item.desert_throwing_knife" />
+				<equipment slot="Head" id="Item.cloth_headwrap" />
+				<equipment slot="Body" id="Item.padded_leather_shirt" />
+				<equipment slot="Gloves" id="Item.woven_leather_bracers" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_axe_1_t3" />
+				<equipment slot="Item1" id="Item.northern_round_shield" />
+				<equipment slot="Item2" id="Item.northern_throwing_axe_1_t1" />
+				<equipment slot="Head" id="Item.wrapped_headcloth" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Cape" id="Item.female_scarf" />
+				<equipment slot="Gloves" id="Item.armwraps" />
+				<equipment slot="Leg" id="Item.ragged_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.falchion_sword_t2" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_treasure_gunner"
+		name="{=ce_treasure_gunner}Wrecker Marksman"
+		level="21"
+		default_group="Ranged"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="110" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="100" />
+			<skill id="TwoHanded" value="60" />
+			<skill id="Polearm" value="60" />
+			<skill id="Bow" value="30" />
+			<skill id="Crossbow" value="150" />
+			<skill id="Throwing" value="50" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.crossbow_e" />
+				<equipment slot="Item1" id="Item.bolt_c" />
+				<equipment slot="Item2" id="Item.aserai_sword_2_t2" />
+				<equipment slot="Head" id="Item.tied_head_wrapping" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Cape" id="Item.scarf" />
+				<equipment slot="Gloves" id="Item.strapped_leather_bracers" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.crossbow_g" />
+				<equipment slot="Item1" id="Item.bolt_b" />
+				<equipment slot="Item2" id="Item.falchion_sword_t2" />
+				<equipment slot="Head" id="Item.wrapped_desert_cap" />
+				<equipment slot="Body" id="Item.leather_scale_armor" />
+				<equipment slot="Gloves" id="Item.studded_leather_vambraces" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.falchion_sword_t2" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_treasure_veteran"
+		name="{=ce_treasure_veteran}Wrecker Veteran"
+		level="26"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="150" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="160" />
+			<skill id="TwoHanded" value="140" />
+			<skill id="Polearm" value="90" />
+			<skill id="Bow" value="30" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Throwing" value="130" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Item1" id="Item.steel_round_shield" />
+				<equipment slot="Item2" id="Item.desert_throwing_knife" />
+				<equipment slot="Head" id="Item.loose_wrapped_desert_helmet" />
+				<equipment slot="Body" id="Item.leather_lamellar_armor" />
+				<equipment slot="Cape" id="Item.padded_leather_shoulders" />
+				<equipment slot="Gloves" id="Item.steppe_leather_vambraces" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.pointed_falchion_sword_t4" />
+				<equipment slot="Item1" id="Item.strapped_round_shield" />
+				<equipment slot="Item2" id="Item.southern_throwing_axe_1_t4" />
+				<equipment slot="Head" id="Item.pointed_skullcap_over_cloth_headwrap" />
+				<equipment slot="Body" id="Item.aserai_chain_plate_armor_c" />
+				<equipment slot="Cape" id="Item.desert_leather_shoulderpad" />
+				<equipment slot="Gloves" id="Item.steppe_leather_vambraces" />
+				<equipment slot="Leg" id="Item.mail_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_axe_2_t4" />
+				<equipment slot="Item1" id="Item.heavy_round_shield" />
+				<equipment slot="Item2" id="Item.northern_throwing_axe_1_t1" />
+				<equipment slot="Head" id="Item.open_desert_helmet" />
+				<equipment slot="Body" id="Item.banded_leather_over_mail" />
+				<equipment slot="Cape" id="Item.scarf" />
+				<equipment slot="Gloves" id="Item.studded_leather_vambraces" />
+				<equipment slot="Leg" id="Item.mail_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.falchion_sword_t2" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_treasure_captain"
+		name="{=ce_treasure_captain}Captain Mordane"
+		level="36"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="220" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="240" />
+			<skill id="TwoHanded" value="200" />
+			<skill id="Polearm" value="120" />
+			<skill id="Bow" value="60" />
+			<skill id="Crossbow" value="100" />
+			<skill id="Throwing" value="180" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.aserai_noble_sword_2_t5" />
+				<equipment slot="Item1" id="Item.steel_round_shield" />
+				<equipment slot="Item2" id="Item.desert_throwing_knife" />
+				<equipment slot="Head" id="Item.brass_aserai_helmet_b_leather" />
+				<equipment slot="Body" id="Item.plated_leather_coat" />
+				<equipment slot="Cape" id="Item.varangian_bra_padded" />
+				<equipment slot="Gloves" id="Item.reinforced_leather_vambraces" />
+				<equipment slot="Leg" id="Item.lamellar_plate_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.falchion_sword_t2" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The lord Lady Elizabeth ran away from. -->
+	<NPCCharacter
+		id="ce_lord_gorse"
+		name="{=ce_lord_gorse}Lord Humbert Gorse"
+		age="46"
+		level="36"
+		default_group="Cavalry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.vlandia"
+		occupation="Soldier">
+		<face>
+			<BodyProperties version="4" age="46" weight="1" build="0.62" key="00041C044000200535813C56515565A7186478496341BE2334D8792573325632057AC057076ABD61000000000000000000000000000000000000000036E830C0" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="60" />
+			<skill id="Riding" value="160" />
+			<skill id="OneHanded" value="200" />
+			<skill id="TwoHanded" value="180" />
+			<skill id="Polearm" value="160" />
+			<skill id="Bow" value="40" />
+			<skill id="Crossbow" value="120" />
+			<skill id="Throwing" value="60" />
+			<skill id="Tactics" value="150" />
+			<skill id="Leadership" value="150" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_mace_3_t5" />
+				<equipment slot="Item1" id="Item.wide_heater_shield" />
+				<equipment slot="Head" id="Item.nasalhelm_over_mail" />
+				<equipment slot="Body" id="Item.coat_of_plates_over_mail" />
+				<equipment slot="Cape" id="Item.noble_pauldron_with_cape" />
+				<equipment slot="Gloves" id="Item.lordly_mail_mitten" />
+				<equipment slot="Leg" id="Item.mail_chausses" />
+				<equipment slot="Horse" id="Item.noble_horse" />
+				<equipment slot="HorseHarness" id="Item.chain_barding" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+</NPCCharacters>

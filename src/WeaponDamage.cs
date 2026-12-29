@@ -12,7 +12,7 @@ namespace CompanionsExpanded
         private const float SwingSpeedScale = 4.5454545f;
         private const float ThrustSpeedScale = 11.764706f;
 
-        private static readonly string[] WeaponIds = { "ce_anne_knife", "ce_anne_knife_left", "ce_anne_knife_right" };
+        private static readonly string[] WeaponIds = { "ce_anne_knife", "ce_anne_knife_left", "ce_anne_knife_right", "ce_chaos_blade_left", "ce_chaos_blade_right" };
 
         public static void Apply()
         {

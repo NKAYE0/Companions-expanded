@@ -37,6 +37,8 @@ namespace CompanionsExpanded
 
         public static bool IsRotActive { get; private set; }
 
+        public static bool IsWarSailsActive { get; private set; }
+
         public static IEnumerable<CompanionLoadout> All => ById.Values;
 
         // Reads the settings file.
@@ -44,6 +46,7 @@ namespace CompanionsExpanded
         {
             ById.Clear();
             IsRotActive = ModuleHelper.IsModuleActive("ROT-Content");
+            IsWarSailsActive = ModuleHelper.IsModuleActive("NavalDLC");
             try
             {
                 XmlDocument document = new XmlDocument();
@@ -56,7 +59,8 @@ namespace CompanionsExpanded
                         Price = int.Parse(node.GetAttribute("price")),
                         RotCulture = node.GetAttribute("rot_culture"),
                         PartnerId = node.GetAttribute("partner"),
-                        IsEnabled = node.GetAttribute("enabled") != "false" && (IsRotActive || node.GetAttribute("rot_only") != "true"),
+                        IsEnabled = node.GetAttribute("enabled") != "false" && (IsRotActive || node.GetAttribute("rot_only") != "true")
+                            && (IsWarSailsActive || node.GetAttribute("war_sails_only") != "true"),
                         JoinsWithPartner = node.GetAttribute("joins_with_partner") == "true",
                         HairColor = ReadColor(node.GetAttribute("hair_color"))
                     };

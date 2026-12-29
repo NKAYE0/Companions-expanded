@@ -19,6 +19,7 @@ namespace CompanionsExpanded
             base.OnSubModuleLoad();
             TryPatch("wanderer", () => WandererPatch.Apply(GameHarmony));
             TryPatch("pair hire", () => PairHirePatch.Apply(GameHarmony));
+            TryPatch("hideout reserve", () => HideoutReservePatch.Apply(GameHarmony));
         }
 
         private static void TryPatch(string name, Action apply)
@@ -49,11 +50,17 @@ namespace CompanionsExpanded
             }
 
             CompanionLoadouts.Load();
+            QuestCamps.Load();
             HairColorPatch.Reset();
             starter.AddBehavior(new CompanionSpawnBehavior());
             starter.AddBehavior(new CompanionPairBehavior());
             starter.AddBehavior(new CompanionStoryBehavior());
+            starter.AddBehavior(new CampQuestBehavior());
+            starter.AddBehavior(new LordBattleBehavior());
+            starter.AddBehavior(new StudyBehavior());
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
+            starter.AddModel<BanditDensityModel>(new CampCrewModel());
+            starter.AddModel<EncounterGameMenuModel>(new CampMenuModel());
         }
 
         // Runs every frame.

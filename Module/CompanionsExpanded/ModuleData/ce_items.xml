@@ -1469,4 +1469,94 @@
 		</ItemComponent>
 		<Flags />
 	</Item>
+	<!-- The Ashen Ghost's old blades, for dual wielding with Realm of Thrones. They borrow the knife model for now. -->
+	<Item
+		id="ce_chaos_blade_left"
+		name="{=ce_chaos_blade_left}Blade of Chaos (Left Hand)"
+		value="320000"
+		is_merchandise="false"
+		body_name="bo_knife_a"
+		recalculate_body="false"
+		mesh="ce_anne_knife"
+		holster_mesh="ce_anne_knife_sheath"
+		holster_mesh_with_weapon="ce_anne_knife_sheathed"
+		holster_position_shift="0,0,-0.1"
+		culture="Culture.sturgia"
+		weight="1.5"
+		appearance="1"
+		Type="OneHandedWeapon"
+		item_holsters="ce_right_hip_off_hand">
+		<ItemComponent>
+			<Weapon
+				weapon_class="OneHandedSword"
+				weapon_balance="100"
+				speed_rating="110"
+				thrust_speed="100"
+				missile_speed="0"
+				weapon_length="88"
+				swing_damage="160"
+				swing_damage_type="Cut"
+				thrust_damage="90"
+				thrust_damage_type="Pierce"
+				physics_material="metal_weapon"
+				item_usage="dual_shield">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			WoodenParry="true"
+			ForceAttachOffHandPrimaryItemBone="true"
+			HeldInOffHand="true" />
+	</Item>
+	<Item
+		id="ce_chaos_blade_right"
+		name="{=ce_chaos_blade_right}Blade of Chaos (Right Hand)"
+		value="320000"
+		is_merchandise="false"
+		body_name="bo_knife_a"
+		recalculate_body="false"
+		mesh="ce_anne_knife"
+		holster_mesh="ce_anne_knife_sheath"
+		holster_mesh_with_weapon="ce_anne_knife_sheathed"
+		holster_position_shift="0,0,-0.1"
+		culture="Culture.sturgia"
+		weight="1.5"
+		appearance="1"
+		Type="OneHandedWeapon"
+		item_holsters="sword_left_hip_3:sword_left_hip_2:sword_left_hip:sword_back">
+		<ItemComponent>
+			<Weapon
+				weapon_class="OneHandedSword"
+				weapon_balance="100"
+				speed_rating="110"
+				thrust_speed="100"
+				missile_speed="0"
+				weapon_length="88"
+				swing_damage="160"
+				swing_damage_type="Cut"
+				thrust_damage="90"
+				thrust_damage_type="Pierce"
+				physics_material="metal_weapon"
+				item_usage="dual_shield_thrust">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags />
+	</Item>
+	<!-- Bulma's orb, a trinket. It borrows a stock model for now. -->
+	<Item
+		id="ce_star_orb"
+		name="{=ce_star_orb}Four-Star Orb"
+		value="60000"
+		is_merchandise="false"
+		mesh="bd_sturgia_statue"
+		item_category="jewelry"
+		culture="Culture.empire"
+		weight="1"
+		Type="Goods">
+		<Flags
+			Civilian="true" />
+	</Item>
 </Items>

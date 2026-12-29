@@ -76,7 +76,7 @@ namespace CompanionsExpanded
         }
 
         // Follows the same two steps as the base game's own dismissal.
-        private static void DismissPartner(Hero hero)
+        internal static void DismissPartner(Hero hero)
         {
             Hero partner = CompanionLoadouts.FindPartnerInPlayerClan(hero);
             if (partner == null)

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where each quest takes place, for each map. "hideout" is a hideout on that map, "scene" is an optional battlefield. -->
+<QuestCamps>
+	<Camp quest="jack" map="rot" hideout="hideout_seaside_12" scene="ROT_pirate_hideout" />
+	<Camp quest="jack" map="war_sails" hideout="hideout_seaside_3" />
+	<Camp quest="jack" map="vanilla" hideout="hideout_seaside_12" />
+	<Camp quest="ashen_ghost" map="rot" hideout="wight_hideout_5" />
+	<Camp quest="bulma" map="rot" hideout="hideout_forest_80" />
+	<Camp quest="bulma" map="war_sails" hideout="hideout_forest_13" />
+	<Camp quest="bulma" map="vanilla" hideout="hideout_forest_14" />
+	<Town quest="elizabeth" map="rot" town="town_EN2" />
+	<Town quest="elizabeth" map="war_sails" town="town_V3" />
+	<Town quest="elizabeth" map="vanilla" town="town_V3" />
+	<Town quest="wexley" map="rot" town="town_V6" />
+	<Town quest="wexley" map="war_sails" town="town_EN1" />
+	<Town quest="wexley" map="vanilla" town="town_EN1" />
+</QuestCamps>
