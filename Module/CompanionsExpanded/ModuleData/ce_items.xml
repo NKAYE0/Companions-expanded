@@ -1539,13 +1539,91 @@
 		</ItemComponent>
 		<Flags />
 	</Item>
-	<!-- Bulma's orb, a trinket. It borrows a stock model for now. -->
+	<!-- The seven starred orbs Bulma is looking for. -->
 	<Item
-		id="ce_star_orb"
-		name="{=ce_star_orb}Four-Star Orb"
+		id="ce_star_orb_1"
+		name="{=ce_starred_orb_1}One-Starred Orb"
 		value="60000"
 		is_merchandise="false"
-		mesh="bd_sturgia_statue"
+		mesh="ce_star_orb_1"
+		item_category="jewelry"
+		culture="Culture.empire"
+		weight="1"
+		Type="Goods">
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_star_orb_2"
+		name="{=ce_starred_orb_2}Two-Starred Orb"
+		value="60000"
+		is_merchandise="false"
+		mesh="ce_star_orb_2"
+		item_category="jewelry"
+		culture="Culture.empire"
+		weight="1"
+		Type="Goods">
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_star_orb_3"
+		name="{=ce_starred_orb_3}Three-Starred Orb"
+		value="60000"
+		is_merchandise="false"
+		mesh="ce_star_orb_3"
+		item_category="jewelry"
+		culture="Culture.empire"
+		weight="1"
+		Type="Goods">
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_star_orb"
+		name="{=ce_starred_orb_4}Four-Starred Orb"
+		value="60000"
+		is_merchandise="false"
+		mesh="ce_star_orb_4"
+		item_category="jewelry"
+		culture="Culture.empire"
+		weight="1"
+		Type="Goods">
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_star_orb_5"
+		name="{=ce_starred_orb_5}Five-Starred Orb"
+		value="60000"
+		is_merchandise="false"
+		mesh="ce_star_orb_5"
+		item_category="jewelry"
+		culture="Culture.empire"
+		weight="1"
+		Type="Goods">
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_star_orb_6"
+		name="{=ce_starred_orb_6}Six-Starred Orb"
+		value="60000"
+		is_merchandise="false"
+		mesh="ce_star_orb_6"
+		item_category="jewelry"
+		culture="Culture.empire"
+		weight="1"
+		Type="Goods">
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_star_orb_7"
+		name="{=ce_starred_orb_7}Seven-Starred Orb"
+		value="60000"
+		is_merchandise="false"
+		mesh="ce_star_orb_7"
 		item_category="jewelry"
 		culture="Culture.empire"
 		weight="1"
