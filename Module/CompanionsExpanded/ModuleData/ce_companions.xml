@@ -1409,7 +1409,7 @@
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ridged_sabre_sword_t4" />
 				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
-				<equipment slot="Head" id="Item.ce_kenway_hood" />
+				<equipment slot="Head" id="Item.pilgrim_hood" />
 				<equipment slot="Body" id="Item.ce_kenway_coat" />
 				<equipment slot="Cape" id="Item.ce_kenway_shoulders" />
 				<equipment slot="Gloves" id="Item.ce_kenway_bracers" />
@@ -1417,7 +1417,7 @@
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.simple_sabre_sword_t2" />
-				<equipment slot="Head" id="Item.ce_kenway_hood" />
+				<equipment slot="Head" id="Item.pilgrim_hood" />
 				<equipment slot="Body" id="Item.ce_kenway_coat" />
 				<equipment slot="Cape" id="Item.ce_kenway_shoulders" />
 				<equipment slot="Gloves" id="Item.ce_kenway_bracers" />

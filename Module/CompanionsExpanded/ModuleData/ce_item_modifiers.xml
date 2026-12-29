@@ -3,7 +3,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_companion"
 		id="ce_well_used"
-		name="{=ce_well_used}Well-Used {ITEMNAME}"
+		name="{=ce_plain_name}{ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		price_factor="0.1" />
