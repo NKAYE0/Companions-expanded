@@ -1469,7 +1469,7 @@
 		</ItemComponent>
 		<Flags />
 	</Item>
-	<!-- The Ashen Ghost's old blades, for dual wielding with Realm of Thrones. They borrow the knife model for now. -->
+	<!-- The Ashen Ghost's old blades, for dual wielding with Realm of Thrones. -->
 	<Item
 		id="ce_chaos_blade_left"
 		name="{=ce_chaos_blade_left}Blade of Chaos (Left Hand)"
@@ -1477,15 +1477,12 @@
 		is_merchandise="false"
 		body_name="bo_knife_a"
 		recalculate_body="false"
-		mesh="ce_anne_knife"
-		holster_mesh="ce_anne_knife_sheath"
-		holster_mesh_with_weapon="ce_anne_knife_sheathed"
-		holster_position_shift="0,0,-0.1"
+		mesh="ce_chaos_blade"
 		culture="Culture.sturgia"
 		weight="1.5"
 		appearance="1"
 		Type="OneHandedWeapon"
-		item_holsters="ce_right_hip_off_hand">
+		item_holsters="ce_back_off_hand">
 		<ItemComponent>
 			<Weapon
 				weapon_class="OneHandedSword"
@@ -1516,15 +1513,12 @@
 		is_merchandise="false"
 		body_name="bo_knife_a"
 		recalculate_body="false"
-		mesh="ce_anne_knife"
-		holster_mesh="ce_anne_knife_sheath"
-		holster_mesh_with_weapon="ce_anne_knife_sheathed"
-		holster_position_shift="0,0,-0.1"
+		mesh="ce_chaos_blade"
 		culture="Culture.sturgia"
 		weight="1.5"
 		appearance="1"
 		Type="OneHandedWeapon"
-		item_holsters="sword_left_hip_3:sword_left_hip_2:sword_left_hip:sword_back">
+		item_holsters="sword_back">
 		<ItemComponent>
 			<Weapon
 				weapon_class="OneHandedSword"

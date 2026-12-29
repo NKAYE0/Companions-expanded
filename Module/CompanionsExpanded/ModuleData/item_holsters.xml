@@ -38,7 +38,7 @@
 			group_name="ce_back_left_blade"
 			holster_skeleton="holster_skeleton_back"
 			base_set="thorax_back_near_right"
-			holster_position="0.210, -0.200, 0.050"
+			holster_position="0.210, -0.205, 0.050"
 			holster_rotation_yaw_pitch_roll="6.070, -106.560, 5.980" />
 	</item_holsters>
 </base>
