@@ -92,7 +92,7 @@
 	<string id="ce_bio.ce_jack" text="{=ce_jack_bio}A schemer in loud calico who would like very much to be remembered. Jack Rackham wins with his wits, which is as well, because he leaves the sword work to Anne Bonny." />
 	<!-- Robin Hood -->
 	<string id="prebackstory.ce_robin" text="{=ce_robin_pre}Easy, friend. If that purse is as heavy as it looks, I could help you carry it." />
-	<string id="backstory_a.ce_robin" text="{=ce_robin_a}Robin Hood. The rich pay a toll in my woods, and the poor eat for a week. I keep my bow, my boots and a clear conscience." />
+	<string id="backstory_a.ce_robin" text="{=ce_robin_a}The rich pay a toll in my woods, and the poor eat for a week. I keep my bow, my boots and a clear conscience." />
 	<string id="backstory_b.ce_robin" text="" />
 	<string id="backstory_c.ce_robin" text="" />
 	<string id="response_1.ce_robin" text="{=ce_robin_r1}The poor could use a man like you, and so could I." />
@@ -102,7 +102,7 @@
 	<string id="ce_bio.ce_robin" text="{=ce_robin_bio}An outlaw who owns little beyond his bow. Robin Hood takes from those with too much, gives to those with nothing, and very rarely misses." />
 	<!-- Ragnar -->
 	<string id="prebackstory.ce_ragnar" text="{=ce_ragnar_pre}You look at me and you do not look away. Good. Most look away." />
-	<string id="backstory_a.ce_ragnar" text="{=ce_ragnar_a}Ragnar. My own people sent me out. Vikings! They said I was too violent!!!" />
+	<string id="backstory_a.ce_ragnar" text="{=ce_ragnar_a}My own people sent me out. Vikings! They said I was too violent!!!" />
 	<string id="backstory_b.ce_ragnar" text="" />
 	<string id="backstory_c.ce_ragnar" text="" />
 	<string id="response_1.ce_ragnar" text="{=ce_ragnar_r1}I need someone the enemy will fear." />
@@ -122,13 +122,13 @@
 	<string id="ce_bio.ce_joji" text="{=ce_joji_bio}A pirate from the far east who lets his katana do most of the talking." />
 	<!-- Gomli -->
 	<string id="prebackstory.ce_gomli" text="{=ce_gomli_pre}Aye, down here! Mind where you are looking, tall one." />
-	<string id="backstory_a.ce_gomli" text="{=ce_gomli_a}Gomli, a dwarf of the deep halls. My folk cut stone, forge steel and settle arguments, and one good axe does for all three." />
+	<string id="backstory_a.ce_gomli" text="{=ce_gomli_a}Gomli, a dwarf of the deep halls. My Grandfather was a legendary warrior, I now bear his armour and hopefully his legacy." />
 	<string id="backstory_b.ce_gomli" text="" />
 	<string id="backstory_c.ce_gomli" text="" />
 	<string id="response_1.ce_gomli" text="{=ce_gomli_r1}I would be proud to fight beside a dwarf." />
 	<string id="response_2.ce_gomli" text="{=ce_gomli_r2}Can you keep up on those legs?" />
 	<string id="ce_answer_1.ce_gomli" text="{=ce_gomli_d1}Then fill my mug, name my wage and show me the enemy!" />
-	<string id="backstory_d.ce_gomli" text="{=ce_gomli_d}I do not need to run. I need them to stand still. You will be counting my kills before you finish your own." />
+	<string id="backstory_d.ce_gomli" text="{=ce_gomli_d}We will see who can keep up when the battle tally's counted..." />
 	<string id="ce_bio.ce_gomli" text="{=ce_gomli_bio}A dwarven warrior with a great axe, a greater beard and no patience for anyone who mentions his height." />
 	<!-- Dexter -->
 	<string id="prebackstory.ce_dexter" text="{=ce_dexter_pre}Good evening. Do sit. I was only watching that man over there. He has a secret." />
@@ -152,7 +152,7 @@
 	<string id="ce_bio.ce_heahmund" text="{=ce_heahmund_bio}A bishop as devout as he is deadly. Heahmund prays before every battle and is first into it." />
 	<!-- Black Swordsman -->
 	<string id="prebackstory.ce_black_swordsman" text="{=ce_black_swordsman_pre}If you are here to stare at the sword, pay for my drink first." />
-	<string id="backstory_a.ce_black_swordsman" text="{=ce_black_swordsman_a}Names do not matter. They call me the Black Swordsman. I killed a dragon with this, in the far east. Believe it or do not." />
+	<string id="backstory_a.ce_black_swordsman" text="{=ce_black_swordsman_a}They call me the Black Swordsman. I killed a dragon with this, in the far east. Believe it or do not." />
 	<string id="backstory_b.ce_black_swordsman" text="" />
 	<string id="backstory_c.ce_black_swordsman" text="" />
 	<string id="response_1.ce_black_swordsman" text="{=ce_black_swordsman_r1}Then you will do very well against men." />
@@ -172,7 +172,7 @@
 	<string id="ce_bio.ce_kozharo" text="{=ce_kozharo_bio}An undefeated horselord turned sword for hire. Kozharo's braid is as long as the list of men who tried to cut it." />
 	<!-- Bulma -->
 	<string id="prebackstory.ce_bulma" text="{=ce_bulma_pre}Hands off! That took me three weeks to build, and you were about to lean on it." />
-	<string id="backstory_a.ce_bulma" text="{=ce_bulma_a}I am Bulma, the finest engineer you will ever meet. I once crossed half the world hunting seven lost jewels, with a compass I built myself. Dragons, bandits, idiots, nothing stopped me. So, what do you need built?" />
+	<string id="backstory_a.ce_bulma" text="{=ce_bulma_a}I'm the finest engineer you will ever meet. I once crossed half the world hunting seven lost jewels, with a compass I built myself. Dragons, bandits, idiots, nothing stopped me. So, what do you need built?" />
 	<string id="backstory_b.ce_bulma" text="" />
 	<string id="backstory_c.ce_bulma" text="" />
 	<string id="response_1.ce_bulma" text="{=ce_bulma_r1}Siege engines. Good ones." />
@@ -229,20 +229,20 @@
 	<string id="response_2.ce_hit" text="{=ce_hit_r2}And if someone paid you to kill me?" />
 	<string id="ce_answer_1.ce_hit" text="{=ce_hit_d1}A sensible choice. Pay in full, and tell me who stands in your way." />
 	<string id="backstory_d.ce_hit" text="{=ce_hit_d}Then we would not be speaking. I suggest you hire me first." />
-	<string id="ce_bio.ce_hit" text="{=ce_hit_bio}A legendary assassin whose name is spoken quietly, if at all. Hit is calm, exact and very expensive, and he has never needed a second attempt." />
+	<string id="ce_bio.ce_hit" text="{=ce_hit_bio}A legendary assassin whose name is spoken quietly, if at all. Hit is calm and exact. He has never needed a second attempt." />
 	<!-- Daryl Dixon -->
 	<string id="prebackstory.ce_daryl" text="{=ce_daryl_pre}You're loud. Heard you before you got through the door." />
-	<string id="backstory_a.ce_daryl" text="{=ce_daryl_a}Daryl Dixon. I hunt, I track, and I don't miss much with a crossbow. Had a brother. Been on my own since." />
+	<string id="backstory_a.ce_daryl" text="{=ce_daryl_a}I hunt, I track, and I don't miss much with a crossbow. Had a brother. Been on my own since." />
 	<string id="backstory_b.ce_daryl" text="" />
 	<string id="backstory_c.ce_daryl" text="" />
 	<string id="response_1.ce_daryl" text="{=ce_daryl_r1}Come with us. We look after our own." />
 	<string id="response_2.ce_daryl" text="{=ce_daryl_r2}Do you always talk this much?" />
 	<string id="ce_answer_1.ce_daryl" text="{=ce_daryl_d1}Yeah. Alright. I'll keep you fed. Just don't scare off the deer." />
 	<string id="backstory_d.ce_daryl" text="{=ce_daryl_d}Nope. This is me being friendly." />
-	<string id="ce_bio.ce_daryl" text="{=ce_daryl_bio}A hunter who trusts his crossbow more than most people. Daryl Dixon says little and grumbles often, but he does not leave friends behind." />
+	<string id="ce_bio.ce_daryl" text="{=ce_daryl_bio}A hunter who trusts his crossbow more than most people. Daryl says little and grumbles often, but he does not leave friends behind." />
 	<!-- Willim Thatcher -->
 	<string id="prebackstory.ce_willim" text="{=ce_willim_pre}Mind the horse outside, please. He is older than he looks, and he looks very old." />
-	<string id="backstory_a.ce_willim" text="{=ce_willim_a}Willim Thatcher, and my father mended roofs. They say only nobles may ride in the lists, so I borrowed some armour and a better name, and put a good few nobles in the dirt." />
+	<string id="backstory_a.ce_willim" text="{=ce_willim_a}They say only nobles may ride in the lists, so I borrowed some armour and a better name, and put a good few nobles in the dirt." />
 	<string id="backstory_b.ce_willim" text="" />
 	<string id="backstory_c.ce_willim" text="" />
 	<string id="response_1.ce_willim" text="{=ce_willim_r1}You can change your stars. Ride with me." />
@@ -252,12 +252,12 @@
 	<string id="ce_bio.ce_willim" text="{=ce_willim_bio}A thatcher's son who talked his way into the lists and won. Willim has poor armour, an old horse, and one of the finest lance arms in the land." />
 	<!-- Django -->
 	<string id="prebackstory.ce_django" text="{=ce_django_pre}You are staring. Man with your face on a bounty sheet does not usually stare." />
-	<string id="backstory_a.ce_django" text="{=ce_django_a}Django. I was a slave until I got my hands on the key. Now I hunt men with a price on their heads, and I will not lie to you, I enjoy the work." />
+	<string id="backstory_a.ce_django" text="{=ce_django_a}I was a slave until I got my hands on the key. Now I hunt men with a price on their heads, and I will not lie to you, I enjoy the work." />
 	<string id="backstory_b.ce_django" text="" />
 	<string id="backstory_c.ce_django" text="" />
 	<string id="response_1.ce_django" text="{=ce_django_r1}I have a fight coming, and the coin to pay for it." />
 	<string id="response_2.ce_django" text="{=ce_django_r2}What happened to the man who held your chains?" />
-	<string id="ce_answer_1.ce_django" text="{=ce_django_d1}Then we are in business. Half now, half when they are on the ground." />
+	<string id="ce_answer_1.ce_django" text="{=ce_django_d1}Then we are in business." />
 	<string id="backstory_d.ce_django" text="{=ce_django_d}I took his whip away from him. Then I took everything else. Now, are you hiring?" />
 	<string id="ce_bio.ce_django" text="{=ce_django_bio}An escaped slave who made himself a bounty hunter. Django is quick with a crossbow and slow to trust, and for the right payment he will stand in anybody's fight." />
 	<!-- Count Serenno -->
@@ -308,18 +308,18 @@
 	<string id="response_1.ce_vanor" text="{=ce_vanor_r1}There is silver on my road too. Come and earn some." />
 	<string id="response_2.ce_vanor" text="{=ce_vanor_r2}Why should I trust you?" />
 	<string id="ce_answer_1.ce_vanor" text="{=ce_vanor_d1}Now you're speaking my language. Just don't ask me to march in a straight line." />
-	<string id="backstory_d.ce_vanor" text="{=ce_vanor_d}You shouldn't. Pay me fairly and keep me out of parades, and I'll surprise us both." />
+	<string id="backstory_d.ce_vanor" text="{=ce_vanor_d}You shouldn't. But, pay me fairly and I'm sure things will work out." />
 	<string id="ce_bio.ce_vanor" text="{=ce_vanor_bio}A deckhand turned raider, put ashore by his own captain over a prize neither would share. James Vanor drinks, gambles and lies with great charm, and finds his courage when there is something worth fighting for." />
 	<!-- Garrick Holt -->
-	<string id="prebackstory.ce_garrick" text="{=ce_garrick_pre}If this is about the money I owe, he left an hour ago." />
-	<string id="backstory_a.ce_garrick" text="{=ce_garrick_a}Garrick Holt. Twenty years of other men's wars. I have served good captains and bad ones, and left a few of each when the pay stopped. Better men than me are buried in all those places." />
+	<string id="prebackstory.ce_garrick" text="{=ce_garrick_pre}Twenty years of other men's wars... I served good captains an bad ones too. Left a few of each when the pay stopped. Better men than me are buried in all those places." />
+	<string id="backstory_a.ce_garrick" text="" />
 	<string id="backstory_b.ce_garrick" text="" />
 	<string id="backstory_c.ce_garrick" text="" />
 	<string id="response_1.ce_garrick" text="{=ce_garrick_r1}I pay on time, every time." />
 	<string id="response_2.ce_garrick" text="{=ce_garrick_r2}You don't make yourself sound like much of a soldier." />
 	<string id="ce_answer_1.ce_garrick" text="{=ce_garrick_d1}Then you're already the best captain I've had. I'll moan about the food, the rain and the walking. Take no notice." />
 	<string id="backstory_d.ce_garrick" text="{=ce_garrick_d}I'm not. I'm just still here. There's a trick to that, and it'll cost you to learn it." />
-	<string id="ce_bio.ce_garrick" text="{=ce_garrick_bio}An ageing sellsword who has fought for half the banners in the land and deserted several of them. Garrick Holt is no hero, but he has outlived a good many, and he can tell you exactly how." />
+	<string id="ce_bio.ce_garrick" text="{=ce_garrick_bio}An ageing sellsword who has fought for half the banners in the land and deserted several of them. Garrick Holt is no hero, but he has outlived a good many." />
 	<!-- Edric Wexley -->
 	<string id="prebackstory.ce_wexley" text="{=ce_wexley_pre}Oh! Forgive me. People who walk up to me lately have mostly been unpleasant. I have kept a tally." />
 	<string id="backstory_a.ce_wexley" text="{=ce_wexley_a}Edric Wexley. I was raised in a monastery, among books. History, medicine, the natural sciences. Then my benefactor chose the wrong side of a quarrel, and I left by a window. I had read a great deal about travelling. It was not accurate." />
@@ -328,11 +328,11 @@
 	<string id="response_1.ce_wexley" text="{=ce_wexley_r1}My people need a healer. Come with us." />
 	<string id="response_2.ce_wexley" text="{=ce_wexley_r2}Have you ever been in a fight?" />
 	<string id="ce_answer_1.ce_wexley" text="{=ce_wexley_d1}A healer? Yes. Yes, I can do that. Point me at the wounded and please, not at the enemy." />
-	<string id="backstory_d.ce_wexley" text="{=ce_wexley_d}I have read eleven accounts of them. I should be excellent, in theory. In practice I would much rather mend your people afterwards." />
+	<string id="backstory_d.ce_wexley" text="{=ce_wexley_d}I have read many accounts of them. I should be excellent, in theory. In practice I would much rather mend your people afterwards." />
 	<string id="ce_bio.ce_wexley" text="{=ce_wexley_bio}A scholar who fled his monastery with more learning than sense. Edric Wexley will explain anything to anyone, and is frightened of nearly everything except a wounded friend who needs him." />
 	<!-- Takeshi Arakawa -->
 	<string id="prebackstory.ce_takeshi" text="{=ce_takeshi_pre}You may sit. I am not waiting for anyone." />
-	<string id="backstory_a.ce_takeshi" text="{=ce_takeshi_a}I am Takeshi Arakawa. I served a lord in the east until he gave me an order no honourable man could follow. I refused, and he took my home and my name from me. I have walked west ever since." />
+	<string id="backstory_a.ce_takeshi" text="{=ce_takeshi_a}I am Takeshi Arakawa. I served a lord in the far east until he gave me an order no honourable man could follow. I refused, and he took my home and my name from me. I have walked west ever since." />
 	<string id="backstory_b.ce_takeshi" text="" />
 	<string id="backstory_c.ce_takeshi" text="" />
 	<string id="response_1.ce_takeshi" text="{=ce_takeshi_r1}I would never ask that of you. Will you serve with me?" />
@@ -349,7 +349,7 @@
 	<string id="response_2.ce_elizabeth" text="{=ce_elizabeth_r2}Do you know what life on the road is like?" />
 	<string id="ce_answer_1.ce_elizabeth" text="{=ce_elizabeth_d1}Then I choose to. I know which lords hate each other and why, which I am told is worth something." />
 	<string id="backstory_d.ce_elizabeth" text="{=ce_elizabeth_d}I have slept in a barn. Twice! I shall learn the rest, and I will thank you not to tell me I can't." />
-	<string id="ce_bio.ce_elizabeth" text="{=ce_elizabeth_bio}A young noblewoman who fled a marriage she never agreed to. Lady Elizabeth rides well, understands the quarrels of great houses, and has not yet worked out what things cost. Telling her no is the surest way to see it done." />
+	<string id="ce_bio.ce_elizabeth" text="{=ce_elizabeth_bio}A young noblewoman who fled a marriage she never agreed to. Lady Elizabeth rides well, understands the quarrels of great houses, and has not yet worked out what things cost." />
 	<!-- Bastian Crowe -->
 	<string id="prebackstory.ce_bastian" text="{=ce_bastian_pre}My friend! You have the look of someone about to make a very good decision." />
 	<string id="backstory_a.ce_bastian" text="{=ce_bastian_a}Bastian Crowe, merchant. I once owned three warehouses. Then I bought a shipload of spice that turned out to be mostly sawdust, with other people's money. They would like it back, so I travel." />

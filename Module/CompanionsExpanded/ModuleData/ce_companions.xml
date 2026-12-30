@@ -463,19 +463,17 @@
 			<BodyPropertiesMax version="4" age="24" weight="0" build="0.4059" key="0005C808C0FC1342A8679925B7E5E6739CB59475A4836B8D927D0AC9894664400176001407000000000000000000000000000000000000000000000034E480C2" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="1" />
-			<Trait id="Valor" value="1" />
 			<Trait id="Generosity" value="2" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="120" />
-			<skill id="Bow" value="300" />
-			<skill id="Athletics" value="210" />
-			<skill id="Scouting" value="190" />
-			<skill id="Tactics" value="100" />
+			<skill id="OneHanded" value="80" />
+			<skill id="Bow" value="270" />
+			<skill id="Athletics" value="140" />
+			<skill id="Scouting" value="140" />
+			<skill id="Tactics" value="70" />
 			<skill id="Roguery" value="220" />
 			<skill id="Charm" value="150" />
-			<skill id="Leadership" value="110" />
+			<skill id="Leadership" value="70" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -518,19 +516,18 @@
 		</Traits>
 		<skills>
 			<skill id="OneHanded" value="160" />
-			<skill id="TwoHanded" value="270" />
-			<skill id="Throwing" value="130" />
-			<skill id="Athletics" value="240" />
+			<skill id="TwoHanded" value="240" />
+			<skill id="Athletics" value="250" />
 			<skill id="Scouting" value="80" />
 			<skill id="Roguery" value="130" />
-			<skill id="Leadership" value="60" />
 			<skill id="Mariner" value="120" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_ragnar_axe" />
-				<equipment slot="Item1" id="Item.northern_throwing_axe_1_t1" />
-				<equipment slot="Body" id="Item.battanian_savage_armor" />
+				<equipment slot="Item1" id="Item.viking_round_shield" />
+				<equipment slot="Body" id="Item.fur_armor" />
+				<equipment slot="Cape" id="Item.battania_cloak_furr" />
 				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
 				<equipment slot="Leg" id="Item.battania_fur_boots" />
 			</EquipmentRoster>
@@ -556,20 +553,18 @@
 			<BodyPropertiesMax version="4" age="26" weight="0.3" build="0.5" key="000AEC0F00A01003AB0C3D7F00DD3962316776976BBC24B5888A4EC4C38B223C0177401407000000000000000000000000000000000000000000000074FC7002" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="1" />
 			<Trait id="Valor" value="1" />
-			<Trait id="Calculating" value="1" />
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="280" />
+			<skill id="OneHanded" value="220" />
 			<skill id="TwoHanded" value="150" />
-			<skill id="Athletics" value="230" />
+			<skill id="Athletics" value="200" />
 			<skill id="Scouting" value="90" />
 			<skill id="Tactics" value="90" />
 			<skill id="Roguery" value="130" />
-			<skill id="Mariner" value="180" />
-			<skill id="Boatswain" value="120" />
+			<skill id="Mariner" value="250" />
+			<skill id="Boatswain" value="180" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -579,7 +574,6 @@
 				<equipment slot="Leg" id="Item.woven_leather_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.khuzait_sword_2_t3" />
 				<equipment slot="Body" id="Item.steppe_robe" />
 				<equipment slot="Leg" id="Item.woven_leather_boots" />
 			</EquipmentRoster>
@@ -606,13 +600,12 @@
 			<Trait id="Generosity" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="200" />
-			<skill id="TwoHanded" value="290" />
-			<skill id="Throwing" value="160" />
-			<skill id="Athletics" value="170" />
-			<skill id="Crafting" value="220" />
+			<skill id="OneHanded" value="250" />
+			<skill id="TwoHanded" value="270" />
+			<skill id="Athletics" value="240" />
+			<skill id="Crafting" value="270" />
+			<skill id="Scouting" value="80" />
 			<skill id="Charm" value="60" />
-			<skill id="Leadership" value="90" />
 			<skill id="Engineering" value="120" />
 		</skills>
 		<Equipments>
@@ -652,20 +645,18 @@
 			<Trait id="Calculating" value="2" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="260" />
-			<skill id="Throwing" value="250" />
+			<skill id="OneHanded" value="200" />
+			<skill id="Throwing" value="200" />
 			<skill id="Athletics" value="220" />
 			<skill id="Scouting" value="180" />
 			<skill id="Tactics" value="120" />
-			<skill id="Roguery" value="310" />
+			<skill id="Roguery" value="260" />
 			<skill id="Charm" value="100" />
 			<skill id="Medicine" value="150" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.seax" />
-				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
-				<equipment slot="Item2" id="Item.leafblade_throwing_knife" />
+				<equipment slot="Item0" id="Item.gladius_b" />
 				<equipment slot="Body" id="Item.footmans_tunic" />
 				<equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
 				<equipment slot="Leg" id="Item.folded_town_boots" />
@@ -695,11 +686,9 @@
 		<Traits>
 			<Trait id="Honor" value="2" />
 			<Trait id="Valor" value="2" />
-			<Trait id="Mercy" value="-1" />
 		</Traits>
 		<skills>
 			<skill id="OneHanded" value="280" />
-			<skill id="Polearm" value="120" />
 			<skill id="Riding" value="170" />
 			<skill id="Athletics" value="180" />
 			<skill id="Tactics" value="180" />
@@ -741,9 +730,8 @@
 			<Trait id="Generosity" value="-1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="160" />
+			<skill id="OneHanded" value="120" />
 			<skill id="TwoHanded" value="300" />
-			<skill id="Crossbow" value="130" />
 			<skill id="Throwing" value="120" />
 			<skill id="Riding" value="80" />
 			<skill id="Athletics" value="270" />
@@ -786,15 +774,12 @@
 			<Trait id="Generosity" value="-2" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="300" />
-			<skill id="Polearm" value="120" />
-			<skill id="Bow" value="170" />
+			<skill id="OneHanded" value="270" />
+			<skill id="Bow" value="120" />
 			<skill id="Riding" value="300" />
-			<skill id="Athletics" value="180" />
+			<skill id="Athletics" value="130" />
 			<skill id="Scouting" value="180" />
-			<skill id="Tactics" value="40" />
 			<skill id="Roguery" value="50" />
-			<skill id="Leadership" value="20" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -837,25 +822,20 @@
 			<skill id="OneHanded" value="40" />
 			<skill id="Crafting" value="240" />
 			<skill id="Tactics" value="60" />
-			<skill id="Charm" value="150" />
+			<skill id="Charm" value="170" />
 			<skill id="Trade" value="90" />
 			<skill id="Steward" value="150" />
 			<skill id="Medicine" value="60" />
-			<skill id="Engineering" value="320" />
+			<skill id="Engineering" value="280" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.crossbow_c" />
-				<equipment slot="Item1" id="Item.bolt_b" />
-				<equipment slot="Item2" id="Item.gladius_b" />
 				<equipment slot="Body" id="Item.northern_leather_vest" />
-				<equipment slot="Cape" id="Item.green_hood" />
-				<equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
 				<equipment slot="Leg" id="Item.fine_town_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Body" id="Item.leather_apron" />
-				<equipment slot="Cape" id="Item.green_hood" />
+				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Gloves" id="Item.buttoned_leather_bracers" />
 				<equipment slot="Leg" id="Item.fine_town_boots" />
 			</EquipmentRoster>
@@ -888,8 +868,8 @@
 			<skill id="Athletics" value="220" />
 			<skill id="Scouting" value="180" />
 			<skill id="Tactics" value="140" />
-			<skill id="Roguery" value="60" />
-			<skill id="Leadership" value="80" />
+			<skill id="Roguery" value="50" />
+			<skill id="Leadership" value="40" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -901,7 +881,6 @@
 				<equipment slot="Leg" id="Item.eastern_leather_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
 				<equipment slot="Body" id="Item.steppe_robe" />
 				<equipment slot="Leg" id="Item.eastern_leather_boots" />
 			</EquipmentRoster>
@@ -925,23 +904,21 @@
 		<Traits>
 			<Trait id="Honor" value="1" />
 			<Trait id="Valor" value="2" />
-			<Trait id="Generosity" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="250" />
-			<skill id="TwoHanded" value="170" />
-			<skill id="Polearm" value="180" />
+			<skill id="OneHanded" value="160" />
+			<skill id="TwoHanded" value="160" />
+			<skill id="Polearm" value="160" />
 			<skill id="Riding" value="80" />
-			<skill id="Athletics" value="170" />
-			<skill id="Scouting" value="100" />
-			<skill id="Tactics" value="200" />
-			<skill id="Leadership" value="190" />
+			<skill id="Athletics" value="130" />
+			<skill id="Scouting" value="140" />
+			<skill id="Tactics" value="220" />
+			<skill id="Leadership" value="150" />
 			<skill id="Medicine" value="80" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.vlandia_sword_2_t3" />
-				<equipment slot="Item1" id="Item.worn_kite_shield" />
 				<equipment slot="Body" id="Item.buckled_wildsman_armor" />
 				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
 				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
@@ -974,22 +951,20 @@
 			<Trait id="Calculating" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="310" />
-			<skill id="TwoHanded" value="190" />
-			<skill id="Athletics" value="270" />
-			<skill id="Scouting" value="150" />
-			<skill id="Tactics" value="90" />
-			<skill id="Roguery" value="140" />
+			<skill id="OneHanded" value="250" />
+			<skill id="TwoHanded" value="170" />
+			<skill id="Athletics" value="240" />
+			<skill id="Scouting" value="200" />
+			<skill id="Tactics" value="50" />
+			<skill id="Roguery" value="70" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_afrar_tachi" />
 				<equipment slot="Body" id="Item.short_padded_robe" />
-				<equipment slot="Gloves" id="Item.eastern_wrapped_armguards" />
 				<equipment slot="Leg" id="Item.wrapped_shoes" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.khuzait_sword_3_t3" />
 				<equipment slot="Body" id="Item.short_padded_robe" />
 				<equipment slot="Leg" id="Item.wrapped_shoes" />
 			</EquipmentRoster>
@@ -1016,16 +991,16 @@
 			<Trait id="Generosity" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="230" />
+			<skill id="OneHanded" value="200" />
 			<skill id="TwoHanded" value="100" />
 			<skill id="Polearm" value="90" />
 			<skill id="Riding" value="100" />
 			<skill id="Athletics" value="190" />
 			<skill id="Scouting" value="120" />
-			<skill id="Tactics" value="100" />
+			<skill id="Tactics" value="80" />
 			<skill id="Roguery" value="130" />
 			<skill id="Charm" value="220" />
-			<skill id="Leadership" value="90" />
+			<skill id="Leadership" value="60" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -1063,17 +1038,19 @@
 			<Trait id="Calculating" value="2" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="320" />
-			<skill id="Throwing" value="240" />
-			<skill id="Athletics" value="300" />
-			<skill id="Scouting" value="200" />
-			<skill id="Tactics" value="150" />
-			<skill id="Roguery" value="330" />
+			<skill id="OneHanded" value="200" />
+			<skill id="Throwing" value="260" />
+			<skill id="Athletics" value="200" />
+			<skill id="Scouting" value="40" />
+			<skill id="Tactics" value="140" />
+			<skill id="Roguery" value="100" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.celtic_dagger" />
 				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
+				<equipment slot="Item2" id="Item.leafblade_throwing_knife" />
+				<equipment slot="Item3" id="Item.leafblade_throwing_knife" />
 				<equipment slot="Body" id="Item.assassin_armor" />
 				<equipment slot="Cape" id="Item.assassin_shoulder" />
 				<equipment slot="Gloves" id="Item.woven_leather_bracers" />
@@ -1102,19 +1079,17 @@
 			<BodyPropertiesMax version="4" age="39" weight="0.1127" build="0.696" key="0005D80AC00015C48977648E45C2853435B484629511020BC875164887ACD835039A203709000000000000000000000000000000000000000000000023247005" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="1" />
 			<Trait id="Valor" value="1" />
-			<Trait id="Generosity" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="140" />
-			<skill id="Crossbow" value="300" />
+			<skill id="OneHanded" value="90" />
+			<skill id="Crossbow" value="260" />
 			<skill id="Throwing" value="90" />
-			<skill id="Riding" value="110" />
-			<skill id="Athletics" value="220" />
-			<skill id="Scouting" value="280" />
-			<skill id="Tactics" value="70" />
-			<skill id="Roguery" value="150" />
+			<skill id="Riding" value="70" />
+			<skill id="Athletics" value="180" />
+			<skill id="Scouting" value="230" />
+			<skill id="Tactics" value="40" />
+			<skill id="Roguery" value="100" />
 			<skill id="Medicine" value="60" />
 		</skills>
 		<Equipments>
@@ -1122,9 +1097,8 @@
 				<equipment slot="Item0" id="Item.ce_daryl_crossbow" />
 				<equipment slot="Item1" id="Item.bolt_b" />
 				<equipment slot="Item2" id="Item.bolt_b" />
-				<equipment slot="Item3" id="Item.celtic_dagger" />
-				<equipment slot="Body" id="Item.woven_leather_vest" />
-				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
+				<equipment slot="Item3" id="Item.gladius_b" />
+				<equipment slot="Body" id="Item.padded_cloth_with_strips" />
 				<equipment slot="Leg" id="Item.rough_tied_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
@@ -1151,17 +1125,17 @@
 		</face>
 		<Traits>
 			<Trait id="Honor" value="1" />
-			<Trait id="Valor" value="2" />
+			<Trait id="Valor" value="1" />
 			<Trait id="Mercy" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="150" />
-			<skill id="TwoHanded" value="80" />
-			<skill id="Polearm" value="300" />
-			<skill id="Riding" value="240" />
-			<skill id="Athletics" value="150" />
+			<skill id="OneHanded" value="50" />
+			<skill id="TwoHanded" value="30" />
+			<skill id="Polearm" value="250" />
+			<skill id="Riding" value="200" />
+			<skill id="Athletics" value="140" />
 			<skill id="Tactics" value="50" />
-			<skill id="Charm" value="140" />
+			<skill id="Charm" value="160" />
 			<skill id="Leadership" value="70" />
 		</skills>
 		<Equipments>
@@ -1169,7 +1143,6 @@
 				<equipment slot="Item0" id="Item.vlandia_lance_3_t5" />
 				<equipment slot="Item1" id="Item.old_horsemans_kite_shield" />
 				<equipment slot="Item2" id="Item.vlandia_sword_1_t2" />
-				<equipment slot="Head" id="Item.leather_studdedhelm" />
 				<equipment slot="Body" id="Item.leather_and_iron_plate_armor" />
 				<equipment slot="Gloves" id="Item.padded_vambrace" />
 				<equipment slot="Leg" id="Item.strapped_leather_boots" />
@@ -1199,33 +1172,26 @@
 			<BodyPropertiesMax version="4" age="24" weight="0.0972" build="0.1867" key="0031D40FC000129CAA7776B6AB99CBE6A6218B6874824635EADBC76C825267F601A310140A00000000000000000000000000000000000000000000000B540002" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="1" />
-			<Trait id="Valor" value="2" />
-			<Trait id="Mercy" value="-1" />
-			<Trait id="Generosity" value="-1" />
+			<Trait id="Mercy" value="-2" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="180" />
-			<skill id="Crossbow" value="310" />
+			<skill id="OneHanded" value="60" />
+			<skill id="Crossbow" value="200" />
 			<skill id="Throwing" value="120" />
-			<skill id="Riding" value="190" />
+			<skill id="Riding" value="170" />
 			<skill id="Athletics" value="170" />
-			<skill id="Scouting" value="180" />
-			<skill id="Tactics" value="70" />
-			<skill id="Roguery" value="130" />
+			<skill id="Scouting" value="160" />
+			<skill id="Roguery" value="110" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.crossbow_e" />
 				<equipment slot="Item1" id="Item.bolt_d" />
 				<equipment slot="Item2" id="Item.bolt_d" />
-				<equipment slot="Item3" id="Item.short_sword_t3" />
 				<equipment slot="Body" id="Item.studded_leather_coat" />
-				<equipment slot="Gloves" id="Item.leather_gloves" />
 				<equipment slot="Leg" id="Item.eastern_leather_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.short_sword_t3" />
 				<equipment slot="Body" id="Item.leather_coat_over_cloth" />
 				<equipment slot="Leg" id="Item.eastern_leather_boots" />
 			</EquipmentRoster>
@@ -1247,18 +1213,19 @@
 			<BodyPropertiesMax version="4" age="72" weight="0.1929" build="0.1188" key="000A5000000013441F7304AEB347E72316E486629511623BD001002962E3A00207D2307C0D00000000000000000000000000000000000000000000004DAC3002" />
 		</face>
 		<Traits>
-			<Trait id="Valor" value="1" />
-			<Trait id="Mercy" value="-1" />
-			<Trait id="Calculating" value="2" />
+			<Trait id="Honor" value="1" />
+			<Trait id="Valor" value="2" />
+			<Trait id="Mercy" value="-2" />
+			<Trait id="Calculating" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="330" />
-			<skill id="Riding" value="110" />
-			<skill id="Athletics" value="150" />
-			<skill id="Tactics" value="250" />
+			<skill id="OneHanded" value="310" />
+			<skill id="Riding" value="100" />
+			<skill id="Athletics" value="120" />
+			<skill id="Tactics" value="200" />
 			<skill id="Roguery" value="120" />
-			<skill id="Charm" value="210" />
-			<skill id="Leadership" value="200" />
+			<skill id="Charm" value="160" />
+			<skill id="Leadership" value="120" />
 			<skill id="Steward" value="80" />
 		</skills>
 		<Equipments>
@@ -1266,7 +1233,6 @@
 				<equipment slot="Item0" id="Item.ce_serenno_blade" />
 				<equipment slot="Body" id="Item.ce_serenno_tunic" />
 				<equipment slot="Cape" id="Item.ce_serenno_cloak" />
-				<equipment slot="Gloves" id="Item.leather_gloves" />
 				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
@@ -1296,15 +1262,15 @@
 			<Trait id="Honor" value="1" />
 			<Trait id="Valor" value="2" />
 			<Trait id="Mercy" value="-1" />
-			<Trait id="Calculating" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="330" />
-			<skill id="TwoHanded" value="260" />
-			<skill id="Throwing" value="240" />
+			<skill id="OneHanded" value="300" />
+			<skill id="TwoHanded" value="250" />
+			<skill id="Throwing" value="150" />
 			<skill id="Athletics" value="300" />
 			<skill id="Scouting" value="120" />
 			<skill id="Tactics" value="130" />
+			<skill id="Medicine" value="50" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
@@ -1324,7 +1290,7 @@
 		id="ce_asirpa"
 		name="{=ce_name_asirpa}Asirpa"
 		voice="earnest"
-		age="20"
+		age="18"
 		level="22"
 		default_group="Ranged"
 		is_template="false"
@@ -1333,30 +1299,29 @@
 		culture="Culture.sturgia"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="20" weight="0.0077" build="0" key="0000000FC0580018DEA9D66A5AA67B5CD95DB78898A0F64799CA48859B6E3774000000030000000000000000000000000000000000000000000000007E0010C2" />
-			<BodyPropertiesMax version="4" age="20" weight="0.0077" build="0" key="0000000FC0580018DEA9D66A5AA67B5CD95DB78898A0F64799CA48859B6E3774000000030000000000000000000000000000000000000000000000007E0010C2" />
+			<BodyProperties version="4" age="18" weight="0.0077" build="0" key="0000000FC0580018DEA9D66A5AA67B5CD95DB78898A0F64799CA48859B6E3774000000030000000000000000000000000000000000000000000000007E0010C2" />
+			<BodyPropertiesMax version="4" age="18" weight="0.0077" build="0" key="0000000FC0580018DEA9D66A5AA67B5CD95DB78898A0F64799CA48859B6E3774000000030000000000000000000000000000000000000000000000007E0010C2" />
 		</face>
 		<Traits>
 			<Trait id="Honor" value="2" />
-			<Trait id="Valor" value="1" />
 			<Trait id="Mercy" value="1" />
 			<Trait id="Generosity" value="1" />
 		</Traits>
 		<skills>
 			<skill id="OneHanded" value="90" />
-			<skill id="Bow" value="300" />
-			<skill id="Athletics" value="220" />
-			<skill id="Scouting" value="310" />
+			<skill id="Bow" value="250" />
+			<skill id="Athletics" value="180" />
+			<skill id="Scouting" value="280" />
 			<skill id="Tactics" value="90" />
-			<skill id="Roguery" value="60" />
-			<skill id="Medicine" value="150" />
+			<skill id="Roguery" value="30" />
+			<skill id="Medicine" value="130" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.woodland_yew_bow" />
 				<equipment slot="Item1" id="Item.barbed_arrows" />
 				<equipment slot="Item2" id="Item.barbed_arrows" />
-				<equipment slot="Item3" id="Item.seax" />
+				<equipment slot="Item3" id="Item.gladius_b" />
 				<equipment slot="Body" id="Item.khuzait_dress_b" />
 				<equipment slot="Cape" id="Item.wolf_shoulder" />
 				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
@@ -1392,7 +1357,7 @@
 			<Trait id="NavalSoldier" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="290" />
+			<skill id="OneHanded" value="250" />
 			<skill id="Throwing" value="150" />
 			<skill id="Athletics" value="240" />
 			<skill id="Scouting" value="120" />
@@ -1403,12 +1368,11 @@
 			<skill id="Trade" value="150" />
 			<skill id="Mariner" value="250" />
 			<skill id="Boatswain" value="180" />
-			<skill id="Shipmaster" value="200" />
+			<skill id="Shipmaster" value="120" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ridged_sabre_sword_t4" />
-				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
 				<equipment slot="Head" id="Item.pilgrim_hood" />
 				<equipment slot="Body" id="Item.ce_kenway_coat" />
 				<equipment slot="Cape" id="Item.ce_kenway_shoulders" />
@@ -1443,11 +1407,10 @@
 		<Traits>
 			<Trait id="Honor" value="-2" />
 			<Trait id="Valor" value="1" />
-			<Trait id="Generosity" value="-1" />
-			<Trait id="Calculating" value="1" />
+			<Trait id="Generosity" value="-2" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="130" />
+			<skill id="OneHanded" value="150" />
 			<skill id="Throwing" value="110" />
 			<skill id="Athletics" value="130" />
 			<skill id="Scouting" value="60" />
@@ -1460,7 +1423,6 @@
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.simple_sabre_sword_t2" />
-				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
 				<equipment slot="Body" id="Item.leather_tunic" />
 				<equipment slot="Cape" id="Item.scarf" />
 				<equipment slot="Gloves" id="Item.leather_gloves" />
@@ -1500,7 +1462,7 @@
 			<skill id="Polearm" value="140" />
 			<skill id="Crossbow" value="60" />
 			<skill id="Riding" value="50" />
-			<skill id="Athletics" value="140" />
+			<skill id="Athletics" value="160" />
 			<skill id="Scouting" value="70" />
 			<skill id="Tactics" value="120" />
 			<skill id="Roguery" value="70" />
@@ -1516,7 +1478,7 @@
 				<equipment slot="Body" id="Item.padded_coat" />
 				<equipment slot="Cape" id="Item.padded_leather_shoulders" />
 				<equipment slot="Gloves" id="Item.padded_mitten" />
-				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+				<equipment slot="Leg" id="Item.sturgia_boots_c" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
@@ -1541,13 +1503,11 @@
 			<BodyPropertiesMax version="4" age="27" weight="0.2" build="0.2" key="0005BC01408820082A45DDBBA93A45C4566AA67BB588B6595893BC8BAE488B770000000000000000000000000000000000000000000000000000000038740082" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="1" />
 			<Trait id="Valor" value="-2" />
 			<Trait id="Mercy" value="2" />
 			<Trait id="Calculating" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="20" />
 			<skill id="Riding" value="30" />
 			<skill id="Athletics" value="40" />
 			<skill id="Scouting" value="20" />
@@ -1560,13 +1520,11 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.gladius_b" />
 				<equipment slot="Body" id="Item.monk_robe" />
 				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Leg" id="Item.strapped_leather_boots" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
-				<equipment slot="Item0" id="Item.gladius_b" />
 				<equipment slot="Body" id="Item.monk_robe" />
 				<equipment slot="Cape" id="Item.wrapped_scarf" />
 				<equipment slot="Leg" id="Item.strapped_leather_boots" />
@@ -1609,8 +1567,7 @@
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_old_katana" />
 				<equipment slot="Body" id="Item.long_padded_robe" />
-				<equipment slot="Gloves" id="Item.eastern_wrapped_armguards" />
-				<equipment slot="Leg" id="Item.woven_leather_boots" />
+				<equipment slot="Leg" id="Item.sturgia_boots_c" />
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.ce_old_katana" />
@@ -1636,29 +1593,23 @@
 			<BodyPropertiesMax version="4" age="21" weight="0.25" build="0.25" key="000AAC0B80CC000EA57ADCB2AC5595949387B5763D982851349A362883A7789A00000000000000000000000000000000000000000000000000000000473C1083" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="1" />
-			<Trait id="Valor" value="1" />
 			<Trait id="Mercy" value="1" />
-			<Trait id="Generosity" value="1" />
+			<Trait id="Calculating" value="1" />
 		</Traits>
 		<skills>
-			<skill id="OneHanded" value="30" />
-			<skill id="Bow" value="50" />
 			<skill id="Riding" value="170" />
 			<skill id="Athletics" value="40" />
-			<skill id="Scouting" value="60" />
-			<skill id="Tactics" value="70" />
+			<skill id="Scouting" value="20" />
+			<skill id="Tactics" value="60" />
 			<skill id="Charm" value="170" />
-			<skill id="Leadership" value="110" />
-			<skill id="Trade" value="50" />
+			<skill id="Leadership" value="50" />
+			<skill id="Trade" value="70" />
 			<skill id="Steward" value="150" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.pugio" />
-				<equipment slot="Body" id="Item.vlandian_corset_dress" />
-				<equipment slot="Cape" id="Item.hood" />
-				<equipment slot="Gloves" id="Item.leather_gloves" />
+				<equipment slot="Body" id="Item.laced_dress" />
 				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
 				<equipment slot="Horse" id="Item.t2_vlandia_horse" />
 				<equipment slot="HorseHarness" id="Item.light_harness" />
@@ -1685,10 +1636,10 @@
 			<BodyPropertiesMax version="4" age="39" weight="0.65" build="0.4" key="001CA40980001344A982443A39718ED53DA28416A353712599A86A478E1846570000000000000000000000000000000000000000000000000000000008C040C4" />
 		</face>
 		<Traits>
-			<Trait id="Honor" value="-1" />
-			<Trait id="Valor" value="-1" />
-			<Trait id="Generosity" value="1" />
-			<Trait id="Calculating" value="1" />
+			<Trait id="Honor" value="-2" />
+			<Trait id="Valor" value="-2" />
+			<Trait id="Generosity" value="-1" />
+			<Trait id="Calculating" value="2" />
 		</Traits>
 		<skills>
 			<skill id="OneHanded" value="50" />
