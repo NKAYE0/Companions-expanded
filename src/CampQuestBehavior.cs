@@ -16,6 +16,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
+using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
 {
@@ -40,6 +41,7 @@ namespace CompanionsExpanded
             CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
             CampaignEvents.TickEvent.AddNonSerializedListener(this, OnTick);
             CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTick);
+            CampaignEvents.MapEventEnded.AddNonSerializedListener(this, OnBattleEnded);
             CampaignEvents.OnHideoutBattleCompletedEvent.AddNonSerializedListener(this, OnHideoutBattleCompleted);
         }
 
@@ -85,7 +87,7 @@ namespace CompanionsExpanded
                 {
                     CampQuest quest = hunt.Quest;
                     if (quest == null)
-                        KeepCampEmpty(hunt);
+                        KeepCampEmpty(hunt, _done.Contains(hunt.Key) ? null : hunt.Camp);
                     else if (!quest.IsSettled)
                         WatchQuest(hunt, quest);
                 }
@@ -96,10 +98,9 @@ namespace CompanionsExpanded
             }
         }
 
-        // Before the quest the camp stays empty and out of sight.
-        private void KeepCampEmpty(CampHunt hunt)
+        // The camp stays empty and out of sight until it is found.
+        private static void KeepCampEmpty(CampHunt hunt, Settlement camp)
         {
-            Settlement camp = _done.Contains(hunt.Key) ? null : QuestCamps.Find(hunt);
             if (camp == null || camp == Settlement.CurrentSettlement || camp.Party.MapEvent != null || IsUsedByAnotherQuest(camp))
                 return;
             hunt.Crew.SendAwayOthers(camp);
@@ -116,6 +117,10 @@ namespace CompanionsExpanded
                 Settlement camp = quest.Camp;
                 quest.LoseCompanion();
                 EndHunt(hunt, camp);
+            }
+            else if (quest.IsProving || quest.IsSearching)
+            {
+                KeepCampEmpty(hunt, quest.Camp);
             }
             else if (quest.IsFound && (!quest.Camp.IsVisible || !quest.Camp.Hideout.IsInfested))
             {
@@ -159,7 +164,10 @@ namespace CompanionsExpanded
                 if (!QuestMap.IsFree())
                     return;
 
-                if (quest.IsSearching)
+                quest.ShowTrust();
+                if (quest.HasProven && QuestDialogue.IsHere(quest.QuestGiver, hunt.CompanionId) && _talked.Add(hunt.Key))
+                    QuestMap.Talk(quest.QuestGiver);
+                else if (quest.IsSearching)
                     LookForCamp(hunt, quest);
                 else if (quest.IsWon && QuestDialogue.IsHere(quest.QuestGiver, hunt.CompanionId) && _talked.Add(hunt.Key))
                     QuestMap.Talk(quest.QuestGiver);
@@ -187,20 +195,51 @@ namespace CompanionsExpanded
             MBInformationManager.AddQuickInformation(QuestText.Find(hunt.TextGroup, "spotted"), 0, quest.QuestGiver?.CharacterObject);
         }
 
+        // Battles won together earn a companion's trust.
+        private void OnBattleEnded(MapEvent battle)
+        {
+            if (!battle.IsPlayerMapEvent || !battle.HasWinner || battle.WinningSide != battle.PlayerSide)
+                return;
+            foreach (CampHunt hunt in CampHunt.All)
+            {
+                try
+                {
+                    CampQuest quest = hunt.Quest;
+                    if (quest != null && !quest.IsWon && !quest.IsSettled && quest.HasCompanion && hunt.IsTeamHere)
+                        quest.OnVictory(battle.IsNavalMapEvent);
+                }
+                catch (Exception e)
+                {
+                    SubModule.Log("could not count a victory for quest " + hunt.Key + ": " + e);
+                }
+            }
+        }
+
         private void OnHideoutBattleCompleted(BattleSideEnum winner, HideoutEventComponent battle, HideoutEventComponent.HideoutBattleEndState state)
         {
             CampHunt hunt = FindHunt(battle.MapEvent.MapEventSettlement);
             if (hunt == null || !battle.MapEvent.IsPlayerMapEvent || winner != BattleSideEnum.Attacker)
                 return;
+            // Lets the companion speak up again.
             _talked.Remove(hunt.Key);
             hunt.Quest.Win();
         }
 
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
+            ArmCaptain();
             foreach (CampHunt hunt in CampHunt.All)
                 AddDialogue(starter, hunt);
             AddCampMenu(starter);
+        }
+
+        // Ned Low carries a finer rapier with Realm of Thrones.
+        private static void ArmCaptain()
+        {
+            ItemObject rapier = CompanionLoadouts.IsRotActive ? MBObjectManager.Instance.GetObject<ItemObject>("rapier") : null;
+            Equipment gear = MBObjectManager.Instance.GetObject<CharacterObject>("ce_treasure_captain")?.FirstBattleEquipment;
+            if (rapier != null && gear != null)
+                gear[EquipmentIndex.Weapon0] = new EquipmentElement(rapier);
         }
 
         private void AddDialogue(CampaignGameStarter starter, CampHunt hunt)
@@ -210,8 +249,12 @@ namespace CompanionsExpanded
                 Settlement camp = hunt.Camp;
                 if (camp != null)
                     text.SetTextVariable("REGION", QuestText.Region(hunt.TextGroup, camp)).SetTextVariable("LANDMARK", QuestText.Landmark(camp));
+                text.SetTextVariable("COUNT", hunt.Quest?.TrustLeft ?? 0);
             });
-            lines.AddOffer(() => CanOffer(hunt), () => hunt.Begin(Hero.OneToOneConversationHero));
+            if (hunt.HasTrust)
+                AddTrust(lines, hunt);
+            else
+                lines.AddOffer(() => CanOffer(hunt), () => hunt.Begin(Hero.OneToOneConversationHero));
 
             // The player can ask again while searching.
             lines.Player("remind", QuestDialogue.MainOptions, "ce_reminded", () => lines.IsTalking && hunt.Quest is CampQuest quest && (quest.IsSearching || quest.IsFound));
@@ -226,6 +269,27 @@ namespace CompanionsExpanded
                 AddGoldChoice(lines, hunt);
             else
                 lines.AddEnding(() => hunt.Quest?.IsWon == true, () => hunt.Quest?.Settle());
+        }
+
+        // The companion only hints at the secret, and tells the rest once the player has earned it.
+        private void AddTrust(QuestDialogue lines, CampHunt hunt)
+        {
+            lines.Player("ask", QuestDialogue.MainOptions, "ce_story", () => lines.IsTalking && hunt.IsTeamHere && CanOffer(hunt));
+            lines.Npc("story", "ce_story", "ce_test");
+            lines.Npc("test", "ce_test", "ce_answer");
+            lines.Player("accept", "ce_answer", "ce_accepted");
+            lines.Player("refuse", "ce_answer", "ce_refused");
+            lines.Npc("accepted", "ce_accepted", QuestDialogue.MainOptions, null, () => hunt.Begin(Hero.OneToOneConversationHero));
+            lines.Npc("refused", "ce_refused", QuestDialogue.MainOptions);
+
+            lines.Player("remind_trust", QuestDialogue.MainOptions, "ce_reminded_trust", () => lines.IsTalking && hunt.Quest?.IsProving == true);
+            lines.Npc("reminded_trust", "ce_reminded_trust", QuestDialogue.MainOptions);
+
+            lines.Npc("trusted", QuestDialogue.Start, "ce_place", () => lines.IsTalking && hunt.Quest?.HasProven == true);
+            lines.Npc("place", "ce_place", "ce_offer");
+            lines.Npc("offer", "ce_offer", "ce_agree");
+            lines.Player("agree", "ce_agree", "ce_agreed");
+            lines.Npc("agreed", "ce_agreed", QuestDialogue.Close, null, () => hunt.Quest?.BeginSearch());
         }
 
         // Jack's gold is won and has to be shared, or not.
@@ -245,7 +309,7 @@ namespace CompanionsExpanded
         {
             if (_done.Contains(hunt.Key) || hunt.Quest != null)
                 return false;
-            Settlement camp = QuestCamps.Find(hunt);
+            Settlement camp = hunt.Camp;
             return camp != null && !IsUsedByAnotherQuest(camp);
         }
 
@@ -292,10 +356,13 @@ namespace CompanionsExpanded
                 return false;
 
             int needed = Campaign.Current.Models.BanditDensityModel.GetMinimumTroopCountForHideoutMission(MobileParty.MainParty, true);
+            Hero missing = CurrentHunt.Team.FirstOrDefault(h => h.PartyBelongedTo != MobileParty.MainParty || h.IsWounded);
             if (Hero.MainHero.IsWounded)
                 Disable(args, QuestText.Find("wounded"));
             else if (MobileParty.MainParty.MemberRoster.TotalHealthyCount < needed)
                 Disable(args, QuestText.Find("too_few").SetTextVariable("COUNT", needed));
+            else if (missing != null)
+                Disable(args, QuestText.Find("missing").SetTextVariable("HERO", missing.Name));
             return true;
         }
 
@@ -309,9 +376,16 @@ namespace CompanionsExpanded
         {
             BanditDensityModel model = Campaign.Current.Models.BanditDensityModel;
             int most = model.GetMaximumTroopCountForHideoutMission(MobileParty.MainParty, true);
+            // The player and the quest's companions always go. The strongest of the rest fill up the group.
+            List<CharacterObject> team = CurrentHunt.Team.Select(h => h.CharacterObject).ToList();
+            team.Insert(0, CharacterObject.PlayerCharacter);
+            FlattenedTroopRoster others = MobileParty.MainParty.MemberRoster.ToFlattenedRoster();
+            others.RemoveIf(t => t.IsWounded || team.Contains(t.Troop));
             TroopRoster picked = TroopRoster.CreateDummyTroopRoster();
-            picked.Add(MobilePartyHelper.GetStrongestAndPriorTroops(MobileParty.MainParty, most, true));
-            args.MenuContext.OpenTroopSelection(MobileParty.MainParty.MemberRoster, picked, troop => !troop.IsPlayerCharacter && !troop.IsNotTransferableInHideouts,
+            foreach (CharacterObject member in team)
+                picked.AddToCounts(member, 1);
+            picked.Add(MobilePartyHelper.GetStrongestAndPriorTroops(others, most - team.Count, false));
+            args.MenuContext.OpenTroopSelection(MobileParty.MainParty.MemberRoster, picked, troop => !team.Contains(troop) && !troop.IsNotTransferableInHideouts,
                 Attack, most, model.GetMinimumTroopCountForHideoutMission(MobileParty.MainParty, true));
         }
 

@@ -40,6 +40,8 @@
 			<UsablePiece piece_id="ce_valyrian_arakh_handle" />
 			<UsablePiece piece_id="ce_afrar_tachi_blade" />
 			<UsablePiece piece_id="ce_afrar_tachi_handle" />
+			<UsablePiece piece_id="ce_red_death_blade" />
+			<UsablePiece piece_id="ce_red_death_handle" />
 			<UsablePiece piece_id="ce_joji_katana_blade" />
 			<UsablePiece piece_id="ce_joji_katana_handle" />
 			<UsablePiece piece_id="ce_old_katana_blade" />

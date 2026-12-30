@@ -167,7 +167,7 @@
 	</NPCCharacter>
 	<NPCCharacter
 		id="ce_treasure_captain"
-		name="{=ce_treasure_captain}Captain Mordane"
+		name="{=ce_ned_low}Ned Low"
 		level="36"
 		default_group="Infantry"
 		is_hidden_encyclopedia="true"
@@ -177,9 +177,9 @@
 			<face_key_template value="BodyProperty.fighter_vlandia" />
 		</face>
 		<skills>
-			<skill id="Athletics" value="220" />
+			<skill id="Athletics" value="260" />
 			<skill id="Riding" value="20" />
-			<skill id="OneHanded" value="240" />
+			<skill id="OneHanded" value="300" />
 			<skill id="TwoHanded" value="200" />
 			<skill id="Polearm" value="120" />
 			<skill id="Bow" value="60" />
@@ -188,8 +188,7 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.aserai_noble_sword_2_t5" />
-				<equipment slot="Item1" id="Item.steel_round_shield" />
+				<equipment slot="Item0" id="Item.ce_neds_rapier" />
 				<equipment slot="Item2" id="Item.desert_throwing_knife" />
 				<equipment slot="Head" id="Item.brass_aserai_helmet_b_leather" />
 				<equipment slot="Body" id="Item.plated_leather_coat" />

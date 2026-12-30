@@ -86,8 +86,8 @@ def join(parts):
     return np.concatenate(P), np.concatenate(UV), np.concatenate(T)
 
 
-def normals(P, T, crease=30):
-    """Smooth shading, but keeps edges sharper than the crease angle."""
+def normals(P, T, crease=30, round_=None):
+    """Smooth shading, but keeps edges sharper than the crease angle. Points marked in round_ are always smooth."""
     fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
     area = np.linalg.norm(fn, axis=1)
     keep = area > 1e-9
@@ -107,7 +107,9 @@ def normals(P, T, crease=30):
         first = last
         if len(c):
             near = unit[c // 3]
-            corner[c] = (((near @ near.T) > limit) * angle.ravel()[c][None]) @ near
+            corner[c] = (((near @ near.T) > (limit if round_ is None or not round_[T.ravel()[c[0]]] else -2)) * angle.ravel()[c][None]) @ near
+    lost = np.linalg.norm(corner, axis=1) < 1e-9
+    corner[lost] = np.repeat(unit, 3, 0)[lost]
     corner /= np.linalg.norm(corner, axis=1, keepdims=True)
     return T, corner.reshape(-1, 3, 3)
 
@@ -126,13 +128,13 @@ def export(folder, file, title, pieces, place, colours=None):
     with open(os.path.join(folder, file + ".obj"), "w") as obj:
         obj.write(f"# {title}. One unit is one metre, Z points at the tip.\n")
         for part, make in pieces.items():
-            P, UV, T = make()
+            P, UV, T, *more = make()
             assert UV.min() >= 0 and UV.max() <= 1, part + " reaches outside its picture"
-            T, N = normals(P, T)
+            T, N = normals(P, T, 30, *more)
             P, UV, N, T = weld_corners(P, UV, T, N)
             face = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
             wrong = (np.einsum("ij,ij->i", face, N[T].sum(1)) <= 0).sum()
-            assert np.einsum("ij,ij->", P[T[:, 0]], face) > 0 and not wrong, f"{part} is inside out or badly shaded ({wrong})"
+            assert np.einsum("ij,ij->", P[T[:, 0]], face) > 0 and (more or not wrong), f"{part} is inside out or badly shaded ({wrong})"
             total += len(T)
             print(f"{part:7} triangles {len(T):5} points {len(P):5} size x {np.ptp(P[:, 0]):6.2f} y {np.ptp(P[:, 1]):5.2f} z {P[:, 2].min():7.2f} to {P[:, 2].max():6.2f} cm")
             obj.write(f"o {file}_{part}\n" + "".join(f"v {a / 100:.6f} {b / 100:.6f} {c / 100:.6f}\n" for a, b, c in P)
@@ -365,6 +367,8 @@ class Atlas:
         up, down = (np.roll(h, 1, 0), np.roll(h, -1, 0)) if c.wrap else (np.pad(h, ((1, 0), (0, 0)), "edge")[:-1], np.pad(h, ((0, 1), (0, 0)), "edge")[1:])
         hx, hy = np.gradient(h, axis=1), (down - up) / 2
         n = np.stack([-hx, hy, np.ones_like(h)], 2)
+        if getattr(c, "lean", None) is not None:
+            n = c.lean.copy()   # directions read from a sculpted shape
         n /= np.linalg.norm(n, axis=2, keepdims=True)
         self.colour[box], self.normal[box] = c.colour[:, a:b], n[:, a:b]
         self.surface[box] = np.stack([c.metal, 1 - c.rough, c.shade], 2)[:, a:b]

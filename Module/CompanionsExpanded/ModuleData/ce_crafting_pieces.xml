@@ -312,4 +312,25 @@
 			<Material id="Wood" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Red Death. -->
+	<CraftingPiece id="ce_red_death_blade" name="{=ce_red_death_piece_blade}Red Death Blade" tier="5" piece_type="Blade" mesh="ce_red_death_blade" culture="Culture.khuzait" length="87.20" weight="0.52" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_red_death_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="3.42" />
+			<Swing damage_type="Cut" damage_factor="8.72" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_red_death_handle" name="{=ce_red_death_piece_handle}Red Death Handle" tier="5" piece_type="Handle" mesh="ce_red_death_handle" culture="Culture.khuzait" length="31.80" weight="0.18" is_hidden="true">
+		<BuildData piece_offset="-5.5" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="3" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
 </CraftingPieces>

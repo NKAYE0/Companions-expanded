@@ -65,6 +65,7 @@ namespace CompanionsExpanded
             AddClassDefinition(typeof(OrbQuest), 5);
             AddClassDefinition(typeof(LordBattleQuest), 6);
             AddClassDefinition(typeof(StudyQuest), 7);
+            AddClassDefinition(typeof(ManOWarQuest), 8);
         }
     }
 

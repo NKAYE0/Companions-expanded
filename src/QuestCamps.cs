@@ -88,7 +88,13 @@ namespace CompanionsExpanded
 
         private static IEnumerable<Settlement> Fitting(CampHunt hunt)
         {
-            return Hideout.All.Select(h => h.Settlement).Where(s => s.Culture?.StringId == hunt.Culture);
+            return Hideout.All.Select(h => h.Settlement).Where(s => s.Culture?.StringId == hunt.Culture && !IsTaken(hunt, s));
+        }
+
+        // No two quests share a hideout.
+        private static bool IsTaken(CampHunt hunt, Settlement camp)
+        {
+            return CampHunt.All.Any(h => h != hunt && (h.Quest?.Camp == camp || Hideouts.TryGetValue(h.Key, out string id) && id == camp.StringId));
         }
 
         // Saves a picked spot. Spots picked on other maps are kept.

@@ -3,7 +3,8 @@
 <QuestCamps>
 	<Camp quest="jack" map="rot" hideout="hideout_seaside_12" scene="ROT_pirate_hideout" />
 	<Camp quest="jack" map="war_sails" hideout="hideout_seaside_3" />
-	<Camp quest="jack" map="vanilla" hideout="hideout_seaside_12" />
+	<Camp quest="silver" map="rot" hideout="hideout_seaside_8" />
+	<Camp quest="silver" map="war_sails" hideout="hideout_seaside_19" />
 	<Camp quest="ashen_ghost" map="rot" hideout="wight_hideout_5" />
 	<Camp quest="bulma" map="rot" hideout="hideout_forest_80" />
 	<Camp quest="bulma" map="war_sails" hideout="hideout_forest_13" />

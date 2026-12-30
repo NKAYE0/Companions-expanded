@@ -7,6 +7,7 @@ using Helpers;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.GameState;
+using TaleWorlds.CampaignSystem.Naval;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
@@ -80,8 +81,11 @@ namespace CompanionsExpanded
                 Option(PickReset, "{=ce_tool_reset}Put chosen companions back to their mod defaults"),
                 Option(AskResetAll, "{=ce_tool_reset_all}Set all companions to default gear and appearance"),
                 Option(PickCampToMove, "{=ce_tool_camp}Move a quest's camp to the nearest hideout"),
-                Option(PickPlaceToVisit, "{=ce_tool_camp_go}Take me to a quest's location")
+                Option(PickPlaceToVisit, "{=ce_tool_camp_go}Take me to a quest's location"),
+                Option(PickTrustToEarn, "{=ce_tool_trust}Complete the first part of a running quest")
             };
+            if (CompanionLoadouts.IsWarSailsActive)
+                options.Add(Option(PickPrizeShip, "{=ce_tool_ship}Choose the ship won in Man O' War"));
             Ask("{=ce_tool_title}Companion setup", "{=ce_tool_text}To change gear, close this and use your inventory screen. In cheat mode it lists every item in the game.",
                 options, 1, picked => ((Action)picked[0].Identifier)());
         }
@@ -209,7 +213,7 @@ namespace CompanionsExpanded
         private static void PickCampToMove()
         {
             List<InquiryElement> options = CampHunt.All.Where(h => h.Camp != null).Select(h => new InquiryElement(h, QuestText.Find(h.TextGroup, "title").ToString(), null)).ToList();
-            Ask("{=ce_tool_camp_title}Which quest's camp should move?", "{=ce_tool_camp_text}It moves to the nearest hideout of the right kind: coastal for Jack Rackham, forest for Bulma, beyond the Wall for the Ashen Ghost.",
+            Ask("{=ce_tool_camp_title}Which quest's camp should move?", "{=ce_tool_camp_text}It moves to the nearest hideout of the right kind: coastal for Jack Rackham and John Silver, forest for Bulma, beyond the Wall for the Ashen Ghost.",
                 options, 1, picked => MoveCamp((CampHunt)picked[0].Identifier));
         }
 
@@ -225,6 +229,35 @@ namespace CompanionsExpanded
                 SayPlace("{=ce_tool_camp_set}The camp is now the one {REGION} ({ID}).", hunt, camp);
             else
                 Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
+        }
+
+        // Skips the battles or friendship a companion asks for first.
+        private static void PickTrustToEarn()
+        {
+            List<InquiryElement> options = CampHunt.All.Where(h => h.Quest?.IsProving == true).Select(h => VisitOption(h.TextGroup, () => h.Quest?.EarnTrust())).ToList();
+            if (options.Count == 0)
+                Say(new TextObject("{=ce_tool_trust_none}No running quest has a first part left to complete. Start Jack's or John Silver's quest first."), false);
+            else
+                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text}The companion speaks to you as soon as you are back on the map.", options, 1, picked => ((Action)picked[0].Identifier)());
+        }
+
+        // Copies one of the player's own ships, upgrades included.
+        private static void PickPrizeShip()
+        {
+            List<InquiryElement> options = MobileParty.MainParty.Ships.Select(s => new InquiryElement(s, s.Name + " (" + s.ShipHull.Name + ")", null)).ToList();
+            if (options.Count == 0)
+            {
+                Say(new TextObject("{=ce_tool_ship_none}You have no ships. Buy the one you want and fit its upgrades, then try again."), false);
+                return;
+            }
+            Ask("{=ce_tool_ship_title}Which ship should be the prize?", "{=ce_tool_ship_text}The quest will give a new copy of it, with the same upgrades, figurehead and sails. You keep yours.", options, 1, picked =>
+            {
+                Ship ship = (Ship)picked[0].Identifier;
+                if (PrizeShip.Choose(ship))
+                    Say(new TextObject("{=ce_tool_ship_set}The prize for Man O' War is now a copy of {SHIP}.").SetTextVariable("SHIP", ship.Name), true);
+                else
+                    Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
+            });
         }
 
         private static void PickPlaceToVisit()

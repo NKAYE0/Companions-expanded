@@ -194,6 +194,21 @@
 			<Piece id="aserai_pommel_5" Type="Pommel" scale_factor="100" />
 		</Pieces>
 	</CraftedItem>
+	<!-- Ned Low's rapier without Realm of Thrones. -->
+	<CraftedItem
+		id="ce_neds_rapier"
+		name="{=ce_neds_rapier}Low's Rapier"
+		crafting_template="OneHandedSword"
+		culture="Culture.vlandia"
+		value="700"
+		is_merchandise="false">
+		<Pieces>
+			<Piece id="aserai_blade_8" Type="Blade" scale_factor="103" />
+			<Piece id="aserai_guard_8" Type="Guard" scale_factor="100" />
+			<Piece id="aserai_grip_25" Type="Handle" scale_factor="100" />
+			<Piece id="aserai_pommel_5" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
 	<CraftedItem
 		id="ce_widowvane"
 		name="{=ce_widowvane}Widowvane"
@@ -1631,4 +1646,32 @@
 		<Flags
 			Civilian="true" />
 	</Item>
+	<!-- Red Death, the shogun's sword. The name is Chinese for "red death". -->
+	<CraftedItem
+		id="ce_red_death"
+		name="{=ce_red_death}红色死亡"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="115000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_red_death_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_red_death_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_red_death_rot"
+		name="{=ce_red_death}红色死亡"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="275000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_red_death_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_red_death_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
 </Items>

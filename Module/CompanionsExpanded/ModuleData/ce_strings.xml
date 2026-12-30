@@ -462,18 +462,24 @@
 	<string id="ce_treasure.title" text="{=ce_treasure_title}The Urca Gold" />
 	<string id="ce_treasure.ask" text="{=ce_treasure_ask}You have gone quiet, Jack. That is never a good sign." />
 	<string id="ce_treasure.story" text="{=ce_treasure_story}I was thinking about a ship. The Urca de Lima. She went onto the rocks in a storm with a king's fortune in her belly. Anne and I had our hands on that gold once, for about a day. It was a very good day." />
-	<string id="ce_treasure.place" text="{=ce_treasure_place}The men who took it from us have been sitting on it ever since. I have finally learned where, more or less: a hidden cove, somewhere {REGION}. I would be more exact if my source had been more sober." />
-	<string id="ce_treasure.offer" text="{=ce_treasure_offer}One million in gold. There are about sixty of them, and they will take it personally. Half to you, half to Anne and me, five hundred thousand each. What do you say?" />
-	<string id="ce_treasure.accept" text="{=ce_treasure_accept}Half each. Let us go and find it." />
+	<string id="ce_treasure.test" text="{=ce_treasure_test}The men who took it from us have been sitting on it ever since, and I believe I know where. But that is not a thing I tell to just any captain. Win five battles at sea with Anne and me aboard, against anyone you please. Then we shall talk again." />
+	<string id="ce_treasure.accept" text="{=ce_treasure_accept}Five battles. Consider it done." />
 	<string id="ce_treasure.refuse" text="{=ce_treasure_refuse}Not now, Jack." />
-	<string id="ce_treasure.accepted" text="{=ce_treasure_accepted}Splendid. Follow the shore, go slowly, and look hard at every inlet. Bring your best fighters, at least twenty-five of them. Anne will want to go first. I find it best not to argue." />
+	<string id="ce_treasure.accepted" text="{=ce_treasure_accepted}Splendid. Do make sure we are both with you. A victory we only hear about in a tavern does not count." />
 	<string id="ce_treasure.refused" text="{=ce_treasure_refused}It has waited this long. But do think on it. Nobody ever wrote a song about the gold they left on a beach." />
+	<string id="ce_treasure.remind_trust" text="{=ce_treasure_remind_trust}How many more battles, Jack?" />
+	<string id="ce_treasure.reminded_trust" text="{=ce_treasure_reminded_trust}By my count, {COUNT} more. At sea, mind, and with Anne and me both along to see it. I am keeping a tally. Anne is keeping a better one." />
+	<string id="ce_treasure.trusted" text="{=ce_treasure_trusted}That makes five. Five! Anne says you will do, which from her is practically a love letter. So. The gold." />
+	<string id="ce_treasure.place" text="{=ce_treasure_place}Ned Low has it. You may have heard of him, and I am sorry to say that all of it is true. He keeps it in a hidden cove, somewhere {REGION}. I would be more exact if my source had been more sober." />
+	<string id="ce_treasure.offer" text="{=ce_treasure_offer}One million in gold. There are about sixty of them, and they will take it personally. Half to you, half to Anne and me, five hundred thousand each. What do you say?" />
+	<string id="ce_treasure.agree" text="{=ce_treasure_agree}Half each. Let us go and find it." />
+	<string id="ce_treasure.agreed" text="{=ce_treasure_agreed}Splendid. Follow the shore, go slowly, and look hard at every inlet. Only about fifteen of us can creep in unseen, so choose your best. Anne and I are coming whether you choose us or not." />
 	<string id="ce_treasure.remind" text="{=ce_treasure_remind}Tell me about the cove again." />
 	<string id="ce_treasure.reminded" text="{=ce_treasure_reminded}A hidden cove, {REGION}. You will have to pass close by to see it. If anything more comes back to me, you will be the first to hear it. You usually are." />
 	<string id="ce_treasure.reminded_clue" text="{=ce_treasure_reminded_clue}I have been over it again in my head. It is {REGION}, yes, but my source also grumbled about where they bought their water. The nearest place was {LANDMARK}. Start from there." />
-	<string id="ce_treasure.reminded_found" text="{=ce_treasure_reminded_found}We know where it is now. It is marked on your map. All that remains is the unpleasant part, so rest your people first." />
+	<string id="ce_treasure.reminded_found" text="{=ce_treasure_reminded_found}We know where it is now. It is marked on your map. All that remains is the unpleasant part, so rest your people first. Anne and I need to be fit for it as well." />
 	<string id="ce_treasure.spotted" text="{=ce_treasure_spotted}There. Masts behind the rocks, and far too many men for a fishing camp. That is our cove." />
-	<string id="ce_treasure.leader" text="{=ce_treasure_leader}Rackham sent you? He lost this gold once already. Tell him he can lose it again. You and me, then, and the winner keeps the chests." />
+	<string id="ce_treasure.leader" text="{=ce_treasure_leader}So Rackham found himself a captain. He has lost this gold once already, and he can watch while he loses it again. You and me, then. I do enjoy this part." />
 	<string id="ce_treasure.won" text="{=ce_treasure_won}Look at it. Anne, look at it. One million, and nobody left to argue over it but us. Half each, as we agreed. You did mean that, I hope?" />
 	<string id="ce_treasure.share" text="{=ce_treasure_share}Half each. You earned it. (Receive 500,000. Jack and Anne stay.)" />
 	<string id="ce_treasure.betray" text="{=ce_treasure_betray}The gold is mine, Jack. All of it. (Receive 1,000,000. Jack and Anne leave for good.)" />
@@ -483,6 +489,18 @@
 	<string id="ce_treasure.shared" text="{=ce_treasure_shared}Do you know, I had prepared a very bitter speech for the other answer. I am delighted to waste it. Five hundred thousand, and this time I intend to keep it for at least two days." />
 	<string id="ce_treasure.betrayed" text="{=ce_treasure_betrayed}No, Anne. Leave them be. We have been robbed by better people than this. Keep your gold, then. I will see to it that the story is told, and you will not like your part in it." />
 	<string id="ce_treasure.region" text="{=ce_treasure_region}along the coast {DIRECTION} of {TOWN}" />
+	<string id="ce_treasure.camp" text="{=ce_treasure_camp}Behind the rocks lies the cove Jack spoke of. A stripped hull rots on the sand, and armed men stand guard around a stack of iron-bound chests." />
+	<string id="ce_treasure.camp_alert" text="{=ce_treasure_camp_alert}Ned Low's men are on their guard after the last attack, and fresh faces have filled every gap in their ranks. You will have to come back in a few days." />
+	<string id="ce_treasure.attack" text="{=ce_treasure_attack}Attack the pirates" />
+	<string id="ce_treasure.task" text="{=ce_treasure_task}Battles won at sea" />
+	<string id="ce_treasure.log_trust" text="{=ce_treasure_log_trust}Jack Rackham knows of a great treasure from the wreck of the Urca de Lima, but he wants to see what kind of captain I am first. I must win five battles at sea, against any enemy, with both Jack and Anne in my party." />
+	<string id="ce_treasure.log_start" text="{=ce_treasure_log_start}Ned Low has the gold of the Urca de Lima: one million, guarded by about sixty pirates in a hidden cove {REGION}. Search the coast to find it. We agreed to split the gold evenly, five hundred thousand each. If I need to hear the way again, I can ask Jack." />
+	<string id="ce_treasure.log_found" text="{=ce_treasure_log_found}I have found Ned Low's cove. I can bring about fifteen fighters, and Jack and Anne must both be among them. If we are driven off, his crew will be back to full strength when we return." />
+	<string id="ce_treasure.log_won" text="{=ce_treasure_log_won}Ned Low and his pirates are beaten and the gold is ours. Jack is waiting for his half." />
+	<string id="ce_treasure.log_done" text="{=ce_treasure_log_done}I kept my word. Jack and I took five hundred thousand each, and he and Anne stay at my side." />
+	<string id="ce_treasure.log_betrayed" text="{=ce_treasure_log_betrayed}I kept the whole million for myself. Jack and Anne walked away with nothing, and they will not be back." />
+	<string id="ce_treasure.log_lost" text="{=ce_treasure_log_lost}Jack Rackham is no longer with me, and the way to the treasure is lost with him." />
+	<string id="ce_treasure.log_alone" text="{=ce_treasure_log_alone}The gold was won, but Jack Rackham was not there to claim his share. The whole million is mine." />
 	<string id="ce_quest.north" text="{=ce_quest_north}north" />
 	<string id="ce_quest.north_east" text="{=ce_quest_north_east}north-east" />
 	<string id="ce_quest.east" text="{=ce_quest_east}east" />
@@ -491,19 +509,10 @@
 	<string id="ce_quest.south_west" text="{=ce_quest_south_west}south-west" />
 	<string id="ce_quest.west" text="{=ce_quest_west}west" />
 	<string id="ce_quest.north_west" text="{=ce_quest_north_west}north-west" />
-	<string id="ce_treasure.camp" text="{=ce_treasure_camp}Behind the rocks lies the cove Jack spoke of. A stripped hull rots on the sand, and armed men stand guard around a stack of iron-bound chests." />
-	<string id="ce_treasure.camp_alert" text="{=ce_treasure_camp_alert}The pirates are on their guard after the last attack, and every path down to the cove is watched. You will have to come back in a few days." />
-	<string id="ce_treasure.attack" text="{=ce_treasure_attack}Attack the pirates" />
 	<string id="ce_quest.leave" text="{=ce_quest_leave}Leave" />
 	<string id="ce_quest.wounded" text="{=ce_quest_wounded}You are too badly wounded to lead the attack." />
+	<string id="ce_quest.missing" text="{=ce_quest_missing}{HERO} must be in your party and fit to fight." />
 	<string id="ce_quest.too_few" text="{=ce_quest_too_few}You need at least {COUNT} healthy troops to attack." />
-	<string id="ce_treasure.log_start" text="{=ce_treasure_log_start}Jack Rackham knows of a treasure from the wreck of the Urca de Lima: one million in gold, guarded by about sixty pirates in a hidden cove {REGION}. Search the coast to find it. We agreed to split the gold evenly, five hundred thousand each. If I need to hear the way again, I can ask him." />
-	<string id="ce_treasure.log_found" text="{=ce_treasure_log_found}I have found the pirates' cove. I will need at least twenty-five healthy fighters to attack it, and it will be a hard fight." />
-	<string id="ce_treasure.log_won" text="{=ce_treasure_log_won}The pirates are beaten and the gold is ours. Jack is waiting for his half." />
-	<string id="ce_treasure.log_done" text="{=ce_treasure_log_done}I kept my word. Jack and I took five hundred thousand each, and he and Anne stay at my side." />
-	<string id="ce_treasure.log_betrayed" text="{=ce_treasure_log_betrayed}I kept the whole million for myself. Jack and Anne walked away with nothing, and they will not be back." />
-	<string id="ce_treasure.log_lost" text="{=ce_treasure_log_lost}Jack Rackham is no longer with me, and the way to the treasure is lost with him." />
-	<string id="ce_treasure.log_alone" text="{=ce_treasure_log_alone}The gold was won, but Jack Rackham was not there to claim his share. The whole million is mine." />
 	<string id="ce_quest.camp_empty" text="{=ce_quest_camp_empty}The camp is empty. There is nothing left to do here." />
 	<string id="ce_blades.title" text="{=ce_blades_title}The Discarded Blades" />
 	<string id="ce_blades.ask" text="{=ce_blades_ask}You keep looking north. What is out there?" />
@@ -512,7 +521,7 @@
 	<string id="ce_blades.offer" text="{=ce_blades_offer}The dead are gathering there. Dozens. I will not leave those blades for them to find. Come with me. If we live, you may carry them. I will not." />
 	<string id="ce_blades.accept" text="{=ce_blades_accept}Then we go and take them back." />
 	<string id="ce_blades.refuse" text="{=ce_blades_refuse}Not yet." />
-	<string id="ce_blades.accepted" text="{=ce_blades_accepted}Good. Bring fire, warm cloaks and your best fighters. At least twenty-five. The dead do not tire." />
+	<string id="ce_blades.accepted" text="{=ce_blades_accepted}Good. Bring fire, warm cloaks and your best fighters. No more than fifteen can get close. The dead do not tire." />
 	<string id="ce_blades.refused" text="{=ce_blades_refused}Then I wait. They will not." />
 	<string id="ce_blades.remind" text="{=ce_blades_remind}Tell me again where you left the blades." />
 	<string id="ce_blades.reminded" text="{=ce_blades_reminded}Where I said, {REGION}. Go slowly. You will have to be close to see it." />
@@ -528,7 +537,7 @@
 	<string id="ce_blades.camp_alert" text="{=ce_blades_camp_alert}The dead are awake now and moving through the trees. It would be wise to come back in a few days." />
 	<string id="ce_blades.attack" text="{=ce_blades_attack}Attack the dead" />
 	<string id="ce_blades.log_start" text="{=ce_blades_log_start}Before he came to this land, the Ashen Ghost threw away a pair of cursed blades. He left them {REGION}, and the dead have begun to gather around them. I must search the snow to find the place. If I need to hear the way again, I can ask him." />
-	<string id="ce_blades.log_found" text="{=ce_blades_log_found}I have found where the blades lie. About seventy of the dead stand guard. I will need at least twenty-five healthy fighters to attack." />
+	<string id="ce_blades.log_found" text="{=ce_blades_log_found}I have found where the blades lie. About seventy of the dead stand guard. I can bring about fifteen fighters, so I should choose them well." />
 	<string id="ce_blades.log_won" text="{=ce_blades_log_won}The dead are destroyed and the blades are ours. The Ashen Ghost wants a word." />
 	<string id="ce_blades.log_done" text="{=ce_blades_log_done}The Ashen Ghost gave me his old blades. He would not touch them again." />
 	<string id="ce_blades.log_lost" text="{=ce_blades_log_lost}The Ashen Ghost is no longer with me, and nobody else knows where the blades are." />
@@ -540,7 +549,7 @@
 	<string id="ce_orb.offer" text="{=ce_orb_offer}There is one small problem. A gang of outlaws has it. About forty of them. They think it is a lucky charm. Get it back and you can keep it. I only want to look at it. What do you say?" />
 	<string id="ce_orb.accept" text="{=ce_orb_accept}Let us go and find your orb." />
 	<string id="ce_orb.refuse" text="{=ce_orb_refuse}Not now, Bulma." />
-	<string id="ce_orb.accepted" text="{=ce_orb_accepted}I knew you had taste! You will want at least twenty-five good fighters. I will be right behind you. A fair way behind you." />
+	<string id="ce_orb.accepted" text="{=ce_orb_accepted}I knew you had taste! Only about fifteen of us can sneak up on them, so bring good ones. I will be right behind you. A fair way behind you." />
 	<string id="ce_orb.refused" text="{=ce_orb_refused}Fine. But if somebody else gets it first, I will be impossible to live with. Ask anyone." />
 	<string id="ce_orb.remind" text="{=ce_orb_remind}Where did the compass say the orb was?" />
 	<string id="ce_orb.reminded" text="{=ce_orb_reminded}It is {REGION}. Keep your eyes open, because their camp is well hidden and you will have to pass close by." />
@@ -556,11 +565,48 @@
 	<string id="ce_orb.camp_alert" text="{=ce_orb_camp_alert}The outlaws have doubled their watch since the last attack. You will have to come back in a few days." />
 	<string id="ce_orb.attack" text="{=ce_orb_attack}Attack the outlaws" />
 	<string id="ce_orb.log_start" text="{=ce_orb_log_start}Bulma's compass has found one of the glass orbs she once hunted across half the world. About forty outlaws have it, {REGION}. I must search the woods to find their camp. If I need to hear the way again, I can ask her." />
-	<string id="ce_orb.log_found" text="{=ce_orb_log_found}I have found the outlaws' camp. I will need at least twenty-five healthy fighters to attack it." />
+	<string id="ce_orb.log_found" text="{=ce_orb_log_found}I have found the outlaws' camp. I can bring about fifteen fighters, so I should choose them well." />
 	<string id="ce_orb.log_won" text="{=ce_orb_log_won}The outlaws are beaten and we have the orb. Bulma cannot wait to see it." />
 	<string id="ce_orb.log_done" text="{=ce_orb_log_done}Bulma has seen her orb, and it is mine to keep. It does nothing, but it is worth a great deal." />
 	<string id="ce_orb.log_lost" text="{=ce_orb_log_lost}Bulma is no longer with me, and her compass went with her." />
 	<string id="ce_orb.log_alone" text="{=ce_orb_log_alone}Bulma is gone, but the outlaws are beaten and the orb is mine." />
+	<string id="ce_ship.title" text="{=ce_ship_title}Man O' War" />
+	<string id="ce_ship.ask" text="{=ce_ship_ask}You are holding something back, John." />
+	<string id="ce_ship.story" text="{=ce_ship_story}Me? I am only a cook, and not even that. But people do talk in front of a cook, and I have heard about something worth more than everything we own. I would dearly love to share it with you." />
+	<string id="ce_ship.test" text="{=ce_ship_test}The trouble is that I told a captain a secret once before, and I have been careful ever since. So let us fight side by side for a while. When I can call you a friend, you will hear all of it." />
+	<string id="ce_ship.accept" text="{=ce_ship_accept}Then I will earn your trust." />
+	<string id="ce_ship.refuse" text="{=ce_ship_refuse}Keep your secret, John." />
+	<string id="ce_ship.accepted" text="{=ce_ship_accepted}Good. Keep me close and keep winning. I never could resist a winner, least of all at sea." />
+	<string id="ce_ship.refused" text="{=ce_ship_refused}As you like. It will keep. I am very good at keeping things, when it suits me." />
+	<string id="ce_ship.remind_trust" text="{=ce_ship_remind_trust}Do you trust me yet, John?" />
+	<string id="ce_ship.reminded_trust" text="{=ce_ship_reminded_trust}More than I did, and that worries me. Win a few more battles with me beside you. The ones at sea count double." />
+	<string id="ce_ship.trusted" text="{=ce_ship_trusted}I have only ever trusted one captain, and I did not expect to find another. You asked what I was holding back. It is a warship." />
+	<string id="ce_ship.place" text="{=ce_ship_place}A man o' war, no less. A tropical fever is eating its way through her crew, so they ran her onto a beach to wait it out. She lies somewhere {REGION}." />
+	<string id="ce_ship.offer" text="{=ce_ship_offer}At sea nobody could touch her. On that sand she is forty-five sick and frightened men. They will still fight like devils, but we will never get a better chance. What do you say, captain?" />
+	<string id="ce_ship.agree" text="{=ce_ship_agree}Let us go and take a ship." />
+	<string id="ce_ship.agreed" text="{=ce_ship_agreed}I hoped you would say that. Only about fifteen of us can get close unseen, and I will be one of them. Follow the shore and look for her masts." />
+	<string id="ce_ship.remind" text="{=ce_ship_remind}Tell me about the ship again." />
+	<string id="ce_ship.reminded" text="{=ce_ship_reminded}She is beached {REGION}. We will have to pass close by to see her. If I remember anything more, you will hear it, and it may even be true." />
+	<string id="ce_ship.reminded_clue" text="{=ce_ship_reminded_clue}I have been thinking. Her crew had to buy their medicine somewhere, and the nearest place was {LANDMARK}. Start there and work along the shore." />
+	<string id="ce_ship.reminded_found" text="{=ce_ship_reminded_found}She is marked on your map. Rest your people first, and me with them. I would hate to miss this." />
+	<string id="ce_ship.spotted" text="{=ce_ship_spotted}There, above the sand. Masts, and not a sail set. That is her, captain." />
+	<string id="ce_ship.leader" text="{=ce_ship_leader}Stay back! There is fever aboard, and I have buried enough men this month. No? Then let it end here, between you and me." />
+	<string id="ce_ship.won" text="{=ce_ship_won}Do you hear that? Nobody giving orders but us. She is yours, captain. A bucket of vinegar in every cabin and you would never know anyone had been ill." />
+	<string id="ce_ship.thanks" text="{=ce_ship_thanks}We took her together, John." />
+	<string id="ce_ship.farewell" text="{=ce_ship_farewell}So we did. I will see to the ropes and you see to the helm. Let us get her off this beach before anyone comes looking for her." />
+	<string id="ce_ship.region" text="{=ce_ship_region}along the shore {DIRECTION} of {TOWN}" />
+	<string id="ce_ship.camp" text="{=ce_ship_camp}A great warship leans on the sand with her sails furled and her decks silent. Tents stand in rows beneath her hull, and between them pale men in good armour still keep their watch." />
+	<string id="ce_ship.camp_alert" text="{=ce_ship_camp_alert}The crew are on their guard after the last attack, and more men have come ashore to fill the gaps. You will have to come back in a few days." />
+	<string id="ce_ship.attack" text="{=ce_ship_attack}Attack the warship's crew" />
+	<string id="ce_ship.task" text="{=ce_ship_task}Friendship with John Silver" />
+	<string id="ce_ship.log_trust" text="{=ce_ship_log_trust}John Silver is keeping a secret, and says it is worth more than everything we own. He will only share it with a friend. Every battle we win with him in my party will bring us closer, and battles at sea count double." />
+	<string id="ce_ship.log_start" text="{=ce_ship_log_start}John Silver trusts me at last. A man o' war lies beached {REGION}, and a tropical fever has struck her crew. Search the shore to find her. If I need to hear the way again, I can ask him." />
+	<string id="ce_ship.log_found" text="{=ce_ship_log_found}I have found the beached warship. About forty-five of her crew can still fight. I can bring about fifteen fighters, and John Silver must be one of them. If we are driven off, they will be back to full strength when we return." />
+	<string id="ce_ship.log_won" text="{=ce_ship_log_won}The crew are beaten and the warship is ours. John Silver wants a word." />
+	<string id="ce_ship.log_done" text="{=ce_ship_log_done}We put to sea in the Man O' War. John Silver looks more pleased with himself than ever." />
+	<string id="ce_ship.log_lost" text="{=ce_ship_log_lost}John Silver is no longer with me, and his secret is gone with him." />
+	<string id="ce_ship.log_alone" text="{=ce_ship_log_alone}John Silver is gone, but the warship is mine." />
+	<string id="ce_ship.ship" text="{=ce_ship_ship}Man O' War" />
 	<string id="ce_lord.title" text="{=ce_lord_title}The Unwanted Bridegroom" />
 	<string id="ce_lord.ask" text="{=ce_lord_ask}You have been watching the road behind us all day, Elizabeth." />
 	<string id="ce_lord.story" text="{=ce_lord_story}It is him. Lord Humbert Gorse, the man I was promised to. He has not taken my leaving at all well. He tells everyone that I was stolen." />

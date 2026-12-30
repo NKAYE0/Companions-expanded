@@ -10,7 +10,7 @@ UV = {}
 
 
 def settings(**own):
-    k = SimpleNamespace(**dict(dict(rust=0), **own))
+    k = SimpleNamespace(**dict(dict(rust=0, spread=0), **own))
     k.seat = k.handle / 2                 # where the blade leaves the guard
     k.tip = k.seat + k.blade
     k.guard_low = k.seat - .14 - k.guard_thick
@@ -104,7 +104,7 @@ def blade(k):
         w, d = float(width(k, at)), float(groove(k, at))
         t = (k.thick - .30 * k.thick * (at - k.seat) / k.blade) * min(1, (w / k.wide_tip) ** .8)
         n = .06 * min(1, w)
-        g0, g1 = .40 - .22 * d, .42 + .22 * d
+        g0, g1 = .40 - .22 * d - k.spread, .42 + .22 * d + k.spread
         ridge = RIDGE * w
         span = ridge - BACK * w
         line = lambda q: t * (.84 + .16 * (q - BACK * w) / span)

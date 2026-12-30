@@ -1,16 +1,21 @@
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.SaveSystem;
 
 namespace CompanionsExpanded
 {
-    // Jack Rackham's treasure hunt: find the cove, beat the crew, then share the gold or keep it all.
+    // Jack Rackham's treasure hunt: win battles at sea, find the cove, beat the crew, then share the gold or keep it all.
     public class UrcaGoldQuest : CampQuest
     {
         public const int Haul = 1000000;
         public const int Half = Haul / 2;
 
         private const int Betrayed = Settled + 1;
+        private const int WinsNeeded = 5;
+
+        [SaveableField(1)]
+        private int _wins;
 
         public UrcaGoldQuest(Hero jack, Settlement camp) : base("ce_urca_gold", jack, camp, Half)
         {
@@ -19,6 +24,21 @@ namespace CompanionsExpanded
         public override string Key => CampHunt.Jack;
 
         public override string TextGroup => "ce_treasure";
+
+        protected override int TrustGoal => WinsNeeded;
+
+        protected override int Trust => _wins;
+
+        public override void OnVictory(bool atSea)
+        {
+            if (atSea && IsProving)
+                _wins++;
+        }
+
+        public override void EarnTrust()
+        {
+            _wins = WinsNeeded;
+        }
 
         public void Betray()
         {

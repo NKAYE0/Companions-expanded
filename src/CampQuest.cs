@@ -3,6 +3,7 @@ using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
+using TaleWorlds.Library;
 using TaleWorlds.ObjectSystem;
 using TaleWorlds.SaveSystem;
 
@@ -11,6 +12,7 @@ namespace CompanionsExpanded
     // A quest to find a hidden camp and beat everyone in it.
     public abstract class CampQuest : CompanionQuest
     {
+        protected const int Proving = -1;
         protected const int Searching = 0;
         protected const int Found = 1;
         protected const int Won = 2;
@@ -28,6 +30,9 @@ namespace CompanionsExpanded
         [SaveableField(3)]
         private CampaignTime _started;
 
+        [SaveableField(4)]
+        private JournalLog _trustLog;
+
         protected CampQuest(string id, Hero companion, Settlement camp, int gold) : base(id, companion, gold)
         {
             _camp = camp;
@@ -40,6 +45,18 @@ namespace CompanionsExpanded
         public Settlement Camp => _camp;
 
         protected int Stage => _stage;
+
+        // How much trust the player has to earn before the companion shares the secret. Zero when none is needed.
+        protected virtual int TrustGoal => 0;
+
+        protected virtual int Trust => 0;
+
+        public int TrustLeft => MathF.Max(0, TrustGoal - Trust);
+
+        public bool IsProving => _stage == Proving;
+
+        // True once the companion is ready to share the secret.
+        public bool HasProven => IsProving && TrustLeft == 0;
 
         public bool IsSearching => _stage == Searching;
 
@@ -55,7 +72,40 @@ namespace CompanionsExpanded
         public void Begin()
         {
             StartQuest();
+            if (TrustGoal == 0)
+            {
+                BeginSearch();
+                return;
+            }
+            _stage = Proving;
+            _trustLog = AddDiscreteLog(Text("log_trust"), Text("task"), TrustShown, TrustGoal);
+        }
+
+        // The companion has said where to look.
+        public void BeginSearch()
+        {
+            _stage = Searching;
+            _started = CampaignTime.Now;
             AddLog(Text("log_start").SetTextVariable("REGION", QuestText.Region(TextGroup, _camp)));
+        }
+
+        private int TrustShown => MBMath.ClampInt(Trust, 0, TrustGoal);
+
+        // Keeps the progress in the journal up to date.
+        public void ShowTrust()
+        {
+            if (IsProving && _trustLog != null && _trustLog.CurrentProgress != TrustShown)
+                UpdateQuestTaskStage(_trustLog, TrustShown);
+        }
+
+        // Called when the player wins a battle with everyone the quest needs in the party.
+        public virtual void OnVictory(bool atSea)
+        {
+        }
+
+        // Fills up the trust straight away. Used by the cheat menu.
+        public virtual void EarnTrust()
+        {
         }
 
         // The player has spotted the camp.
