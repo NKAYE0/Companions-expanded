@@ -9,7 +9,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEAPONS = {"ananyzapata": "ce_ananyzapata", "valyrian-arakh": "ce_valyrian_arakh", "dragon-slayer": "ce_dragon_slayer", "gomli-axe": "ce_gomli_axe",
            "afrars-tachi": "ce_afrar_tachi", "jojis-katana": "ce_joji_katana", "old-katana": "ce_old_katana", "serennos-blade": "ce_serenno_blade", "ashen-axe": "ce_ashen_axe",
-           "guardian-shield": "ce_guardian_shield", "ragnar-axe": "ce_ragnar_axe", "daryl-crossbow": "ce_daryl_crossbow", "chaos-blades": "ce_chaos", "starred-orbs": "ce_star_orb", "red-death": "ce_red_death"}
+           "guardian-shield": "ce_guardian_shield", "ragnar-axe": "ce_ragnar_axe", "daryl-crossbow": "ce_daryl_crossbow", "chaos-blades": "ce_chaos", "starred-orbs": "ce_star_orb", "red-death": "ce_red_death",
+           "trunks-sword": "ce_trunks_sword", "sword-of-kings": "ce_sword_of_kings"}
 RATIOS = (.45, .18, .06)
 
 spec = importlib.util.spec_from_file_location("sword_fbx", os.path.join(HERE, "the-blade-reforged", "build_fbx.py"))

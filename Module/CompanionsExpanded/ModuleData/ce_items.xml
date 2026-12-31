@@ -1674,4 +1674,52 @@
 			<Piece id="ce_red_death_handle" Type="Handle" scale_factor="100" />
 		</Pieces>
 	</CraftedItem>
+	<!-- Trunks' sword. -->
+	<CraftedItem
+		id="ce_trunks_sword"
+		name="{=ce_trunks_sword}Trunks' Sword"
+		crafting_template="OneHandedSword"
+		culture="Culture.empire"
+		value="25000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_trunks_sword_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_trunks_sword_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The Sword of Kings. -->
+	<CraftedItem
+		id="ce_sword_of_kings"
+		name="{=ce_sword_of_kings}Sword of Kings"
+		crafting_template="OneHandedSword"
+		culture="Culture.sturgia"
+		value="45000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_sword_of_kings_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_sword_of_kings_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- Trunks' shoulder strap. -->
+	<Item
+		id="ce_trunks_strap"
+		name="{=ce_trunks_strap}Trunks' Shoulder Strap"
+		value="1500"
+		is_merchandise="false"
+		mesh="ce_trunks_strap"
+		culture="Culture.empire"
+		subtype="body_armor"
+		weight="0.4"
+		appearance="1"
+		Type="Cape">
+		<ItemComponent>
+			<Armor
+				body_armor="3"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
 </Items>

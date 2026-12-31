@@ -360,6 +360,42 @@
 	<string id="ce_answer_1.ce_bastian" text="{=ce_bastian_d1}And I could use a fresh start! I know what sells, where it sells, and who is lying about the price. If swords come out, I'll be guarding the wagons." />
 	<string id="backstory_d.ce_bastian" text="{=ce_bastian_d}Walking briskly from them. I mean to pay it all, once I'm rich again. That is where you come in." />
 	<string id="ce_bio.ce_bastian" text="{=ce_bastian_bio}A once respectable merchant with a great many creditors and no end of new ideas. Bastian Crowe knows prices, people and far-off places, and the quickest way out of any fight." />
+	<string id="prebackstory.ce_trunks" text="{=ce_trunks_pre}Sorry, is this seat taken? I like to sit by the fire. It is the brightest spot in the room." />
+	<string id="backstory_a.ce_trunks" text="{=ce_trunks_a}My name is Trunks. That is the only thing I can tell you for certain. I woke up in a field with this sword beside me and no memory of how I got here. I do know that I am afraid of the dark. I wish I knew why." />
+	<string id="backstory_b.ce_trunks" text="" />
+	<string id="backstory_c.ce_trunks" text="" />
+	<string id="response_1.ce_trunks" text="{=ce_trunks_r1}Come with us. We keep the fires burning all night." />
+	<string id="response_2.ce_trunks" text="{=ce_trunks_r2}You really remember nothing else?" />
+	<string id="ce_answer_1.ce_trunks" text="{=ce_trunks_d1}Then I am with you. My hands still know how to use this sword, even if I cannot say who taught them." />
+	<string id="backstory_d.ce_trunks" text="{=ce_trunks_d}Nothing. When I try, there is only the dark, and then I am reaching for my sword. So, could you use someone who knows how to hold one?" />
+	<string id="ce_bio.ce_trunks" text="{=ce_trunks_bio}A blue-haired young swordsman who remembers nothing but his name. Trunks woke up in this land with his sword beside him, and whatever happened before that left him afraid of the dark." />
+	<string id="prebackstory.ce_dameon" text="{=ce_dameon_pre}Careful with that cup. The hand holding it belongs to a line older than your kingdom." />
+	<string id="backstory_a.ce_dameon" text="{=ce_dameon_a}I am Dameon Dragonblood. My forefathers rode dragons over Valyria while yours were counting sheep. The Doom took our towers, but it did not take our blood. I intend to remind the world of that." />
+	<string id="backstory_b.ce_dameon" text="" />
+	<string id="backstory_c.ce_dameon" text="" />
+	<string id="response_1.ce_dameon" text="{=ce_dameon_r1}Then let us remind them together." />
+	<string id="response_2.ce_dameon" text="{=ce_dameon_r2}And where is your dragon now?" />
+	<string id="ce_answer_1.ce_dameon" text="{=ce_dameon_d1}At last, someone with vision. You shall have my sword. Try to be worthy of it." />
+	<string id="backstory_d.ce_dameon" text="{=ce_dameon_d}Dead, like everything great. You have a sharp tongue. I have killed men for less, and served worse. So, which will it be?" />
+	<string id="ce_bio.ce_dameon" text="{=ce_dameon_bio}A proud son of old Valyria who has the silver hair, the sword and the temper, and lacks only the dragon. Dameon never lets anyone forget where his blood comes from." />
+	<string id="prebackstory.ce_thog" text="{=ce_thog_pre}Thog see you. You see Thog. Good." />
+	<string id="backstory_a.ce_thog" text="{=ce_thog_a}Thog from cold place. Big cave. Thog throw spear, big beast fall down, everybody eat. Then beast all gone. Everybody gone. Now Thog hungry." />
+	<string id="backstory_b.ce_thog" text="" />
+	<string id="backstory_c.ce_thog" text="" />
+	<string id="response_1.ce_thog" text="{=ce_thog_r1}Come with me. There is food." />
+	<string id="response_2.ce_thog" text="{=ce_thog_r2}Do you own any other clothes?" />
+	<string id="ce_answer_1.ce_thog" text="{=ce_thog_d1}Food? Thog come! Thog throw spear at who you not like." />
+	<string id="backstory_d.ce_thog" text="{=ce_thog_d}This one good. This one only small holes. You talk much. You have food?" />
+	<string id="ce_bio.ce_thog" text="{=ce_thog_bio}A wild man in rags who came down from the cold looking for something to eat. Thog knows very few words, but nobody throws a spear farther or straighter." />
+	<string id="prebackstory.ce_doug" text="{=ce_doug_pre}If you want someone killed, sit down. If you want it done for free, keep walking." />
+	<string id="backstory_a.ce_doug" text="{=ce_doug_a}Name's Doug. I sell my sword, and I don't pretend it's for anything grander than coin. I've fought for lords, against lords, and once for two of them in the same week. I'm still here. They're not." />
+	<string id="backstory_b.ce_doug" text="" />
+	<string id="backstory_c.ce_doug" text="" />
+	<string id="response_1.ce_doug" text="{=ce_doug_r1}I pay well, and I pay on time." />
+	<string id="response_2.ce_doug" text="{=ce_doug_r2}What if someone offers you more?" />
+	<string id="ce_answer_1.ce_doug" text="{=ce_doug_d1}When do we start?" />
+	<string id="backstory_d.ce_doug" text="{=ce_doug_d}I'd come and tell you first, so you could beat the price. I'm fair like that. So, have you got the coin or not?" />
+	<string id="ce_bio.ce_doug" text="{=ce_doug_bio}A sellsword with a quick blade, a quicker tongue and no interest in honor. Doug will fight anyone for the right price, and he always knows the price." />
 	<!-- Ser Aldric Vane -->
 	<string id="prebackstory.ce_aldric" text="{=ce_aldric_pre}If you want conversation, there are friendlier knights. If you want a gap in a shield wall, sit down." />
 	<string id="backstory_a.ce_aldric" text="{=ce_aldric_a}I carried a shield for ten years. My brother stood on my left the day it split. The axe that broke it did not stop at the wood." />

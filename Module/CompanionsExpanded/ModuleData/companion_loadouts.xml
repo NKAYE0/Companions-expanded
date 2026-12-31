@@ -189,6 +189,20 @@
 		<Civilian slot="Body" item="pentoshi_tunic" />
 		<Civilian slot="Leg" item="essos_boots" />
 	</Companion>
+	<Companion id="ce_trunks" price="14000" rot_price="45000" rot_culture="myrish" hair_color="#4F9BE8" />
+	<Companion id="ce_dameon" price="12000" rot_price="48000" rot_culture="volantine" rot_only="true">
+		<Battle slot="Item1" item="targaryen_shield2" />
+		<Battle slot="Body" item="targ_armor" />
+		<Battle slot="Cape" item="targ_pauldrons" />
+		<Battle slot="Gloves" item="targ_bracers" />
+		<Battle slot="Leg" item="targ_boots" />
+		<Civilian slot="Body" item="valyrian_surcoat" />
+		<Civilian slot="Leg" item="targ_boots" />
+	</Companion>
+	<Companion id="ce_thog" price="4000" rot_price="13000" rot_culture="freefolk" />
+	<Companion id="ce_doug" price="8000" rot_price="16000" rot_culture="crownlands">
+		<Battle slot="Body" item="riverlands_gambeson" />
+	</Companion>
 	<Companion id="ce_aldric" enabled="false" price="6500" rot_price="48000" rot_culture="reach">
 		<Battle slot="Head" item="realm_knight_helmet" />
 		<Battle slot="Body" item="ashford_armor3" />

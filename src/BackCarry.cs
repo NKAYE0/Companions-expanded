@@ -7,7 +7,7 @@ namespace CompanionsExpanded
     // Carries chosen one handed swords on the back instead of the hip.
     internal static class BackCarry
     {
-        private static readonly string[] SwordIds = { "ce_red_death", "ce_red_death_rot" };
+        private static readonly string[] SwordIds = { "ce_red_death", "ce_red_death_rot", "ce_trunks_sword" };
         private static readonly string[] BackPositions = { "sword_back", "sword_back_2", "sword_back_3", "sword_back_4" };
 
         public static void Apply()

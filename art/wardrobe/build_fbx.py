@@ -11,7 +11,7 @@ spec = importlib.util.spec_from_file_location("coat_fbx", os.path.join(HERE, "..
 fbx = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fbx)
 
-OUTFITS = ("gomli", "heahmund", "serenno", "swordsman", "kenway")
+OUTFITS = ("gomli", "heahmund", "serenno", "swordsman", "kenway", "trunks")
 CAPES = {"ce_gomli_cape": "cape", "ce_serenno_cloak": "cloak"}
 EVEN = {"ce_serenno_cloak": 29}  # capes whose moving sheet gets this many evenly spread columns
 REACH = .45  # how far, in metres, the loosest part of a cape may swing

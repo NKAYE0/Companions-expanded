@@ -42,6 +42,10 @@
 			<UsablePiece piece_id="ce_afrar_tachi_handle" />
 			<UsablePiece piece_id="ce_red_death_blade" />
 			<UsablePiece piece_id="ce_red_death_handle" />
+			<UsablePiece piece_id="ce_trunks_sword_blade" />
+			<UsablePiece piece_id="ce_trunks_sword_handle" />
+			<UsablePiece piece_id="ce_sword_of_kings_blade" />
+			<UsablePiece piece_id="ce_sword_of_kings_handle" />
 			<UsablePiece piece_id="ce_joji_katana_blade" />
 			<UsablePiece piece_id="ce_joji_katana_handle" />
 			<UsablePiece piece_id="ce_old_katana_blade" />

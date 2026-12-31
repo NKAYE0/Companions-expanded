@@ -333,4 +333,46 @@
 			<Material id="Iron2" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Trunks' sword. -->
+	<CraftingPiece id="ce_trunks_sword_blade" name="{=ce_trunks_sword_piece_blade}Trunks' Sword Blade" tier="5" piece_type="Blade" mesh="ce_trunks_sword_blade" culture="Culture.empire" length="90" weight="1.0" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_trunks_sword_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="3.1" />
+			<Swing damage_type="Cut" damage_factor="4.5" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_trunks_sword_handle" name="{=ce_trunks_sword_piece_handle}Trunks' Sword Handle" tier="5" piece_type="Handle" mesh="ce_trunks_sword_handle" culture="Culture.empire" length="25.0" weight="0.50" is_hidden="true">
+		<BuildData piece_offset="0" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="4" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- The Sword of Kings. -->
+	<CraftingPiece id="ce_sword_of_kings_blade" name="{=ce_sword_of_kings_piece_blade}Sword of Kings Blade" tier="5" piece_type="Blade" mesh="ce_sword_of_kings_blade" culture="Culture.sturgia" length="74" weight="1.08" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_sword_of_kings_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="3.2" />
+			<Swing damage_type="Cut" damage_factor="5.1" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_sword_of_kings_handle" name="{=ce_sword_of_kings_piece_handle}Sword of Kings Handle" tier="5" piece_type="Handle" mesh="ce_sword_of_kings_handle" culture="Culture.sturgia" length="16.8" weight="0.40" is_hidden="true">
+		<BuildData piece_offset="0" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="4" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
 </CraftingPieces>

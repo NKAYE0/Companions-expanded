@@ -12,7 +12,7 @@ args = sys.argv[sys.argv.index("--") + 1:]
 opts = dict(a.split("=", 1) for a in args if "=" in a)
 outfit, shot, *views = [a for a in args if "=" not in a]
 VIEWS = {"front": (0, .92, 2.05), "back": (180, .92, 2.05), "left": (-90, .92, 2.05), "right": (90, .92, 2.05), "three": (32, .92, 2.05), "threeback": (148, .92, 2.05),
-         "chest": (14, 1.30, .80), "chestback": (180, 1.30, .85), "belt": (0, 1.02, .55), "arm": (62, 1.25, .80), "legs": (25, .42, .95), "boots": (35, .20, .55), "neck": (20, 1.47, .45), "hand": (40, 1.10, .5), "armleft": (-62, 1.25, .8), "shoulder": (50, 1.42, .5), "head": (25, 1.62, .55)}
+         "chest": (14, 1.30, .80), "chestback": (180, 1.30, .85), "belt": (0, 1.02, .55), "arm": (62, 1.25, .80), "legs": (25, .42, .95), "boots": (35, .20, .55), "neck": (20, 1.47, .45), "hand": (40, 1.10, .5), "armleft": (-62, 1.25, .8), "shoulder": (50, 1.42, .5), "head": (25, 1.62, .55), "upper": (0, 1.28, 1.05), "upperback": (180, 1.22, 1.25), "upperside": (-55, 1.25, 1.1), "uppertop": (125, 1.32, 1.1)}
 d = np.load(os.path.join(HERE, "local", outfit + ".shape.npz"))
 body = np.load(os.path.join(HERE, "local", "body.npz"))
 J = body["J"]
@@ -145,6 +145,20 @@ if "helm" in opts:
     W[:, 13] = 1
     P, N = skin(h["P"].astype(float), W, h["N"].astype(float))
     add("helm", P, h["T"], painted("helm", os.path.join(ART, opts["helm"])), h["UV"], N)
+
+if "coat" in opts:
+    # Shows one of the game's own coats underneath.
+    q = np.load(os.path.join(HERE, "local", f"coat_{opts['coat']}.npz"))
+    add("coat", skin(q["P"], q["W"]), q["F"], plain("coat", (.075, .115, .17), .85))
+if "sword" in opts:
+    # Shows a sword where the game hangs it on the back.
+    q = np.load(os.path.join(HERE, "local", opts["sword"] + "_on_back.npz"))
+    steel = painted("sword", os.path.join(ART, opts["sword"].replace("_", "-").replace("-on-back", ""), "output", "ce_" + opts["sword"]))
+    for k in ("handle", "scabbard"):
+        W = np.zeros((len(q[k + "|P"]), 28))
+        W[:, 10] = 1
+        P, N = skin(q[k + "|P"], W, q[k + "|N"])
+        add(k, P, q[k + "|T"], steel, q[k + "|UV"], N)
 
 w = bpy.data.worlds.new("w")
 sc.world = w

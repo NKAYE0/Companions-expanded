@@ -1670,6 +1670,186 @@
 		</Equipments>
 	</NPCCharacter>
 	<NPCCharacter
+		id="ce_trunks"
+		name="{=ce_name_trunks}Trunks"
+		voice="softspoken"
+		age="23"
+		level="27"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.empire"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="23" weight="0.2" build="0.62" key="0000180F00B4100B779474A4ADB36789B56A79376BB49848833939687A669346009A50030978994C0000037F0000000F0000003704914001000000004F307042" />
+			<BodyPropertiesMax version="4" age="23" weight="0.2" build="0.62" key="0000180F00B4100B779474A4ADB36789B56A79376BB49848833939687A669346009A50030978994C0000037F0000000F0000003704914001000000004F307042" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="1" />
+			<Trait id="Valor" value="2" />
+			<Trait id="Mercy" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="270" />
+			<skill id="TwoHanded" value="240" />
+			<skill id="Throwing" value="60" />
+			<skill id="Riding" value="60" />
+			<skill id="Athletics" value="240" />
+			<skill id="Scouting" value="80" />
+			<skill id="Tactics" value="110" />
+			<skill id="Charm" value="50" />
+			<skill id="Leadership" value="90" />
+			<skill id="Engineering" value="90" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_trunks_sword" />
+				<equipment slot="Body" id="Item.padded_short_coat" />
+				<equipment slot="Cape" id="Item.ce_trunks_strap" />
+				<equipment slot="Gloves" id="Item.highland_gloves" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
+				<equipment slot="Body" id="Item.sleeveless_padded_short_coat" />
+				<equipment slot="Cape" id="Item.ce_trunks_strap" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_dameon"
+		name="{=ce_name_dameon}Dameon Dragonblood"
+		voice="ironic"
+		age="31"
+		level="24"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.empire"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="31" weight="0.35" build="0.6" key="00020400000020048B7437778888888A878E8769A6A68615AF57123985F025380C8B66C20A66F91600000000000000000000000000000000000000003B643102" />
+			<BodyPropertiesMax version="4" age="31" weight="0.35" build="0.6" key="00020400000020048B7437778888888A878E8769A6A68615AF57123985F025380C8B66C20A66F91600000000000000000000000000000000000000003B643102" />
+		</face>
+		<Traits>
+			<Trait id="Valor" value="1" />
+			<Trait id="Calculating" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="200" />
+			<skill id="TwoHanded" value="120" />
+			<skill id="Polearm" value="140" />
+			<skill id="Riding" value="180" />
+			<skill id="Athletics" value="130" />
+			<skill id="Tactics" value="120" />
+			<skill id="Charm" value="100" />
+			<skill id="Leadership" value="130" />
+			<skill id="Steward" value="50" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.empire_noble_sword_2_t5" />
+				<equipment slot="Item1" id="Item.fortified_kite_shield" />
+				<equipment slot="Body" id="Item.imperial_mail_over_leather" />
+				<equipment slot="Gloves" id="Item.plated_strip_gauntlets" />
+				<equipment slot="Leg" id="Item.plated_strip_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.empire_sword_4_t4" />
+				<equipment slot="Body" id="Item.decorated_short_tunic" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_thog"
+		name="{=ce_name_thog}Thog"
+		voice="curt"
+		age="34"
+		level="22"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.battania"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="34" weight="0.7" build="0.95" key="0005100D80CC14C2A376848BA2B0DCBAA35E85C2BFA06507744160498C8336860F7776030BAC1808A000000000000000000000000000000B000000003DC42002" />
+			<BodyPropertiesMax version="4" age="34" weight="0.7" build="0.95" key="0005100D80CC14C2A376848BA2B0DCBAA35E85C2BFA06507744160498C8336860F7776030BAC1808A000000000000000000000000000000B000000003DC42002" />
+		</face>
+		<Traits>
+			<Trait id="Valor" value="1" />
+			<Trait id="Calculating" value="-2" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="60" />
+			<skill id="TwoHanded" value="50" />
+			<skill id="Polearm" value="150" />
+			<skill id="Throwing" value="250" />
+			<skill id="Athletics" value="240" />
+			<skill id="Scouting" value="160" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.northern_spear_1_t2" />
+				<equipment slot="Item1" id="Item.northern_javelin_2_t3" />
+				<equipment slot="Item2" id="Item.northern_javelin_2_t3" />
+				<equipment slot="Body" id="Item.fur_skirt" />
+				<equipment slot="Leg" id="Item.ragged_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.tattered_rags" />
+				<equipment slot="Leg" id="Item.ragged_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_doug"
+		name="{=ce_name_doug}Doug"
+		voice="ironic"
+		age="38"
+		level="25"
+		default_group="Infantry"
+		is_template="false"
+		is_hero="false"
+		culture="Culture.vlandia"
+		occupation="Wanderer">
+		<face>
+			<BodyProperties version="4" age="38" weight="0.3" build="0.55" key="0002640D800015C68686419F7C4094F0C34E849241831979540256578474C00413214F460C004091762453035012F332000000000000004C000000000B2C2003" />
+			<BodyPropertiesMax version="4" age="38" weight="0.3" build="0.55" key="0002640D800015C68686419F7C4094F0C34E849241831979540256578474C00413214F460C004091762453035012F332000000000000004C000000000B2C2003" />
+		</face>
+		<Traits>
+			<Trait id="Honor" value="-1" />
+			<Trait id="Valor" value="1" />
+			<Trait id="Calculating" value="1" />
+		</Traits>
+		<skills>
+			<skill id="OneHanded" value="220" />
+			<skill id="Bow" value="120" />
+			<skill id="Throwing" value="100" />
+			<skill id="Riding" value="110" />
+			<skill id="Athletics" value="190" />
+			<skill id="Scouting" value="130" />
+			<skill id="Tactics" value="120" />
+			<skill id="Roguery" value="180" />
+			<skill id="Charm" value="80" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.broad_arming_sword_t4" />
+				<equipment slot="Item1" id="Item.western_throwing_axe_1_t1" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Gloves" id="Item.padded_vambrace" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
+				<equipment slot="Body" id="Item.leather_coat_over_cloth" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
 		id="ce_aldric"
 		name="{=ce_name_aldric}Ser Aldric Vane"
 		voice="curt"
