@@ -1691,13 +1691,13 @@
 		</Traits>
 		<skills>
 			<skill id="OneHanded" value="270" />
-			<skill id="TwoHanded" value="240" />
+			<skill id="TwoHanded" value="120" />
 			<skill id="Throwing" value="60" />
 			<skill id="Riding" value="60" />
-			<skill id="Athletics" value="240" />
+			<skill id="Athletics" value="250" />
 			<skill id="Scouting" value="80" />
 			<skill id="Tactics" value="110" />
-			<skill id="Charm" value="50" />
+			<skill id="Charm" value="90" />
 			<skill id="Leadership" value="90" />
 			<skill id="Engineering" value="90" />
 		</skills>
@@ -1734,6 +1734,7 @@
 		</face>
 		<Traits>
 			<Trait id="Valor" value="1" />
+			<Trait id="Generosity" value="-1" />
 			<Trait id="Calculating" value="1" />
 		</Traits>
 		<skills>
@@ -1743,8 +1744,8 @@
 			<skill id="Riding" value="180" />
 			<skill id="Athletics" value="130" />
 			<skill id="Tactics" value="120" />
-			<skill id="Charm" value="100" />
-			<skill id="Leadership" value="130" />
+			<skill id="Charm" value="10" />
+			<skill id="Leadership" value="80" />
 			<skill id="Steward" value="50" />
 		</skills>
 		<Equipments>

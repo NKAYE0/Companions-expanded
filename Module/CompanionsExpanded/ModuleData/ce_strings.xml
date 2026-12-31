@@ -292,14 +292,14 @@
 	<string id="ce_bio.ce_asirpa" text="{=ce_asirpa_bio}A young huntress from the far north, wrapped in a white fur cloak a size too big for her. Asirpa can follow any trail and seldom needs a second arrow, and she does not forgive those who harm the innocent." />
 	<!-- Edward Kenway -->
 	<string id="prebackstory.ce_edward" text="{=ce_edward_pre}Evening. You look like someone with coin to spend and trouble to spend it on." />
-	<string id="backstory_a.ce_edward" text="{=ce_edward_a}Edward Kenway, out of Wales by way of every port that would have me. I went to sea to come home a rich man. I have been rich four times now. It never keeps." />
+	<string id="backstory_a.ce_edward" text="{=ce_edward_a}Edward Kenway, I went to sea to come home a rich man. I have been rich four times now. It never keeps." />
 	<string id="backstory_b.ce_edward" text="" />
 	<string id="backstory_c.ce_edward" text="" />
 	<string id="response_1.ce_edward" text="{=ce_edward_r1}Then let us make it five." />
 	<string id="response_2.ce_edward" text="{=ce_edward_r2}And what do you do when the coin runs out?" />
 	<string id="ce_answer_1.ce_edward" text="{=ce_edward_d1}Now that is how you talk to a pirate! Name a fair share and I am your man." />
 	<string id="backstory_d.ce_edward" text="{=ce_edward_d}Find more. There is always a fatter ship. So what are you offering?" />
-	<string id="ce_bio.ce_edward" text="{=ce_edward_bio}A Welsh sailor who found that piracy paid better. Edward Kenway has a quick blade, a quicker tongue, and has never once walked away from a profit." />
+	<string id="ce_bio.ce_edward" text="{=ce_edward_bio}A sailor who found that piracy paid better. Edward Kenway has a quick blade, a quicker tongue, and has never once walked away from a profit." />
 	<!-- James Vanor -->
 	<string id="prebackstory.ce_vanor" text="{=ce_vanor_pre}Sit, sit. If you're buying, I'm the best company in the room." />
 	<string id="backstory_a.ce_vanor" text="{=ce_vanor_a}James Vanor. I swabbed decks, then I robbed them, and I was good at both. Then my captain and I disagreed over a chest of silver, and I woke up on a beach with my blade and nine coins. I have since lost the nine coins." />
@@ -369,15 +369,15 @@
 	<string id="ce_answer_1.ce_trunks" text="{=ce_trunks_d1}Then I am with you. My hands still know how to use this sword, even if I cannot say who taught them." />
 	<string id="backstory_d.ce_trunks" text="{=ce_trunks_d}Nothing. When I try, there is only the dark, and then I am reaching for my sword. So, could you use someone who knows how to hold one?" />
 	<string id="ce_bio.ce_trunks" text="{=ce_trunks_bio}A blue-haired young swordsman who remembers nothing but his name. Trunks woke up in this land with his sword beside him, and whatever happened before that left him afraid of the dark." />
-	<string id="prebackstory.ce_dameon" text="{=ce_dameon_pre}Careful with that cup. The hand holding it belongs to a line older than your kingdom." />
-	<string id="backstory_a.ce_dameon" text="{=ce_dameon_a}I am Dameon Dragonblood. My forefathers rode dragons over Valyria while yours were counting sheep. The Doom took our towers, but it did not take our blood. I intend to remind the world of that." />
+	<string id="prebackstory.ce_dameon" text="{=ce_dameon_pre}I am Dameon Dragonblood. My forefathers rode dragons over Valyria while yours were counting sheep. The Doom took our towers, but it did not take our blood. I intend to remind the world of that." />
+	<string id="backstory_a.ce_dameon" text="" />
 	<string id="backstory_b.ce_dameon" text="" />
 	<string id="backstory_c.ce_dameon" text="" />
 	<string id="response_1.ce_dameon" text="{=ce_dameon_r1}Then let us remind them together." />
 	<string id="response_2.ce_dameon" text="{=ce_dameon_r2}And where is your dragon now?" />
 	<string id="ce_answer_1.ce_dameon" text="{=ce_dameon_d1}At last, someone with vision. You shall have my sword. Try to be worthy of it." />
 	<string id="backstory_d.ce_dameon" text="{=ce_dameon_d}Dead, like everything great. You have a sharp tongue. I have killed men for less, and served worse. So, which will it be?" />
-	<string id="ce_bio.ce_dameon" text="{=ce_dameon_bio}A proud son of old Valyria who has the silver hair, the sword and the temper, and lacks only the dragon. Dameon never lets anyone forget where his blood comes from." />
+	<string id="ce_bio.ce_dameon" text="{=ce_dameon_bio}A proud son of Valyria who has the silver hair, the purple eyes and lacks only the dragon. Dameon never lets anyone forget where his blood comes from." />
 	<string id="prebackstory.ce_thog" text="{=ce_thog_pre}Thog see you. You see Thog. Good." />
 	<string id="backstory_a.ce_thog" text="{=ce_thog_a}Thog from cold place. Big cave. Thog throw spear, big beast fall down, everybody eat. Then beast all gone. Everybody gone. Now Thog hungry." />
 	<string id="backstory_b.ce_thog" text="" />
