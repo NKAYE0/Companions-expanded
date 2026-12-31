@@ -5,7 +5,6 @@ using TaleWorlds.CampaignSystem.Encounters;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
-using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
 {
@@ -128,7 +127,7 @@ namespace CompanionsExpanded
                 if (_hasTalked)
                     return;
                 _hasTalked = true;
-                QuestMap.Talk(MBObjectManager.Instance.GetObject<CharacterObject>(LordArmy.LordId));
+                QuestMap.Talk(QuestArmy.Gorse.Leader);
             }
             else if (quest.IsSettled)
             {
@@ -155,7 +154,7 @@ namespace CompanionsExpanded
             if (!quest.Army.IsActive || quest.Army.MapEvent != null || PlayerEncounter.Current != null)
                 return;
             _isBeaten = false;
-            LordArmy.Hunt(quest.Army, quest.Town);
+            QuestArmy.Gorse.Hunt(quest.Army, quest.Town);
         }
 
         private void EndInDefeat(LordBattleQuest quest)
@@ -165,7 +164,7 @@ namespace CompanionsExpanded
             _isDone = true;
             _captor = quest.Army;
             if (_captor != null && _captor.IsActive)
-                LordArmy.Patrol(_captor, quest.Town);
+                QuestArmy.Patrol(_captor, quest.Town);
             quest.Fail();
         }
 
@@ -173,7 +172,7 @@ namespace CompanionsExpanded
         {
             if (_captor == null || !QuestMap.IsFree())
                 return;
-            LordArmy.Disband(_captor);
+            QuestArmy.Disband(_captor);
             _captor = null;
         }
 
@@ -186,7 +185,7 @@ namespace CompanionsExpanded
 
         private static bool IsLord()
         {
-            return CharacterObject.OneToOneConversationCharacter?.StringId == LordArmy.LordId;
+            return CharacterObject.OneToOneConversationCharacter?.StringId == QuestArmy.Gorse.LeaderId;
         }
 
         private void AddDialogue(CampaignGameStarter starter)

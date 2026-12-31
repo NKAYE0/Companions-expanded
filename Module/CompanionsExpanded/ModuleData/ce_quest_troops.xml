@@ -532,4 +532,322 @@
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>
+	<!-- The mounted white walker who leads the horde at Hardhome. -->
+	<NPCCharacter
+		id="ce_white_walker_rider"
+		name="{=ce_white_walker_rider}White Walker Rider"
+		level="41"
+		default_group="Cavalry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sturgia"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_sturgia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="300" />
+			<skill id="Riding" value="250" />
+			<skill id="OneHanded" value="300" />
+			<skill id="TwoHanded" value="300" />
+			<skill id="Polearm" value="300" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="100" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+				<equipment slot="Horse" id="Item.noble_horse" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The people the quests send the player to. -->
+	<NPCCharacter
+		id="ce_aemon"
+		name="{=ce_aemon}Maester Aemon"
+		age="98"
+		level="5"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sturgia"
+		occupation="Townsfolk">
+		<face>
+			<BodyProperties version="4" age="98" weight="0.15" build="0.2" key="0008D004002C0A4848DA6C5888588CD84762A6762D85B76377895735A7473CBE0073B6030788D97600000000000000000000000000000000000000005EDC5102" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="10" />
+			<skill id="Riding" value="5" />
+			<skill id="OneHanded" value="5" />
+			<skill id="TwoHanded" value="5" />
+			<skill id="Polearm" value="5" />
+			<skill id="Bow" value="5" />
+			<skill id="Crossbow" value="5" />
+			<skill id="Throwing" value="5" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Body" id="Item.monk_robe" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.monk_robe" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_sword_keeper"
+		name="{=ce_sword_keeper}Bjarka the Seeress"
+		is_female="true"
+		age="58"
+		level="10"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sturgia"
+		occupation="Townsfolk">
+		<face>
+			<BodyProperties version="4" age="58" weight="0.3" build="0.35" key="0002500C4E00000FC74A725397B6ACE53A397B688793B648490618BAB889476B04A8B6460A879A8A0000000000000000000000000000000000000000534C40C2" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="30" />
+			<skill id="Riding" value="5" />
+			<skill id="OneHanded" value="40" />
+			<skill id="TwoHanded" value="20" />
+			<skill id="Polearm" value="30" />
+			<skill id="Bow" value="5" />
+			<skill id="Crossbow" value="5" />
+			<skill id="Throwing" value="5" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Head" id="Item.ce_seeress_crown" />
+				<equipment slot="Body" id="Item.ce_seeress_dress" />
+				<equipment slot="Cape" id="Item.ce_seeress_beads" />
+				<equipment slot="Gloves" id="Item.ce_seeress_wraps" />
+				<equipment slot="Leg" id="Item.ce_seeress_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Head" id="Item.ce_seeress_crown" />
+				<equipment slot="Body" id="Item.ce_seeress_dress" />
+				<equipment slot="Cape" id="Item.ce_seeress_beads" />
+				<equipment slot="Gloves" id="Item.ce_seeress_wraps" />
+				<equipment slot="Leg" id="Item.ce_seeress_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The dragon rider in the ruins of Valyria. -->
+	<NPCCharacter
+		id="ce_valahor"
+		name="{=ce_valahor}Valahor the Last Dragonking"
+		age="53"
+		level="51"
+		default_group="Cavalry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Bandit">
+		<face>
+			<BodyProperties version="4" age="53" weight="0.6" build="0.7" key="0002B80000002143FC7664876753888A7577866254C69603C4B647398C95A03700AA96030AA7497300000000000000000000000000000000000000003B4C3002" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="330" />
+			<skill id="Riding" value="330" />
+			<skill id="OneHanded" value="330" />
+			<skill id="TwoHanded" value="330" />
+			<skill id="Polearm" value="330" />
+			<skill id="Bow" value="330" />
+			<skill id="Crossbow" value="330" />
+			<skill id="Throwing" value="330" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.aserai_2haxe_3_t5" />
+				<equipment slot="Body" id="Item.coat_of_plates_over_mail" />
+				<equipment slot="Leg" id="Item.mail_chausses" />
+				<equipment slot="Horse" id="Item.noble_horse" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.coat_of_plates_over_mail" />
+				<equipment slot="Leg" id="Item.mail_chausses" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The leader of the brigands in the south. -->
+	<NPCCharacter
+		id="ce_vulture_king"
+		name="{=ce_vulture_king}The Vulture King"
+		level="36"
+		default_group="Cavalry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.aserai"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_aserai" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="180" />
+			<skill id="Riding" value="220" />
+			<skill id="OneHanded" value="240" />
+			<skill id="TwoHanded" value="200" />
+			<skill id="Polearm" value="200" />
+			<skill id="Bow" value="60" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="180" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.aserai_sword_7_t5" />
+				<equipment slot="Item1" id="Item.desert_oval_shield" />
+				<equipment slot="Item2" id="Item.desert_throwing_knife" />
+				<equipment slot="Head" id="Item.closed_desert_helmet_with_mail" />
+				<equipment slot="Cape" id="Item.desert_scale_shoulders" />
+				<equipment slot="Body" id="Item.desert_lamellar" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+				<equipment slot="Horse" id="Item.aserai_horse" />
+				<equipment slot="HorseHarness" id="Item.desert_cloth_harness" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Head" id="Item.closed_desert_helmet_with_mail" />
+				<equipment slot="Body" id="Item.desert_lamellar" />
+				<equipment slot="Leg" id="Item.strapped_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The lord with a price on his head, and his guests. -->
+	<NPCCharacter
+		id="ce_feast_lord"
+		name="{=ce_feast_lord}Lord Casimir Vael"
+		age="52"
+		level="26"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_empire" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="120" />
+			<skill id="Riding" value="120" />
+			<skill id="OneHanded" value="180" />
+			<skill id="TwoHanded" value="140" />
+			<skill id="Polearm" value="120" />
+			<skill id="Bow" value="40" />
+			<skill id="Crossbow" value="40" />
+			<skill id="Throwing" value="60" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+				<equipment slot="Body" id="Item.imperial_robes" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.imperial_robes" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_feast_guest"
+		name="{=ce_feast_guest}Feast Guest"
+		level="6"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_empire" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="40" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="25" />
+			<skill id="TwoHanded" value="15" />
+			<skill id="Polearm" value="15" />
+			<skill id="Bow" value="5" />
+			<skill id="Crossbow" value="5" />
+			<skill id="Throwing" value="10" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.gladius_b" />
+				<equipment slot="Body" id="Item.fine_town_tunic" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.seax" />
+				<equipment slot="Body" id="Item.decorated_short_tunic" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.hooked_cleaver" />
+				<equipment slot="Body" id="Item.tassled_southern_robes" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.celtic_dagger" />
+				<equipment slot="Body" id="Item.fine_town_tunic" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.fine_town_tunic" />
+				<equipment slot="Leg" id="Item.fine_town_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_feast_lady"
+		name="{=ce_feast_lady}Feast Guest"
+		is_female="true"
+		level="6"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_empire" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="40" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="20" />
+			<skill id="TwoHanded" value="10" />
+			<skill id="Polearm" value="10" />
+			<skill id="Bow" value="5" />
+			<skill id="Crossbow" value="5" />
+			<skill id="Throwing" value="10" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.gladius_b" />
+				<equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+				<equipment slot="Leg" id="Item.ladys_shoe" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.celtic_dagger" />
+				<equipment slot="Body" id="Item.vlandian_corset_dress" />
+				<equipment slot="Leg" id="Item.ladys_shoe" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.gladius_b" />
+				<equipment slot="Body" id="Item.fine_southern_dress" />
+				<equipment slot="Leg" id="Item.ladys_shoe" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.seax" />
+				<equipment slot="Body" id="Item.empire_dress_b" />
+				<equipment slot="Leg" id="Item.ladys_shoe" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
+				<equipment slot="Leg" id="Item.ladys_shoe" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
 </NPCCharacters>

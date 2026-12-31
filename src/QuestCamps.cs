@@ -82,8 +82,14 @@ namespace CompanionsExpanded
         // Gives the town a quest uses, or null if this map has none.
         public static Settlement FindTown(string quest)
         {
-            Settlement town = Towns.TryGetValue(quest, out string id) ? Settlement.Find(id) : null;
+            Settlement town = FindPlace(quest);
             return town != null && town.IsTown ? town : null;
+        }
+
+        // Gives the town, castle or village a quest uses, or null if this map has none.
+        public static Settlement FindPlace(string quest)
+        {
+            return Towns.TryGetValue(quest, out string id) ? Settlement.Find(id) : null;
         }
 
         private static IEnumerable<Settlement> Fitting(CampHunt hunt)

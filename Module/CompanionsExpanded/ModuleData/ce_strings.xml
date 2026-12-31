@@ -769,4 +769,247 @@
 	<string id="ce_study.log_start" text="{=ce_study_log_start}Edric Wexley needs books to finish his studies. The library in {TOWN} has what he wants, for about {COST} gold. I can buy them from the town menu." />
 	<string id="ce_study.log_done" text="{=ce_study_log_done}I bought Edric his books. He has hardly looked up since, and he is much the better for it." />
 	<string id="ce_study.log_lost" text="{=ce_study_log_lost}Edric Wexley is no longer with me, so there is nobody to buy the books for." />
+	<string id="ce_stars.title" text="{=ce_stars_title}Change Your Stars" />
+	<string id="ce_stars.speak" text="{=ce_stars_speak}Do you have a moment? There is something I have been meaning to ask, and I would sooner say it now than lie awake on it." />
+	<string id="ce_stars.ask" text="{=ce_stars_ask}You wanted to ask me something, Willim?" />
+	<string id="ce_stars.story" text="{=ce_stars_story}It is about tournaments. I want to enter as many as I can, in every town that will have me. I have a borrowed name and a dent in my armour from every one so far, and I have never won." />
+	<string id="ce_stars.place" text="{=ce_stars_place}I do not want anybody to win it for me. I want to be the last one standing, just once, and know that a thatcher's son did that. I want to be a champion." />
+	<string id="ce_stars.offer" text="{=ce_stars_offer}Would you take me to a town that is holding one? Any town will do. I will see to the rest." />
+	<string id="ce_stars.accept" text="{=ce_stars_accept}Then we will find you a tournament. Go and win it." />
+	<string id="ce_stars.refuse" text="{=ce_stars_refuse}Not now. We have real battles to think about." />
+	<string id="ce_stars.accepted" text="{=ce_stars_accepted}You mean it? Then I had better hammer out this armour. And if we meet in the arena, do not go easy on me. I will not go easy on you." />
+	<string id="ce_stars.refused" text="{=ce_stars_refused}Of course. I can wait. I am used to being told to wait." />
+	<string id="ce_stars.remind" text="{=ce_stars_remind}How do we make a champion of you?" />
+	<string id="ce_stars.reminded" text="{=ce_stars_reminded}Find a town that is holding a tournament. Fight in it yourself or watch from the stands, and I will put my name down too. If I lose, we find another one. I do not mind losing. I mind stopping." />
+	<string id="ce_stars.won" text="{=ce_stars_won}I won. Did you see it? I won! They were all shouting my name. Well, the name I gave them. But it was me inside the armour!" />
+	<string id="ce_stars.thanks" text="{=ce_stars_thanks}You earned every bit of it. You are a champion, Willim." />
+	<string id="ce_stars.farewell" text="{=ce_stars_farewell}A champion. Say it again. No, do not, I will only cry. Here, this is for you. I would still be outside the gate arguing about my grandfather if you had not brought me in." />
+	<string id="ce_stars.log_start" text="{=ce_stars_log_start}Willim Thatcher dreams of becoming a champion. I should take him to a town that is holding a tournament. Whether I fight in it or only watch, he will enter too. He has to win it himself." />
+	<string id="ce_stars.log_won" text="{=ce_stars_log_won}Willim has won a tournament! He will want to talk about it." />
+	<string id="ce_stars.log_done" text="{=ce_stars_log_done}Willim Thatcher is a champion. He gave me 10,000 gold as thanks, and he walks a little taller now." />
+	<string id="ce_stars.log_lost" text="{=ce_stars_log_lost}Willim Thatcher is no longer with me. He will have to find his own way to the arena." />
+	<string id="ce_dead.title" text="{=ce_dead_title}Tales of the Dead" />
+	<string id="ce_dead.ask" text="{=ce_dead_ask}Something on your mind, Daryl?" />
+	<string id="ce_dead.story" text="{=ce_dead_story}Yeah. People keep talking. Every inn, every fire we stop at. Dead men walking around up north, and something worse leading them. White walkers, they call them." />
+	<string id="ce_dead.place" text="{=ce_dead_place}I have tracked about everything there is. Never tracked something that was already dead. Could be it is just talk to scare kids. Could be it ain't." />
+	<string id="ce_dead.offer" text="{=ce_dead_offer}The men at {TOWN} live right up against it. They would know. You want to go and ask?" />
+	<string id="ce_dead.accept" text="{=ce_dead_accept}We will ride to Castle Black and find out." />
+	<string id="ce_dead.refuse" text="{=ce_dead_refuse}They are only stories. Let it go." />
+	<string id="ce_dead.accepted" text="{=ce_dead_accepted}Alright. I will pack more bolts." />
+	<string id="ce_dead.refused" text="{=ce_dead_refused}Maybe. I still ain't sleeping with my back to the north." />
+	<string id="ce_dead.remind" text="{=ce_dead_remind}What do we do about the dead?" />
+	<string id="ce_dead.reminded" text="{=ce_dead_reminded}Go to {TOWN}. Ask somebody who has seen them." />
+	<string id="ce_dead.reminded_horde" text="{=ce_dead_reminded_horde}They are out there around {PLACE}. They see us, they come. So bring everybody." />
+	<string id="ce_dead.visit" text="{=ce_dead_visit}Ask Maester Aemon about the dead" />
+	<string id="ce_dead.visit_closed" text="{=ce_dead_visit_closed}The dead hold Castle Black. There is nobody left here to ask." />
+	<string id="ce_dead.aemon" text="{=ce_dead_aemon}Come closer, please. My eyes left me long ago. You have the step of somebody with a question, and nobody rides this far north for the food." />
+	<string id="ce_dead.asking" text="{=ce_dead_asking}Are the tales true, Maester? Do the dead walk?" />
+	<string id="ce_dead.truth" text="{=ce_dead_truth}They are true. I have heard it from men who stood and fought them, and from men who ran, and they all told me the same thing in the same voice. The threat is real." />
+	<string id="ce_dead.gather" text="{=ce_dead_gather}There is worse. Our rangers speak of a great horde of the dead massing at {PLACE}. Hundreds of them, with a white walker riding at their head." />
+	<string id="ce_dead.promise" text="{=ce_dead_promise}Then we will stop them there." />
+	<string id="ce_dead.warn" text="{=ce_dead_warn}Take every soldier you can feed. The dead do not tire and they do not bargain, and they will never run from you. I will sit up tonight and listen for the horn." />
+	<string id="ce_dead.warn_deadly" text="{=ce_dead_warn_deadly}Take every soldier you can feed. The dead do not tire, they do not bargain, and they take no prisoners. If you fall out there, nobody will be able to ransom you. I will sit up tonight and listen for the horn." />
+	<string id="ce_dead.army" text="{=ce_dead_army}The Horde of the Dead" />
+	<string id="ce_dead.leader" text="{=ce_dead_leader}(The white walker looks down at you from its dead horse. It does not speak. Behind it, four hundred dead men turn their heads at the same time.)" />
+	<string id="ce_dead.fight" text="{=ce_dead_fight}Hold the line! Nobody runs!" />
+	<string id="ce_dead.won" text="{=ce_dead_won}So it was true. All of it. I kept looking at their faces, in case I knew one." />
+	<string id="ce_dead.thanks" text="{=ce_dead_thanks}You did not have to see that with me." />
+	<string id="ce_dead.farewell" text="{=ce_dead_farewell}Yeah, I did. You said we look after our own. Figured that was just something people say. Guess it ain't." />
+	<string id="ce_dead.log_start" text="{=ce_dead_log_start}Daryl wants to know whether the tales of white walkers are true. We should ask at {TOWN}." />
+	<string id="ce_dead.log_told" text="{=ce_dead_log_told}Maester Aemon says the threat is real. A white walker is gathering a horde of 400 dead around {PLACE}. They will attack me on sight whatever the odds, and they never retreat. Their losses are replaced every day, so I have to beat them in one battle." />
+	<string id="ce_dead.log_deadly" text="{=ce_dead_log_deadly}The dead take no prisoners. If they beat me, I will die there." />
+	<string id="ce_dead.log_won" text="{=ce_dead_log_won}The horde at {PLACE} is destroyed. Daryl wants a word." />
+	<string id="ce_dead.log_done" text="{=ce_dead_log_done}The tales were true, and the horde is gone. Daryl Dixon has learned a great deal from it, and he trusts me now." />
+	<string id="ce_dead.log_lost" text="{=ce_dead_log_lost}Daryl Dixon is no longer with me, so nobody is asking about the dead any more." />
+	<string id="ce_boat.title" text="{=ce_boat_title}The Boat" />
+	<string id="ce_boat.ask" text="{=ce_boat_ask}What are you drawing in the dirt, Flokmar?" />
+	<string id="ce_boat.story" text="{=ce_boat_story}A boat! No, no, do not step on her! She came to me while I slept. Long and thin like a snake, with a dragon's head, and she was laughing at the sea." />
+	<string id="ce_boat.place" text="{=ce_boat_place}But I cannot build her out of a dream. I have tried. I need {MATERIALS}. And happy wood, please. Sad wood leaks." />
+	<string id="ce_boat.offer" text="{=ce_boat_offer}Bring it all to any town with a harbour and I will build her there. Will you? Say yes. She is listening." />
+	<string id="ce_boat.accept" text="{=ce_boat_accept}You will have your wood. Build her." />
+	<string id="ce_boat.refuse" text="{=ce_boat_refuse}I have no use for a boat now." />
+	<string id="ce_boat.accepted" text="{=ce_boat_accepted}Hee hee! Then I will go and find her head. Somewhere there is a tree with a dragon inside it." />
+	<string id="ce_boat.refused" text="{=ce_boat_refused}She says she can wait. She also says you are rude." />
+	<string id="ce_boat.remind" text="{=ce_boat_remind}What do you need for the boat?" />
+	<string id="ce_boat.reminded" text="{=ce_boat_reminded}I still need {MISSING}. Then we go to a town with a harbour. Any harbour!" />
+	<string id="ce_boat.reminded_ready" text="{=ce_boat_reminded_ready}Nothing! We have it all! To a harbour, quickly, before the wood changes its mind!" />
+	<string id="ce_boat.build" text="{=ce_boat_build}Help Flokmar build his boat" />
+	<string id="ce_boat.missing" text="{=ce_boat_missing}You still need {MISSING}." />
+	<string id="ce_boat.built" text="{=ce_boat_built}Look at her! She is not a boat. She is a bird that has agreed to get wet!" />
+	<string id="ce_boat.ship" text="{=ce_boat_ship}The Laughing Dragon" />
+	<string id="ce_boat.log_start" text="{=ce_boat_log_start}Flokmar has dreamed of a longship and wants to build her. He needs {MATERIALS}. Once I have everything, we should go to any town with a harbour." />
+	<string id="ce_boat.log_item" text="{=ce_boat_log_item}{ITEM} for the boat" />
+	<string id="ce_boat.log_done" text="{=ce_boat_log_done}Flokmar has built his boat, the Laughing Dragon. She is the finest longship I have ever seen, and she is mine." />
+	<string id="ce_boat.log_lost" text="{=ce_boat_log_lost}Flokmar is no longer with me, and he took his dreams of boats with him." />
+	<string id="ce_boat.isle_name" text="{=ce_boat_isle_name}Beinland" />
+	<string id="ce_boat.isle_name_rot" text="{=ce_boat_isle_name_rot}Skagos" />
+	<string id="ce_boat.isle_title" text="{=ce_boat_isle_title}The Island of Ice" />
+	<string id="ce_boat.isle_speak" text="{=ce_boat_isle_speak}Come here, come here! I have been talking to the boat, and she has told me where she wants to go." />
+	<string id="ce_boat.isle_ask" text="{=ce_boat_isle_ask}Where does the boat want to go, Flokmar?" />
+	<string id="ce_boat.isle_story" text="{=ce_boat_isle_story}North! On a great voyage! There is an island out there, all ice and black stone. Nothing grows on it and nobody on it smiles. The sea tries to kill you before you can even land. It is horrible. It is perfect!" />
+	<string id="ce_boat.isle_place" text="{=ce_boat_isle_place}They call it {ISLE}. It is a hard place, but it is pure, and it is powerful. The gods have not grown bored of it yet. And in a place like that, perhaps, there is a great treasure." />
+	<string id="ce_boat.isle_offer" text="{=ce_boat_isle_offer}And they have a seeress! A real one. Bjarka, they call her. She is as blind as a stone and she sees everything. Let us sail to {TOWN} and ask her what is hidden there. What do you say?" />
+	<string id="ce_boat.isle_accept" text="{=ce_boat_isle_accept}Then we sail for {ISLE}." />
+	<string id="ce_boat.isle_refuse" text="{=ce_boat_isle_refuse}Not yet. It sounds freezing." />
+	<string id="ce_boat.isle_accepted" text="{=ce_boat_isle_accepted}Ha! Bring a thick coat. And do not eat anything they give you until I have sniffed it." />
+	<string id="ce_boat.isle_refused" text="{=ce_boat_isle_refused}It is freezing! That is the best thing about it!" />
+	<string id="ce_boat.isle_remind" text="{=ce_boat_isle_remind}Where are we sailing?" />
+	<string id="ce_boat.isle_reminded" text="{=ce_boat_isle_reminded}To {TOWN}, on {ISLE}, to find Bjarka the Seeress! She answers questions with questions. So remember: my friend and I went west, when everyone said we were mad. The brave drink with Odin in Valhalla. And if she asks about my friend, well, my friend had such sons!" />
+	<string id="ce_boat.isle_visit" text="{=ce_boat_isle_visit}Visit Bjarka the Seeress" />
+	<string id="ce_boat.isle_wait" text="{=ce_boat_isle_wait}Bjarka will not speak to you again until tomorrow." />
+	<string id="ce_boat.isle_keeper" text="{=ce_boat_isle_keeper}Closer, traveller. (Small bells ring as she turns her head.) Men took the sight from my eyes long ago, and still I see you. I heard your ship coming when she was only a tree." />
+	<string id="ce_boat.isle_what" text="{=ce_boat_isle_what}What do you see, seeress?" />
+	<string id="ce_boat.isle_sword" text="{=ce_boat_isle_sword}Three women sit beneath a great tree and spin a thread for every life. Yours is knotted around a sword. A king laid it in my hands before his last voyage, because I had told him how that voyage would end. I will ask you three things. Answer like a fool, and you may stand out in the wind until tomorrow." />
+	<string id="ce_boat.isle_question_1" text="{=ce_boat_isle_question_1}A young man was told that nothing lay across the sea but the end of the world. So his friend built him a new kind of ship, and he went to look. Which way did he sail?" />
+	<string id="ce_boat.isle_bad_1a" text="{=ce_boat_isle_bad_1a}North, into the ice." />
+	<string id="ce_boat.isle_bad_1b" text="{=ce_boat_isle_bad_1b}Nowhere. He stayed at home." />
+	<string id="ce_boat.isle_good_1" text="{=ce_boat_isle_good_1}West, after the setting sun." />
+	<string id="ce_boat.isle_question_2" text="{=ce_boat_isle_question_2}A warrior dies bravely, with an axe in hand. Where does a warrior like that hope to wake?" />
+	<string id="ce_boat.isle_bad_2a" text="{=ce_boat_isle_bad_2a}At the bottom of the sea." />
+	<string id="ce_boat.isle_bad_2b" text="{=ce_boat_isle_bad_2b}At home, in a warm bed." />
+	<string id="ce_boat.isle_good_2" text="{=ce_boat_isle_good_2}In Valhalla, at Odin's table." />
+	<string id="ce_boat.isle_question_3" text="{=ce_boat_isle_question_3}A farmer made himself a king. In the end his enemies threw him into a pit of snakes, and he died with a smile. What did he know that they did not?" />
+	<string id="ce_boat.isle_bad_3a" text="{=ce_boat_isle_bad_3a}That the bite of a snake cannot kill a king." />
+	<string id="ce_boat.isle_bad_3b" text="{=ce_boat_isle_bad_3b}That his god would lift him out." />
+	<string id="ce_boat.isle_good_3" text="{=ce_boat_isle_good_3}That his sons would come for them." />
+	<string id="ce_boat.isle_wrong" text="{=ce_boat_isle_wrong}No. The gods are laughing, and not with you. Go and stand in the wind. Come back tomorrow, when you have listened to it." />
+	<string id="ce_boat.isle_given" text="{=ce_boat_isle_given}Yes. And they came with every ship in the north behind them. (She touches your cheek, as if she is feeling for a tear.) The sword is yours now. Remember who you weep for, traveller. It will matter at the end. No, do not ask me how your story ends. He asked me that." />
+	<string id="ce_boat.isle_won" text="{=ce_boat_isle_won}Let me see it. Let me see! Oh. Oh, no. I know this sword. He hit me on the head with the flat of it. Twice! So this is where he left it, before he sailed off to those snakes. And he never told me." />
+	<string id="ce_boat.isle_thanks" text="{=ce_boat_isle_thanks}Then it is good that you were here to find it." />
+	<string id="ce_boat.isle_farewell" text="{=ce_boat_isle_farewell}You carry it. I only ever wanted the boats. But let me hold it sometimes, when nobody is looking. Hee hee. He would have hated that." />
+	<string id="ce_boat.isle_log_start" text="{=ce_boat_isle_log_start}Flokmar wants to take his new boat on a great voyage to {ISLE}, an island of ice where he thinks a treasure is hidden. We should sail to {TOWN} and find Bjarka, the seeress who lives there." />
+	<string id="ce_boat.isle_log_won" text="{=ce_boat_isle_log_won}I answered Bjarka the Seeress's three questions, and she gave me the Sword of Kings. Flokmar has not taken his eyes off it." />
+	<string id="ce_boat.isle_log_done" text="{=ce_boat_isle_log_done}The Sword of Kings once belonged to an old friend of Flokmar's. Now it is mine to carry." />
+	<string id="ce_boat.isle_log_lost" text="{=ce_boat_isle_log_lost}Flokmar is no longer with me, and I will not cross that sea without him." />
+	<string id="ce_doom.title" text="{=ce_doom_title}The Ruins of Old Valyria" />
+	<string id="ce_doom.ask" text="{=ce_doom_ask}What do you know about old Valyria, Dameon?" />
+	<string id="ce_doom.story" text="{=ce_doom_story}Everything that can be learned from songs and maps. I have never set foot there. Few have, and fewer came back. The Doom broke the mountains open and boiled the sea in a single day." />
+	<string id="ce_doom.place" text="{=ce_doom_place}What is left of it lies far to the south-east, by {TOWN}. My forefathers had towers there, with dragons asleep on the roofs. I have described it a hundred times. I am tired of describing something I have never seen." />
+	<string id="ce_doom.offer" text="{=ce_doom_offer}Take me there. I want to stand in the home of my forefathers." />
+	<string id="ce_doom.accept" text="{=ce_doom_accept}Then we will go to the ruins of Valyria." />
+	<string id="ce_doom.refuse" text="{=ce_doom_refuse}That is a long way to go to look at rubble." />
+	<string id="ce_doom.accepted" text="{=ce_doom_accepted}Good. You may be the first person in four hundred years to go there with somebody who belongs." />
+	<string id="ce_doom.refused" text="{=ce_doom_refused}Rubble. I will remember that you said that." />
+	<string id="ce_doom.remind" text="{=ce_doom_remind}Which way are the ruins?" />
+	<string id="ce_doom.reminded" text="{=ce_doom_reminded}Far to the south-east, by {TOWN}. You will know it when you see it. Everything else will have stopped growing." />
+	<string id="ce_doom.army" text="{=ce_doom_army}Valahor the Last Dragonking" />
+	<string id="ce_doom.log_start" text="{=ce_doom_log_start}Dameon Dragonblood wants to see the home of his forefathers. I should take him to the ruins of old Valyria, by {TOWN}, far to the south-east." />
+	<string id="ce_doom.log_done" text="{=ce_doom_log_done}We have reached the ruins of old Valyria. Dameon has gone very quiet." />
+	<string id="ce_doom.log_lost" text="{=ce_doom_log_lost}Dameon Dragonblood is no longer with me, and I have no reason to visit the ruins alone." />
+	<string id="ce_doom.doom_title" text="{=ce_doom_doom_title}The Doom" />
+	<string id="ce_doom.doom_arrived" text="{=ce_doom_doom_arrived}Look at it. Look at it! The stones are still warm. There was a city here with a thousand towers, and now there is nothing left that is taller than I am." />
+	<string id="ce_doom.doom_sorry" text="{=ce_doom_doom_sorry}I am sorry, Dameon." />
+	<string id="ce_doom.doom_ash" text="{=ce_doom_doom_ash}I used to boast about this place. My blood. My dragons. My towers. This is ash, and I am standing in it, and some of it was people who had my face. I do not think I will ever boast about it again." />
+	<string id="ce_doom.doom_quiet" text="{=ce_doom_doom_quiet}We can leave, if you have seen enough." />
+	<string id="ce_doom.doom_hear" text="{=ce_doom_doom_hear}No. Wait. Be quiet a moment. Do you hear something, in the distance? That is not thunder. Those are wings." />
+	<string id="ce_doom.doom_remind" text="{=ce_doom_doom_remind}Where is the dragon now?" />
+	<string id="ce_doom.doom_reminded" text="{=ce_doom_doom_reminded}Somewhere over {TOWN}, and he has seen us. He will come to you. Spread the men out, bring every bow we have, and do not stand near anything that burns." />
+	<string id="ce_doom.doom_leader" text="{=ce_doom_doom_leader}You walk on the graves of kings. I am Valahor, the last dragonking, and this is Draeghar. We have been alone here for a very long time, and he is hungry." />
+	<string id="ce_doom.doom_fight" text="{=ce_doom_doom_fight}Then let us see whether a dragon can bleed. To arms!" />
+	<string id="ce_doom.doom_beaten" text="{=ce_doom_doom_beaten}Draeghar has left me. So this is how the last dragonking ends, on his knees in the ash. What will you do with me?" />
+	<string id="ce_doom.doom_steal" text="{=ce_doom_doom_steal}You are my prisoner, and your sword is mine. (Take Valahor and his sword Despair.)" />
+	<string id="ce_doom.doom_spare" text="{=ce_doom_doom_spare}You are my prisoner. Your sword can stay here with your kings. (Take only Valahor.)" />
+	<string id="ce_doom.doom_stolen" text="{=ce_doom_doom_stolen}Its name is Despair. Carry it for a while, and you will learn why." />
+	<string id="ce_doom.doom_spared" text="{=ce_doom_doom_spared}You leave it? Then there is still one person alive who knows what a grave is. I will walk with you." />
+	<string id="ce_doom.doom_send" text="{=ce_doom_doom_send}No army will march on a dragon without you. Lead your troops into this battle yourself." />
+	<string id="ce_doom.doom_won" text="{=ce_doom_doom_won}A dragonking. All my life I have told people that I was one, and there he was. Mad, and alone, and sleeping in the ash. That is what the blood comes to when there is nothing else left." />
+	<string id="ce_doom.doom_thanks" text="{=ce_doom_doom_thanks}You are more than your blood, Dameon." />
+	<string id="ce_doom.doom_farewell" text="{=ce_doom_doom_farewell}I believe that you mean that. I came here to find my family, and I think I have been riding with it for some time. Do not tell the others I said so." />
+	<string id="ce_doom.doom_log_start" text="{=ce_doom_doom_log_start}Dameon is shaken by what is left of his homeland." />
+	<string id="ce_doom.doom_log_rider" text="{=ce_doom_doom_log_rider}Valahor, who calls himself the last dragonking, has found us in the ruins. He rides the dragon Draeghar, and he will attack my party whatever the odds. My whole party can fight him, but I have to lead them in person. If he beats us, he will still be here when I come back." />
+	<string id="ce_doom.doom_log_sword" text="{=ce_doom_doom_log_sword}Valahor is beaten and is now my prisoner. I have taken his sword, Despair." />
+	<string id="ce_doom.doom_log_no_sword" text="{=ce_doom_doom_log_no_sword}Valahor is beaten and is now my prisoner. I left his sword in the ruins." />
+	<string id="ce_doom.doom_log_won" text="{=ce_doom_doom_log_won}Dameon wants to talk about what happened." />
+	<string id="ce_doom.doom_log_done" text="{=ce_doom_doom_log_done}Dameon has seen what is left of old Valyria. He calls me family now, though only when nobody else can hear." />
+	<string id="ce_doom.doom_log_lost" text="{=ce_doom_doom_log_lost}Dameon Dragonblood is no longer with me." />
+	<string id="ce_bounty.title" text="{=ce_bounty_title}Dead or Alive" />
+	<string id="ce_bounty.speak" text="{=ce_bounty_speak}Got a letter you might like. It has a number at the bottom." />
+	<string id="ce_bounty.ask" text="{=ce_bounty_ask}Any word from your old employer, Django?" />
+	<string id="ce_bounty.story" text="{=ce_bounty_story}Matter of fact, yes. The man who taught me this trade still writes to me. He finds the names, I find the people. There is a new name." />
+	<string id="ce_bounty.place" text="{=ce_bounty_place}A woodland bandit, holed up in a forest hideout {DIRECTION} of {TOWN}. He has robbed every cart on that road and buried most of the drivers. This one is wanted dead. Nobody is paying for alive." />
+	<string id="ce_bounty.offer" text="{=ce_bounty_offer}I could go alone, but he has friends. You help me clear them out, I collect the money, and you get your cut. Interested?" />
+	<string id="ce_bounty.accept" text="{=ce_bounty_accept}Show me where he is hiding." />
+	<string id="ce_bounty.refuse" text="{=ce_bounty_refuse}Not this time." />
+	<string id="ce_bounty.accepted" text="{=ce_bounty_accepted}I marked it on your map. Bring people who can hit something behind a tree." />
+	<string id="ce_bounty.refused" text="{=ce_bounty_refused}Suit yourself. He is not going anywhere." />
+	<string id="ce_bounty.remind" text="{=ce_bounty_remind}Where is that woodland bandit?" />
+	<string id="ce_bounty.reminded" text="{=ce_bounty_reminded}In a hideout {DIRECTION} of {TOWN}. It is on your map. Make sure I am with you, or we have nobody to claim the money." />
+	<string id="ce_bounty.won" text="{=ce_bounty_won}That is him. A little less talkative than the sheet said." />
+	<string id="ce_bounty.thanks" text="{=ce_bounty_thanks}What about the money?" />
+	<string id="ce_bounty.farewell" text="{=ce_bounty_farewell}I will see to the paperwork, you never have to hand in a thing. Here is your cut. And I will let you know when the next letter comes." />
+	<string id="ce_bounty.log_start" text="{=ce_bounty_log_start}Django has heard of a bounty on a woodland bandit in a forest hideout {DIRECTION} of {TOWN}. He is wanted dead. I should clear the hideout with Django in my party." />
+	<string id="ce_bounty.log_won" text="{=ce_bounty_log_won}The woodland bandit is dead. Django will see to the bounty." />
+	<string id="ce_bounty.log_done" text="{=ce_bounty_log_done}Django collected the bounty on the woodland bandit. My cut was 15,000 gold." />
+	<string id="ce_bounty.log_lost" text="{=ce_bounty_log_lost}Django is no longer with me, and his letters go with him." />
+	<string id="ce_bounty.king_title" text="{=ce_bounty_king_title}Dead or Alive: The Kingswood Outlaws" />
+	<string id="ce_bounty.king_speak" text="{=ce_bounty_king_speak}Another letter came. This one has three numbers at the bottom." />
+	<string id="ce_bounty.king_ask" text="{=ce_bounty_king_ask}Is there another bounty, Django?" />
+	<string id="ce_bounty.king_story" text="{=ce_bounty_king_story}Three of them. The outlaws in the kingswood have been busy, and now somebody rich has lost a cousin. Every one of their leaders has a price on his head." />
+	<string id="ce_bounty.king_place" text="{=ce_bounty_king_place}They keep three hideouts in there, and they cover for each other. If we only burn out one, the other two get careful. So we do all three." />
+	<string id="ce_bounty.king_offer" text="{=ce_bounty_king_offer}Fifteen thousand for each of them. That is forty-five for the set. You in?" />
+	<string id="ce_bounty.king_accept" text="{=ce_bounty_king_accept}All three of them, then." />
+	<string id="ce_bounty.king_refuse" text="{=ce_bounty_king_refuse}Not this time." />
+	<string id="ce_bounty.king_accepted" text="{=ce_bounty_king_accepted}I like a job with a round number in it. All three are on your map." />
+	<string id="ce_bounty.king_refused" text="{=ce_bounty_king_refused}They will keep. Outlaws are like damp." />
+	<string id="ce_bounty.king_remind" text="{=ce_bounty_king_remind}How many outlaw leaders are left?" />
+	<string id="ce_bounty.king_reminded" text="{=ce_bounty_king_reminded}{COUNT} to go. The nearest is {DIRECTION} of {TOWN}, and it is on your map. Keep me with you when we go in." />
+	<string id="ce_bounty.king_won" text="{=ce_bounty_king_won}That was the last of them. It is awful quiet in the kingswood now. I think I like it." />
+	<string id="ce_bounty.king_thanks" text="{=ce_bounty_king_thanks}And the reward?" />
+	<string id="ce_bounty.king_farewell" text="{=ce_bounty_king_farewell}All forty-five, counted twice. My old friend sends his compliments. He says he may have something bigger for us soon." />
+	<string id="ce_bounty.king_task" text="{=ce_bounty_king_task}Kingswood hideouts cleared" />
+	<string id="ce_bounty.king_log_start" text="{=ce_bounty_king_log_start}The leaders of the kingswood outlaws all have bounties on their heads, 15,000 gold each." />
+	<string id="ce_bounty.king_log_task" text="{=ce_bounty_king_log_task}I should clear their hideouts in the kingswood with Django in my party." />
+	<string id="ce_bounty.king_log_won" text="{=ce_bounty_king_log_won}The kingswood outlaws have lost all their leaders. Django will see to the bounties." />
+	<string id="ce_bounty.king_log_done" text="{=ce_bounty_king_log_done}Django collected the bounties on the kingswood outlaws. My cut was 45,000 gold." />
+	<string id="ce_bounty.king_log_lost" text="{=ce_bounty_king_log_lost}Django is no longer with me, and his letters go with him." />
+	<string id="ce_bounty.big_title" text="{=ce_bounty_big_title}Dead or Alive: The Vulture King" />
+	<string id="ce_bounty.big_speak" text="{=ce_bounty_big_speak}You had better sit down for this one. I had to, and I have seen a lot of numbers." />
+	<string id="ce_bounty.big_ask" text="{=ce_bounty_big_ask}You said something bigger was coming, Django?" />
+	<string id="ce_bounty.big_story" text="{=ce_bounty_big_story}It came. There is a man in the south who calls himself the Vulture King. He has no crown and no castle, but he has about two hundred brigands who do what he says." />
+	<string id="ce_bounty.big_place" text="{=ce_bounty_big_place}They are raiding villages around {TOWN}, and lately they have started looking at the towns. The lords down there are frightened, and frightened people pay well." />
+	<string id="ce_bounty.big_offer" text="{=ce_bounty_big_offer}A hundred thousand gold. This will not be a hideout and a dozen drunks. It is an army. What do you say?" />
+	<string id="ce_bounty.big_accept" text="{=ce_bounty_big_accept}Then let us pluck a vulture." />
+	<string id="ce_bounty.big_refuse" text="{=ce_bounty_big_refuse}Two hundred is too many for us now." />
+	<string id="ce_bounty.big_accepted" text="{=ce_bounty_big_accepted}That is the spirit. He will not run from you. A man who calls himself a king cannot be seen to." />
+	<string id="ce_bounty.big_refused" text="{=ce_bounty_big_refused}Fair. Get more people. He is getting more too." />
+	<string id="ce_bounty.big_remind" text="{=ce_bounty_big_remind}Where is the Vulture King?" />
+	<string id="ce_bounty.big_reminded" text="{=ce_bounty_big_reminded}Riding around {TOWN} with about two hundred brigands. He comes for anything that looks worth robbing, and that is us." />
+	<string id="ce_bounty.big_army" text="{=ce_bounty_big_army}The Vulture King's Host" />
+	<string id="ce_bounty.big_leader" text="{=ce_bounty_big_leader}Look what has wandered into my kingdom! I am the Vulture King. Everything between the mountains and the sea is mine, and that includes your boots." />
+	<string id="ce_bounty.big_fight" text="{=ce_bounty_big_fight}There is a price on your head, and I have come to collect it." />
+	<string id="ce_bounty.big_won" text="{=ce_bounty_big_won}A king. I have now killed a king. I may have to charge more." />
+	<string id="ce_bounty.big_thanks" text="{=ce_bounty_big_thanks}I believe there was talk of a hundred thousand." />
+	<string id="ce_bounty.big_farewell" text="{=ce_bounty_big_farewell}There was, and here it is. Every village down there should be pouring you a drink. I hear there is one more name, but he wants to tell me that one in person." />
+	<string id="ce_bounty.big_log_start" text="{=ce_bounty_big_log_start}The so-called Vulture King has gathered about 200 brigands around {TOWN}. There is a bounty of 100,000 gold for beating them. His losses are replaced every day, so I have to beat him in one battle." />
+	<string id="ce_bounty.big_log_won" text="{=ce_bounty_big_log_won}The Vulture King and his host are beaten. Django will see to the bounty." />
+	<string id="ce_bounty.big_log_done" text="{=ce_bounty_big_log_done}Django collected the bounty on the Vulture King. My cut was 100,000 gold." />
+	<string id="ce_bounty.big_log_lost" text="{=ce_bounty_big_log_lost}Django is no longer with me, and his letters go with him." />
+	<string id="ce_bounty.feast_title" text="{=ce_bounty_feast_title}Dead or Alive: Crash the Feast" />
+	<string id="ce_bounty.feast_speak" text="{=ce_bounty_feast_speak}We need to talk, and not where the others can hear. It is the last name. It is a bad one." />
+	<string id="ce_bounty.feast_ask" text="{=ce_bounty_feast_ask}What is the last bounty, Django?" />
+	<string id="ce_bounty.feast_story" text="{=ce_bounty_feast_story}A lord. Casimir Vael, from so far away that nobody here has heard what he did. I have. My old friend showed me the list, and I did not finish reading it." />
+	<string id="ce_bounty.feast_place" text="{=ce_bounty_feast_place}He is the guest of honour at a feast in {TOWN}. Fifteen guests, all friends of his, and ten good guards. The hall is the only place he ever goes without an army around him." />
+	<string id="ce_bounty.feast_offer" text="{=ce_bounty_feast_offer}It has to be quick, and there can be no witnesses, so nobody in that hall walks out. Two hundred thousand gold. I will not think less of you if you say no. Will you do it?" />
+	<string id="ce_bounty.feast_accept" text="{=ce_bounty_feast_accept}We go in, we finish it, and nobody ever knows it was us." />
+	<string id="ce_bounty.feast_refuse" text="{=ce_bounty_feast_refuse}A massacre at a feast? I need to think about it." />
+	<string id="ce_bounty.feast_accepted" text="{=ce_bounty_feast_accepted}Then here is how it goes. You, me and nine others, no more. In two and a half minutes the town guard comes through the door, and we need to be gone by then." />
+	<string id="ce_bounty.feast_refused" text="{=ce_bounty_feast_refused}Think as long as you like. I would worry about you if you did not." />
+	<string id="ce_bounty.feast_remind" text="{=ce_bounty_feast_remind}How do we get into the feast?" />
+	<string id="ce_bounty.feast_reminded" text="{=ce_bounty_feast_reminded}Go to {TOWN} and I will take us in through the kitchens. You, me and nine others. Two and a half minutes, no witnesses, and then out again." />
+	<string id="ce_bounty.feast_enter" text="{=ce_bounty_feast_enter}Crash the feast with Django" />
+	<string id="ce_bounty.feast_closed" text="{=ce_bounty_feast_closed}The hall is still being watched after last time. Try again tomorrow." />
+	<string id="ce_bounty.feast_begins" text="{=ce_bounty_feast_begins}Nobody leaves this hall! The guard will be here in two and a half minutes!" />
+	<string id="ce_bounty.feast_time" text="{=ce_bounty_feast_time}{COUNT} seconds until the town guard is here!" />
+	<string id="ce_bounty.feast_after_won" text="{=ce_bounty_feast_after_won}The music has stopped. You leave through the kitchens while the candles are still burning, and by the time somebody screams you are three streets away. Nobody saw you." />
+	<string id="ce_bounty.feast_after_caught" text="{=ce_bounty_feast_after_caught}The doors burst open and the hall fills with the town guard. There are far too many of them, and there is nowhere left to run." />
+	<string id="ce_bounty.feast_after_fled" text="{=ce_bounty_feast_after_fled}You get out through the kitchens before anybody can see your face, but the lord is still alive and the hall will be watched tonight." />
+	<string id="ce_bounty.feast_go_on" text="{=ce_bounty_feast_go_on}Continue" />
+	<string id="ce_bounty.feast_party" text="{=ce_bounty_feast_party}The Feast" />
+	<string id="ce_bounty.feast_won" text="{=ce_bounty_feast_won}It is done. I have done this a long time and I never enjoyed one less. But if you had read that list, you would sleep fine tonight." />
+	<string id="ce_bounty.feast_thanks" text="{=ce_bounty_feast_thanks}Is that the last of them?" />
+	<string id="ce_bounty.feast_farewell" text="{=ce_bounty_feast_farewell}That is the last of them. Here is your cut, and it is the biggest one I have ever paid out. You kept your word on every name. Where I come from, that makes you a rare kind of person." />
+	<string id="ce_bounty.feast_log_start" text="{=ce_bounty_feast_log_start}The last bounty is Lord Casimir Vael, a guest at a feast in {TOWN}. Django and I can take nine others into the hall. We have to kill the lord, his 15 guests and his 10 guards within two and a half minutes. If we are too slow, we will be caught." />
+	<string id="ce_bounty.feast_log_won" text="{=ce_bounty_feast_log_won}Lord Vael and everybody at his feast are dead, and nobody saw us. We should leave the town. Django will see to the bounty." />
+	<string id="ce_bounty.feast_log_done" text="{=ce_bounty_feast_log_done}Django collected the last bounty. My cut was 200,000 gold. There are no more names on his list." />
+	<string id="ce_bounty.feast_log_lost" text="{=ce_bounty_feast_log_lost}Django is no longer with me, and his letters go with him." />
 </strings>

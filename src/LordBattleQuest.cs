@@ -77,10 +77,10 @@ namespace CompanionsExpanded
         {
             if (_army != null && _army.IsActive)
             {
-                LordArmy.Fill(_army);
+                QuestArmy.Gorse.Fill(_army);
                 return;
             }
-            _army = LordArmy.Create(_town);
+            _army = QuestArmy.Gorse.Create(_town, _town.GatePosition);
             AddTrackedObject(_army);
         }
 
@@ -105,7 +105,7 @@ namespace CompanionsExpanded
         public void Decide(bool isExecuted)
         {
             _fate = isExecuted ? Executed : Ransomed;
-            LordArmy.ReleaseLord();
+            QuestArmy.Gorse.ReleaseLeader();
             AddLog(Text(isExecuted ? "log_executed" : "log_ransomed"));
         }
 
@@ -132,7 +132,7 @@ namespace CompanionsExpanded
             }
             MobileParty army = _army;
             CompleteQuestWithFail(Text("log_lost"));
-            LordArmy.Disband(army);
+            QuestArmy.Disband(army);
         }
 
         // Ends the quest after a defeat. The lord kills Elizabeth if she insulted him.
@@ -156,8 +156,8 @@ namespace CompanionsExpanded
             MobileParty army = _army;
             AddLog(Text(log));
             CompleteQuestWithSuccess();
-            LordArmy.Disband(army);
-            LordArmy.ReleaseLord();
+            QuestArmy.Disband(army);
+            QuestArmy.Gorse.ReleaseLeader();
             GiveGoldAction.ApplyBetweenCharacters(null, Hero.MainHero, WasExecuted ? Purse : Ransom);
         }
     }

@@ -1722,4 +1722,107 @@
 		<Flags
 			Civilian="true" />
 	</Item>
+	<!-- Bjarka the Seeress's outfit. -->
+	<Item
+		id="ce_seeress_crown"
+		name="{=ce_seeress_crown}Bjarka's Crown"
+		value="3000"
+		is_merchandise="false"
+		mesh="ce_seeress_crown"
+		culture="Culture.sturgia"
+		weight="0.8"
+		appearance="3"
+		Type="HeadArmor">
+		<ItemComponent>
+			<Armor
+				head_armor="20"
+				has_gender_variations="false"
+				hair_cover_type="type1"
+				material_type="Cloth" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_seeress_dress"
+		name="{=ce_seeress_dress}Bjarka's Dress"
+		value="9000"
+		is_merchandise="false"
+		mesh="ce_seeress_dress"
+		culture="Culture.sturgia"
+		subtype="body_armor"
+		weight="4"
+		appearance="3"
+		Type="BodyArmor">
+		<ItemComponent>
+			<Armor
+				body_armor="22"
+				leg_armor="12"
+				arm_armor="10"
+				has_gender_variations="false"
+				covers_body="true"
+				material_type="Cloth" />
+		</ItemComponent>
+		<Flags
+			Civilian="true"
+			UseTeamColor="false"
+			NotUsableByMale="true" />
+	</Item>
+	<Item
+		id="ce_seeress_beads"
+		name="{=ce_seeress_beads}Bjarka's Beads"
+		value="2500"
+		is_merchandise="false"
+		mesh="ce_seeress_beads"
+		culture="Culture.sturgia"
+		subtype="body_armor"
+		weight="0.6"
+		appearance="2"
+		Type="Cape">
+		<ItemComponent>
+			<Armor
+				body_armor="6"
+				material_type="Cloth" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_seeress_wraps"
+		name="{=ce_seeress_wraps}Bjarka's Arm Wraps"
+		value="1800"
+		is_merchandise="false"
+		mesh="ce_seeress_wraps"
+		culture="Culture.sturgia"
+		weight="0.5"
+		appearance="2"
+		Type="HandArmor">
+		<ItemComponent>
+			<Armor
+				arm_armor="12"
+				covers_hands="false"
+				material_type="Cloth" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
+	<Item
+		id="ce_seeress_boots"
+		name="{=ce_seeress_boots}Bjarka's Boots"
+		value="1800"
+		is_merchandise="false"
+		mesh="ce_seeress_boots"
+		culture="Culture.sturgia"
+		weight="1.2"
+		appearance="2"
+		Type="LegArmor">
+		<ItemComponent>
+			<Armor
+				leg_armor="14"
+				covers_legs="true"
+				material_type="Leather" />
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
 </Items>

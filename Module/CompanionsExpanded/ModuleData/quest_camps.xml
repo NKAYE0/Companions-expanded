@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Where each quest takes place, for each map. "hideout" is a hideout on that map, "scene" is an optional battlefield. -->
+<!-- Where each quest takes place, for each map. "hideout" is a hideout on that map, "scene" is an optional battlefield. "town" can also be a castle or a village. -->
 <QuestCamps>
 	<Camp quest="jack" map="rot" hideout="hideout_seaside_12" scene="ROT_pirate_hideout" />
 	<Camp quest="jack" map="war_sails" hideout="hideout_seaside_3" />
@@ -13,4 +13,13 @@
 	<Town quest="wexley" map="rot" town="town_V6" />
 	<Town quest="wexley" map="war_sails" town="town_EN1" />
 	<Town quest="wexley" map="vanilla" town="town_EN1" />
+	<Town quest="daryl" map="rot" town="town_B5" />
+	<Town quest="daryl_horde" map="rot" town="town_S7" />
+	<Town quest="flokmar" map="rot" town="town_N1" />
+	<Town quest="flokmar" map="war_sails" town="town_N1" />
+	<Town quest="dameon" map="rot" town="castle_K1" />
+	<Town quest="vulture" map="rot" town="castle_village_A7_1" />
+	<Town quest="vulture" map="war_sails" town="town_A8" />
+	<Town quest="vulture" map="vanilla" town="town_A8" />
+	<Town quest="feast" map="rot" town="town_EW5" />
 </QuestCamps>

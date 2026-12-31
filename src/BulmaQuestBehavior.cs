@@ -89,8 +89,8 @@ namespace CompanionsExpanded
             QuestDialogue lines = new QuestDialogue(starter, TextGroup, BulmaId, text => text
                 .SetTextVariable("COUNT", Orbs?.FoundCount ?? 0)
                 .SetTextVariable("WEAPON", Shenron.Weapon.IsEmpty ? TextObject.GetEmpty() : Shenron.Weapon.GetModifiedItemName())
-                .SetTextVariable("MATERIALS", TrainingQuest.FullList)
-                .SetTextVariable("MISSING", TrainingQuest.MissingList));
+                .SetTextVariable("MATERIALS", TrainingQuest.Materials.FullList)
+                .SetTextVariable("MISSING", TrainingQuest.Materials.MissingList));
             AddOrbHunt(lines);
             AddWish(lines);
             AddTraining(lines);

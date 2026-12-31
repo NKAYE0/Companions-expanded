@@ -81,7 +81,7 @@ namespace CompanionsExpanded
         // The player sails off in the ship. If Silver is gone, she waits in a harbour instead.
         protected override void GiveReward()
         {
-            PrizeShip.Give(Text("ship"), HasCompanion);
+            PrizeShip.Give(PrizeShip.Warship, Text("ship"), HasCompanion);
         }
     }
 

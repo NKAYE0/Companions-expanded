@@ -134,6 +134,7 @@ namespace CompanionsExpanded
     {
         public const string Leader = "ce_white_walker_lord";
         public const string Walker = "ce_white_walker";
+        public const string Rider = "ce_white_walker_rider";
 
         private const string Race = "whitewalker";
 
@@ -156,6 +157,16 @@ namespace CompanionsExpanded
                 { EquipmentIndex.Body, "whitewalker_armor" },
                 { EquipmentIndex.Gloves, "nightking_bracers" },
                 { EquipmentIndex.Leg, "nightking_boots" }
+            });
+            QuestTroops.Equip(Rider, Race, new Dictionary<EquipmentIndex, string>
+            {
+                { EquipmentIndex.Weapon0, "ice_spear" },
+                { EquipmentIndex.Weapon1, "ice_sword2" },
+                { EquipmentIndex.Body, "whitewalker_armor" },
+                { EquipmentIndex.Gloves, "nightking_bracers" },
+                { EquipmentIndex.Leg, "nightking_boots" },
+                { EquipmentIndex.Horse, "wight_horse" },
+                { EquipmentIndex.HorseHarness, "white_walker_saddle" }
             });
         }
     }

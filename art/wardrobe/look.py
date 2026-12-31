@@ -12,9 +12,9 @@ args = sys.argv[sys.argv.index("--") + 1:]
 opts = dict(a.split("=", 1) for a in args if "=" in a)
 outfit, shot, *views = [a for a in args if "=" not in a]
 VIEWS = {"front": (0, .92, 2.05), "back": (180, .92, 2.05), "left": (-90, .92, 2.05), "right": (90, .92, 2.05), "three": (32, .92, 2.05), "threeback": (148, .92, 2.05),
-         "chest": (14, 1.30, .80), "chestback": (180, 1.30, .85), "belt": (0, 1.02, .55), "arm": (62, 1.25, .80), "legs": (25, .42, .95), "boots": (35, .20, .55), "neck": (20, 1.47, .45), "hand": (40, 1.10, .5), "armleft": (-62, 1.25, .8), "shoulder": (50, 1.42, .5), "head": (25, 1.62, .55), "upper": (0, 1.28, 1.05), "upperback": (180, 1.22, 1.25), "upperside": (-55, 1.25, 1.1), "uppertop": (125, 1.32, 1.1)}
+         "chest": (14, 1.30, .80), "chestback": (180, 1.30, .85), "belt": (0, 1.02, .55), "arm": (62, 1.25, .80), "legs": (25, .42, .95), "boots": (35, .20, .55), "neck": (20, 1.47, .45), "hand": (40, 1.10, .5), "armleft": (-62, 1.25, .8), "shoulder": (50, 1.42, .5), "head": (25, 1.62, .55), "face": (0, 1.66, .42), "crown": (0, 1.72, 1.0), "crownthree": (35, 1.72, 1.0), "crownback": (155, 1.70, 1.0), "crownside": (90, 1.72, 1.0), "bust": (20, 1.50, .95), "hem": (20, .30, .75), "tall": (0, 1.08, 2.45), "tallthree": (32, 1.08, 2.45), "tallback": (155, 1.08, 2.45), "tallside": (-80, 1.08, 2.45), "upper": (0, 1.28, 1.05), "upperback": (180, 1.22, 1.25), "upperside": (-55, 1.25, 1.1), "uppertop": (125, 1.32, 1.1)}
 d = np.load(os.path.join(HERE, "local", outfit + ".shape.npz"))
-body = np.load(os.path.join(HERE, "local", "body.npz"))
+body = np.load(os.path.join(HERE, "local", (str(d["body"]) if "body" in d else "body") + ".npz"))
 J = body["J"]
 PARENT = {0: None, 1: 0, 2: 1, 3: 2, 4: 3, 5: 0, 6: 5, 7: 6, 8: 7, 9: 0, 10: 9, 11: 10, 12: 11, 13: 12, 14: 11, 15: 14, 16: 15, 17: 16, 18: 17, 19: 18, 20: 19, 21: 11, 22: 21, 23: 22, 24: 23, 25: 24, 26: 25, 27: 26}
 
@@ -112,6 +112,16 @@ def painted(name, stem):
     return m
 
 
+def pictured(name, file, rough, tone=None):
+    """A simple picture on a surface. Hair uses the see-through part and its own colour."""
+    m = plain(name, tone or (1, 1, 1), rough)
+    t, b = m.node_tree, next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    n = t.nodes.new("ShaderNodeTexImage")
+    n.image = bpy.data.images.load(os.path.join(HERE, "local", file))
+    t.links.new(n.outputs[1], b.inputs["Alpha"]) if tone else t.links.new(n.outputs[0], b.inputs["Base Color"])
+    return m
+
+
 items = [str(i) for i in d["items"]]
 if "only" in opts:
     items = [i for i in items if any(o in i for o in opts["only"].split(","))]
@@ -120,7 +130,20 @@ if "boots" in opts or any("boots" in i for i in items):
     bare = bare[body["G"][bare].max(1) != 2]
 if opts.get("figure", "1") != "0":
     P = skin(body["P"], body["W"])
-    add("body", P, bare, plain("skin", (.25, .15, .105), .55))
+    face = body["G"][bare].max(1) == 3
+    if "face" in opts:
+        # Shows the painted face and hair of the person the clothes are made for.
+        add("body", P, bare[~face], plain("skin", (.33, .22, .165), .55))
+        f = np.load(os.path.join(HERE, "local", "face_female.npz"))
+        add("face", P[f["I"]], f["F"], pictured("face", opts["face"] + ".png", .5), f["UV"])
+        if "hair" in opts:
+            h = np.load(os.path.join(HERE, "local", "hair_" + opts["hair"] + ".npz"))
+            i = np.arange(h["F"].size)
+            W = np.zeros((len(i), 28))
+            W[:, 13] = 1
+            add("hair", skin(h["P"][h["VI"][h["F"]].ravel()], W), i.reshape(-1, 3), pictured("hair", "hair.png", .5, (.035, .025, .02)), h["UV"][h["F"].ravel()])
+    else:
+        add("body", P, bare, plain("skin", (.25, .15, .105), .55))
 stem = os.path.join(HERE, "output", outfit)
 mat = painted("cloth", stem) if os.path.exists(stem + "_colour.png") and "clay" not in opts else plain("clay", (.45, .42, .38), .8)
 lod = opts.get("lod", "")

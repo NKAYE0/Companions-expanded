@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -25,6 +27,9 @@ namespace CompanionsExpanded
         // True while the companion is alive and in the player's clan.
         public bool HasCompanion => QuestGiver != null && QuestGiver.IsAlive && QuestGiver.CompanionOf == Clan.PlayerClan;
 
+        // True while the companion is riding with the player.
+        public bool IsCompanionHere => HasCompanion && QuestGiver.PartyBelongedTo == MobileParty.MainParty;
+
         // The quest of this kind that is running now, or null.
         public static T Running<T>() where T : CompanionQuest
         {
@@ -34,6 +39,30 @@ namespace CompanionsExpanded
         protected TextObject Text(string id)
         {
             return QuestText.Find(TextGroup, id);
+        }
+
+        protected static void LevelUp(Hero hero, int levels)
+        {
+            hero.HeroDeveloper.SetInitialLevel(hero.Level + levels);
+            // The small amount of experience makes the game notice the new level.
+            hero.HeroDeveloper.AddSkillXp(DefaultSkills.Medicine, 1f, true, true);
+        }
+
+        // Counts each of the goods in the journal.
+        internal void TrackMaterials(QuestMaterials materials, string logId)
+        {
+            for (int i = 0; i < materials.Count; i++)
+                AddDiscreteLog(Text(logId).SetTextVariable("ITEM", materials.Name(i)), materials.Name(i), materials.Shown(i), materials.Needed(i));
+        }
+
+        internal void ShowMaterials(QuestMaterials materials)
+        {
+            List<JournalLog> counts = JournalEntries.Where(e => e.Range > 0).ToList();
+            for (int i = 0; i < counts.Count && i < materials.Count; i++)
+            {
+                if (counts[i].CurrentProgress != materials.Shown(i))
+                    UpdateQuestTaskStage(counts[i], materials.Shown(i));
+            }
         }
 
         protected override void SetDialogs()
@@ -69,6 +98,17 @@ namespace CompanionsExpanded
             AddClassDefinition(typeof(StarOrbsQuest), 9);
             AddClassDefinition(typeof(TrainingQuest), 10);
             AddClassDefinition(typeof(ShogunQuest), 11);
+            AddClassDefinition(typeof(StagedQuest), 12);
+            AddClassDefinition(typeof(ArmyQuest), 13);
+            AddClassDefinition(typeof(TournamentQuest), 14);
+            AddClassDefinition(typeof(HordeQuest), 15);
+            AddClassDefinition(typeof(BoatQuest), 16);
+            AddClassDefinition(typeof(VoyageQuest), 17);
+            AddClassDefinition(typeof(RuinsQuest), 18);
+            AddClassDefinition(typeof(DoomQuest), 19);
+            AddClassDefinition(typeof(HideoutBountyQuest), 20);
+            AddClassDefinition(typeof(VultureQuest), 21);
+            AddClassDefinition(typeof(FeastQuest), 22);
         }
     }
 

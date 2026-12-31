@@ -62,6 +62,12 @@ namespace CompanionsExpanded
             }
         }
 
+        // True when the whole crew is in the camp.
+        public bool IsFull(Settlement camp)
+        {
+            return camp.Parties.Where(IsCrew).Sum(p => p.MemberRoster.TotalManCount) >= _troops.Values.Sum() + 1;
+        }
+
         // Removes whoever is left once the quest is over.
         public void Disband()
         {

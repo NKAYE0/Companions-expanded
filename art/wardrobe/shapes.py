@@ -11,7 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from layout import curve, pack, smooth  # noqa: E402,F401
 
-B = np.load(os.path.join(HERE, "local", "body.npz"))
+BODY = os.environ.get("CE_BODY", "body")
+B = np.load(os.path.join(HERE, "local", BODY + ".npz"))
 BP, BF, BW, BG, JOINT = B["P"], B["F"], B["W"], B["G"], B["J"]
 ARMS = BW[:, 15:21].sum(1) + BW[:, 22:28].sum(1)
 MID = BP[BF].mean(1)
@@ -686,16 +687,20 @@ def body_solid(arms=False, grow=0.0):
 
 # ---------- finishing ----------
 
-def finish(name, items, size=2048, light=(.50, .22, .09), quick=False):
-    """Lays out the picture, works out the soft shadows, makes the far-away versions and saves everything."""
+def finish(name, items, size=2048, light=(.50, .22, .09), quick=False, swap=None):
+    """Lays out the picture, works out the soft shadows, makes the far-away versions and saves everything.
+    swap gives an item its own lighter pieces: the pieces they replace and a list for each distance."""
+    swap = swap or {}
     place = pack({k: (v["size"], v["weight"]) for k, v in REGIONS.items()}, size)
-    save = {"size": size, "items": np.array(list(items)), "regions": np.array(list(REGIONS))}
+    save = {"size": size, "body": np.array(BODY), "items": np.array(list(items)), "regions": np.array(list(REGIONS))}
     for k, v in REGIONS.items():
         save[f"box|{k}"], save[f"metres|{k}"] = np.array(place[k]), np.array(v["size"])
         for f, a in v["fields"].items():
             save[f"field|{k}|{f}"] = np.asarray(a, np.float32)
     every = []
-    for item, parts in items.items():
+
+    def settle(parts):
+        """Joins pieces into the lists of points the game needs."""
         flat = []
         for p in parts:
             flat += p if isinstance(p, list) else [p]
@@ -710,6 +715,9 @@ def finish(name, items, size=2048, light=(.50, .22, .09), quick=False):
         W[W < .02] = 0
         d = {"P": g("P"), "N": g("N"), "UV": g("fin"), "T": np.concatenate([p.T + s for p, s in zip(flat, n)]), "W": W / W.sum(1, keepdims=True), "C": np.clip(g("C"), 0, 1),
              "bake": np.concatenate([np.full(len(p.T), p.baked) for p in flat])}
+        return d, flat
+    for item, parts in items.items():
+        d, flat = settle(parts)
         print(f"{item}: {len(d['T'])} triangles, z {d['P'][:, 2].min():.3f} to {d['P'][:, 2].max():.3f}")
         by = {}
         for p in flat:
@@ -724,8 +732,17 @@ def finish(name, items, size=2048, light=(.50, .22, .09), quick=False):
     if not quick:
         shadows(name, every, size)
         for item, d in zip(items, every):
+            if item in swap:
+                old = [id(p) for p in swap[item][0]]
+                d = settle([p for p in items[item] if id(p) not in old])[0]
             for level, ratio in enumerate(light, 1):
-                for k, a in simpler(d, ratio).items():
+                less = simpler(d, ratio)
+                if item in swap:
+                    more = settle(swap[item][1][level - 1])[0]
+                    more["T"] = more["T"] + len(less["P"])
+                    less = {k: np.concatenate([less[k], more[k]]) for k in less}
+                    print(f"    with its own pieces: {len(less['T'])}")
+                for k, a in less.items():
                     save[f"{item}.lod{level}|{k}"] = a
     np.savez(os.path.join(HERE, "local", name + ".shape.npz"), **save)
 

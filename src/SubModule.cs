@@ -48,6 +48,8 @@ namespace CompanionsExpanded
                 TryPatch("hat hair", () => HatHairPatch.Apply(GameHarmony));
                 TryPatch("hair color", () => HairColorPatch.Apply(GameHarmony));
                 TryPatch("silent boss", () => SilentBossPatch.Apply(GameHarmony));
+                TryPatch("tournament place", () => TournamentPlacePatch.Apply(GameHarmony));
+                TryPatch("dragon battle", () => DragonBattlePatch.Apply(GameHarmony));
             }
 
             CompanionLoadouts.Load();
@@ -61,6 +63,11 @@ namespace CompanionsExpanded
             starter.AddBehavior(new LordBattleBehavior());
             starter.AddBehavior(new StudyBehavior());
             starter.AddBehavior(new BulmaQuestBehavior());
+            starter.AddBehavior(new TournamentQuestBehavior());
+            starter.AddBehavior(new HordeQuestBehavior());
+            starter.AddBehavior(new FlokmarQuestBehavior());
+            starter.AddBehavior(new DameonQuestBehavior());
+            starter.AddBehavior(new DjangoQuestBehavior());
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
             starter.AddModel<BanditDensityModel>(new CampCrewModel());
             starter.AddModel<EncounterGameMenuModel>(new CampMenuModel());
@@ -74,6 +81,8 @@ namespace CompanionsExpanded
             {
                 MeleeKillCounter.AddTo(mission);
                 SharedBattleCounter.AddTo(mission);
+                NoRetreat.AddTo(mission);
+                FeastFight.AddTo(mission);
             }
         }
 

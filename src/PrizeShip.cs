@@ -18,10 +18,13 @@ using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
 {
-    // The warship won in John Silver's quest.
+    // The ships won in quests.
     internal static class PrizeShip
     {
-        private const string ShipFile = "quest_ship.xml";
+        // The files that describe the warship from John Silver's quest and the one Flokmar builds.
+        public const string Warship = "quest_ship.xml";
+        public const string Longship = "quest_boat.xml";
+
         private const string ChosenFile = "companions_expanded_ship.xml";
 
         // How far from the player to look for open water, in map units.
@@ -31,9 +34,9 @@ namespace CompanionsExpanded
         private static PlatformFilePath ChosenPath => new PlatformFilePath(TaleWorlds.Engine.EngineFilePaths.ConfigsPath, ChosenFile);
 
         // Gives the ship to the player, who sails off in it or finds it in the nearest harbour.
-        public static void Give(TextObject name, bool setSail)
+        public static void Give(string file, TextObject name, bool setSail)
         {
-            Ship ship = Build();
+            Ship ship = Build(file);
             if (ship == null)
                 return;
             ship.SetName(name);
@@ -82,12 +85,12 @@ namespace CompanionsExpanded
             return null;
         }
 
-        // Uses the ship the player picked, or the mod's own.
-        private static Ship Build()
+        // Uses the mod's own ship, unless the player picked another warship.
+        private static Ship Build(string file)
         {
             try
             {
-                if (FileHelper.FileExists(ChosenPath))
+                if (file == Warship && FileHelper.FileExists(ChosenPath))
                 {
                     Ship chosen = Build(XDocument.Parse(FileHelper.GetFileContentString(ChosenPath)).Root);
                     if (chosen != null)
@@ -98,7 +101,7 @@ namespace CompanionsExpanded
             {
                 SubModule.Log("could not read the chosen ship: " + e);
             }
-            return Build(XDocument.Load(Path.Combine(ModuleHelper.GetModuleFullPath("CompanionsExpanded"), "ModuleData", ShipFile)).Root);
+            return Build(XDocument.Load(Path.Combine(ModuleHelper.GetModuleFullPath("CompanionsExpanded"), "ModuleData", file)).Root);
         }
 
         private static Ship Build(XElement plan)

@@ -52,9 +52,7 @@ namespace CompanionsExpanded
 
             foreach (KeyValuePair<SkillObject, int> lesson in Lessons)
                 edric.HeroDeveloper.ChangeSkillLevel(lesson.Key, lesson.Value, true);
-            // The small amount of experience makes the game notice the new level.
-            edric.HeroDeveloper.SetInitialLevel(edric.Level + LevelsGained);
-            edric.HeroDeveloper.AddSkillXp(DefaultSkills.Medicine, 1f, true, true);
+            LevelUp(edric, LevelsGained);
             ChangeRelationAction.ApplyPlayerRelation(edric, 15);
         }
 

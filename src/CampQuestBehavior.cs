@@ -79,7 +79,7 @@ namespace CompanionsExpanded
         }
 
         // True when the base game or another mod has its own quest at the hideout.
-        private static bool IsUsedByAnotherQuest(Settlement camp)
+        public static bool IsUsedByAnotherQuest(Settlement camp)
         {
             return camp.Parties.Any(p => p.IsCurrentlyUsedByAQuest) || Campaign.Current.QuestManager.TrackedObjects.ContainsKey(camp);
         }

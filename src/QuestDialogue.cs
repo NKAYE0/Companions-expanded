@@ -55,11 +55,21 @@ namespace CompanionsExpanded
         }
 
         // The companion speaks once the fight is won, and the quest can end.
-        public void AddEnding(Func<bool> isWon, Action settle)
+        public void AddEnding(Func<bool> isWon, Action settle, string name = "")
         {
-            Npc("won", Start, "ce_thanks", () => IsTalking && isWon());
-            Player("thanks", "ce_thanks", "ce_farewell");
-            Npc("farewell", "ce_farewell", Close, null, settle);
+            string step = "ce_" + name;
+            Npc(name + "won", Start, step + "thanks", () => IsTalking && isWon());
+            Player(name + "thanks", step + "thanks", step + "farewell");
+            Npc(name + "farewell", step + "farewell", Close, null, settle);
+        }
+
+        // The player can ask what is left to do.
+        // "current" gives the id of the answer that fits now, or null when there is nothing to ask.
+        public void AddReminder(Func<string> current, string name, string[] answers)
+        {
+            Player(name + "remind", MainOptions, "ce_" + name + "reminded", () => IsTalking && current() != null);
+            foreach (string answer in answers)
+                Npc(name + answer, "ce_" + name + "reminded", MainOptions, () => current() == answer);
         }
 
         // Steps that start with "ce_" belong to this quest alone. Any other step is the base game's.

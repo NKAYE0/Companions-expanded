@@ -234,7 +234,7 @@ namespace CompanionsExpanded
                 Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
         }
 
-        // Skips the battles or friendship a companion asks for first.
+        // Skips the battles, friendship, goods or waiting a companion asks for first.
         private static void PickTrustToEarn()
         {
             List<InquiryElement> options = CampHunt.All.Where(h => h.Quest?.IsProving == true).Select(h => VisitOption(h.TextGroup, () => h.Quest?.EarnTrust())).ToList();
@@ -242,10 +242,14 @@ namespace CompanionsExpanded
                 options.Add(VisitOption("ce_orb", orbs.FindTheRest));
             if (CompanionQuest.Running<TrainingQuest>() is TrainingQuest training && !training.IsBuilt)
                 options.Add(new InquiryElement((Action)training.GiveMaterials, training.Title.ToString(), null));
+            foreach (StagedQuest quest in StagedQuestBehavior.All.Where(q => q.HasShortcut).ToList())
+                options.Add(new InquiryElement((Action)quest.TakeShortcut, quest.Title.ToString(), null));
+            foreach (StagedQuestBehavior line in Campaign.Current.CampaignBehaviorManager.GetBehaviors<StagedQuestBehavior>().Where(b => b.Waiting != null).ToList())
+                options.Add(new InquiryElement((Action)line.SkipWait, new TextObject("{=ce_tool_no_wait}{QUEST} (skip the wait before it is offered)").SetTextVariable("QUEST", line.Waiting).ToString(), null));
             if (options.Count == 0)
-                Say(new TextObject("{=ce_tool_trust_none3}No running quest has a first part left to complete. Start Jack's, Takeshi's or Bulma's quest first, or hire John Silver or the Ashen Ghost."), false);
+                Say(new TextObject("{=ce_tool_trust_none4}No quest has a first part left to skip. Start a quest first, or hire a companion who has one."), false);
             else
-                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text3}Jack and Takeshi speak to you as soon as you are back on the map. John Silver and the Ashen Ghost wait for you to talk to them. For Bulma, you get what she needs and then talk to her.", options, 1, picked => ((Action)picked[0].Identifier)());
+                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text4}Jack, Takeshi and Willim speak to you as soon as you are back on the map. John Silver, the Ashen Ghost and Daryl wait for you to talk to them. For Bulma and Flokmar, you get the materials they need.", options, 1, picked => ((Action)picked[0].Identifier)());
         }
 
         // Copies one of the player's own ships, upgrades included.
@@ -282,6 +286,15 @@ namespace CompanionsExpanded
             })).ToList();
             AddTown(options, "ce_lord", LordBattleBehavior.Quest);
             AddTown(options, "ce_study", StudyBehavior.Quest);
+            foreach (StagedQuest quest in StagedQuestBehavior.All.Where(q => q.IsOpen && q.Place != null).ToList())
+            {
+                Settlement place = quest.Place;
+                options.Add(new InquiryElement((Action)(() =>
+                {
+                    MoveParty(place.GatePosition);
+                    Say(new TextObject("{=ce_tool_town_here}This quest takes place at {TOWN}.").SetTextVariable("TOWN", place.Name), true);
+                }), quest.Title.ToString(), null));
+            }
             Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_visit_text}Your party is moved there straight away.", options, 1, picked => ((Action)picked[0].Identifier)());
         }
 
