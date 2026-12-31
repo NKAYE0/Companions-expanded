@@ -221,12 +221,15 @@ namespace CompanionsExpanded
         private static void MoveCamp(CampHunt hunt)
         {
             Settlement camp = QuestCamps.FindNearest(hunt, MobileParty.MainParty.GetPosition2D);
-            if (hunt.Quest != null)
-                Say(new TextObject("{=ce_tool_camp_busy}That quest is already running. Load a save from before it started to move the camp."), false);
+            if (hunt.Quest?.IsProving == false)
+                Say(new TextObject("{=ce_tool_camp_busy2}You have already been told where that camp is. Load a save from before that to move it."), false);
             else if (camp == null)
                 Say(new TextObject("{=ce_tool_camp_none}There is no place for that quest on this map."), false);
             else if (QuestCamps.Choose(hunt.Key, camp))
+            {
+                hunt.Quest?.MoveTo(camp);
                 SayPlace("{=ce_tool_camp_set}The camp is now the one {REGION} ({ID}).", hunt, camp);
+            }
             else
                 Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
         }
@@ -240,9 +243,9 @@ namespace CompanionsExpanded
             if (CompanionQuest.Running<TrainingQuest>() is TrainingQuest training && !training.IsBuilt)
                 options.Add(new InquiryElement((Action)training.GiveMaterials, training.Title.ToString(), null));
             if (options.Count == 0)
-                Say(new TextObject("{=ce_tool_trust_none2}No running quest has a first part left to complete. Start Jack's, John Silver's, Takeshi's or Bulma's quest first, or hire the Ashen Ghost."), false);
+                Say(new TextObject("{=ce_tool_trust_none3}No running quest has a first part left to complete. Start Jack's, Takeshi's or Bulma's quest first, or hire John Silver or the Ashen Ghost."), false);
             else
-                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text2}Jack, John Silver and Takeshi speak to you as soon as you are back on the map. The Ashen Ghost waits for you to talk to him. For Bulma, you get what she needs and then talk to her.", options, 1, picked => ((Action)picked[0].Identifier)());
+                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text3}Jack and Takeshi speak to you as soon as you are back on the map. John Silver and the Ashen Ghost wait for you to talk to them. For Bulma, you get what she needs and then talk to her.", options, 1, picked => ((Action)picked[0].Identifier)());
         }
 
         // Copies one of the player's own ships, upgrades included.

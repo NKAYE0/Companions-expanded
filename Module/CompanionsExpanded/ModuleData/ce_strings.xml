@@ -643,26 +643,22 @@
 	<string id="ce_orb.train_log_done" text="{=ce_orb2_train_log_done}I trained hard in Bulma's training area. My {SKILL} has gone up by {BOOST}." />
 	<string id="ce_orb.train_log_lost" text="{=ce_orb2_train_log_lost}Bulma is no longer with me, so there will be no training area." />
 	<string id="ce_ship.title" text="{=ce_ship_title}Man O' War" />
+	<string id="ce_ship.tested" text="{=ce_ship_tested}John Silver is beginning to trust you." />
+	<string id="ce_ship.respected" text="{=ce_ship_respected}John Silver has something to tell you." />
 	<string id="ce_ship.ask" text="{=ce_ship_ask}You are holding something back, John." />
-	<string id="ce_ship.story" text="{=ce_ship_story}Me? I am only a cook, and not even that. But people do talk in front of a cook, and I have heard about something worth more than everything we own. I would dearly love to share it with you." />
-	<string id="ce_ship.test" text="{=ce_ship_test}The trouble is that I told a captain a secret once before, and I have been careful ever since. So let us fight side by side for a while. When I can call you a friend, you will hear all of it." />
-	<string id="ce_ship.accept" text="{=ce_ship_accept}Then I will earn your trust." />
-	<string id="ce_ship.refuse" text="{=ce_ship_refuse}Keep your secret, John." />
-	<string id="ce_ship.accepted" text="{=ce_ship_accepted}Good. Keep me close and keep winning. I never could resist a winner, least of all at sea." />
+	<string id="ce_ship.story" text="{=ce_ship2_story}You noticed. I have only ever trusted one captain, and I did not expect to find another. But you call me a friend, and for once I believe it. So you may as well hear it. It is a warship." />
+	<string id="ce_ship.accept" text="{=ce_ship2_accept}Let us go and take a ship." />
+	<string id="ce_ship.refuse" text="{=ce_ship2_refuse}Not yet, John." />
+	<string id="ce_ship.accepted" text="{=ce_ship2_accepted}I hoped you would say that. Only about fifteen of us can get close unseen, and I will be one of them. Follow the shore and look for her masts." />
 	<string id="ce_ship.refused" text="{=ce_ship_refused}As you like. It will keep. I am very good at keeping things, when it suits me." />
-	<string id="ce_ship.remind_trust" text="{=ce_ship_remind_trust}Do you trust me yet, John?" />
-	<string id="ce_ship.reminded_trust" text="{=ce_ship_reminded_trust}More than I did, and that worries me. Win a few more battles with me beside you. The ones at sea count double." />
-	<string id="ce_ship.trusted" text="{=ce_ship_trusted}I have only ever trusted one captain, and I did not expect to find another. You asked what I was holding back. It is a warship." />
 	<string id="ce_ship.place" text="{=ce_ship_place}A man o' war, no less. A tropical fever is eating its way through her crew, so they ran her onto a beach to wait it out. She lies somewhere {REGION}." />
 	<string id="ce_ship.offer" text="{=ce_ship_offer}At sea nobody could touch her. On that sand she is forty-five sick and frightened men. They will still fight like devils, but we will never get a better chance. What do you say, captain?" />
-	<string id="ce_ship.agree" text="{=ce_ship_agree}Let us go and take a ship." />
-	<string id="ce_ship.agreed" text="{=ce_ship_agreed}I hoped you would say that. Only about fifteen of us can get close unseen, and I will be one of them. Follow the shore and look for her masts." />
 	<string id="ce_ship.remind" text="{=ce_ship_remind}Tell me about the ship again." />
 	<string id="ce_ship.reminded" text="{=ce_ship_reminded}She is beached {REGION}. We will have to pass close by to see her. If I remember anything more, you will hear it, and it may even be true." />
 	<string id="ce_ship.reminded_clue" text="{=ce_ship_reminded_clue}I have been thinking. Her crew had to buy their medicine somewhere, and the nearest place was {LANDMARK}. Start there and work along the shore." />
 	<string id="ce_ship.reminded_found" text="{=ce_ship_reminded_found}She is marked on your map. Rest your people first, and me with them. I would hate to miss this." />
 	<string id="ce_ship.spotted" text="{=ce_ship_spotted}There, above the sand. Masts, and not a sail set. That is her, captain." />
-	<string id="ce_ship.leader" text="{=ce_ship_leader}Stay back! There is fever aboard, and I have buried enough men this month. No? Then let it end here, between you and me." />
+	<string id="ce_ship.leader" text="{=ce_ship2_leader}You came for our ship? You will never leave this beach with her. Not while one of us can still stand. All of you, at them!" />
 	<string id="ce_ship.won" text="{=ce_ship_won}Do you hear that? Nobody giving orders but us. She is yours, captain. A bucket of vinegar in every cabin and you would never know anyone had been ill." />
 	<string id="ce_ship.thanks" text="{=ce_ship_thanks}We took her together, John." />
 	<string id="ce_ship.farewell" text="{=ce_ship_farewell}So we did. I will see to the ropes and you see to the helm. Let us get her off this beach before anyone comes looking for her." />
@@ -670,8 +666,11 @@
 	<string id="ce_ship.camp" text="{=ce_ship_camp}A great warship leans on the sand with her sails furled and her decks silent. Tents stand in rows beneath her hull, and between them pale men in good armour still keep their watch." />
 	<string id="ce_ship.camp_alert" text="{=ce_ship_camp_alert}The crew are on their guard after the last attack, and more men have come ashore to fill the gaps. You will have to come back in a few days." />
 	<string id="ce_ship.attack" text="{=ce_ship_attack}Attack the warship's crew" />
-	<string id="ce_ship.task" text="{=ce_ship_task}Friendship with John Silver" />
-	<string id="ce_ship.log_trust" text="{=ce_ship_log_trust}John Silver is keeping a secret, and says it is worth more than everything we own. He will only share it with a friend. Every battle we win with him in my party will bring us closer, and battles at sea count double." />
+	<string id="ce_ship.task" text="{=ce_ship2_task}Battles won together" />
+	<string id="ce_ship.task_friend" text="{=ce_ship_task_friend}Friendship with John Silver" />
+	<string id="ce_ship.log_trust" text="{=ce_ship2_log_trust}John Silver has joined me. He talks to everyone and tells them nothing. If we win 10 battles together, he may start to trust me. Any battle counts, on land or at sea, as long as he is in my party." />
+	<string id="ce_ship.log_tested" text="{=ce_ship_log_tested}John Silver and I have won 10 battles together, and he is beginning to trust me. I think he is keeping a secret, but he will only share it with a friend. Every battle we win together brings us closer, and battles at sea count double." />
+	<string id="ce_ship.log_proven" text="{=ce_ship_log_proven}John Silver counts me as a friend now, and he still looks like a man with a secret. I should talk to him." />
 	<string id="ce_ship.log_start" text="{=ce_ship_log_start}John Silver trusts me at last. A man o' war lies beached {REGION}, and a tropical fever has struck her crew. Search the shore to find her. If I need to hear the way again, I can ask him." />
 	<string id="ce_ship.log_found" text="{=ce_ship_log_found}I have found the beached warship. About forty-five of her crew can still fight. I can bring about fifteen fighters, and John Silver must be one of them. If we are driven off, they will be back to full strength when we return." />
 	<string id="ce_ship.log_won" text="{=ce_ship_log_won}The crew are beaten and the warship is ours. John Silver wants a word." />

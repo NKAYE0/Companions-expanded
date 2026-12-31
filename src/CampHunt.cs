@@ -45,17 +45,18 @@ namespace CompanionsExpanded
                 })
             {
                 StartsItself = true,
+                MarksPlace = true,
                 TeamIds = new[] { "ce_ashen_ghost" }
             },
             // Imperial soldiers of the same strength crew the ship without Realm of Thrones.
             new CampHunt(Silver, "ce_silver", "ce_ship", "sea_raiders", (hero, camp) => new ManOWarQuest(hero, camp),
-                new CampCrew(Silver, "imperial_legionary", 35, 10, new Dictionary<string, int>
+                new CampCrew(Silver, WarshipCaptain.Imperial, 35, 10, new Dictionary<string, int>
                 {
                     { "imperial_trained_infantryman", 10 },
                     { "imperial_veteran_infantryman", 24 },
                     { "imperial_legionary", 10 }
                 }),
-                new CampCrew(Silver, "velaryon_sea_guard", 35, 10, new Dictionary<string, int>
+                new CampCrew(Silver, WarshipCaptain.Velaryon, 35, 10, new Dictionary<string, int>
                 {
                     { "velaryon_soldier", 10 },
                     { "velaryon_warrior", 24 },
@@ -64,6 +65,7 @@ namespace CompanionsExpanded
                 }))
             {
                 NeedsWarSails = true,
+                StartsItself = true,
                 TeamIds = new[] { "ce_silver" }
             },
             // Only Realm of Thrones has these hideouts too.
@@ -102,6 +104,9 @@ namespace CompanionsExpanded
 
         // True when the quest begins as soon as the companion is in the party.
         public bool StartsItself { get; private set; }
+
+        // True when the companion marks the camp on the map, so the player never has to ask the way.
+        public bool MarksPlace { get; private set; }
 
         // True when the companion wants the player to earn the secret first.
         public bool HasTrust => TeamIds.Length > 0;

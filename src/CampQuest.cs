@@ -60,7 +60,7 @@ namespace CompanionsExpanded
         public bool IsProving => _stage == Proving;
 
         // True once the companion is ready to share the secret.
-        public bool HasProven => IsProving && TrustLeft == 0;
+        public virtual bool HasProven => IsProving && TrustLeft == 0;
 
         public bool IsSearching => _stage == Searching;
 
@@ -82,7 +82,20 @@ namespace CompanionsExpanded
                 return;
             }
             _stage = Proving;
-            _trustLog = AddDiscreteLog(Text("log_trust"), Text("task"), TrustShown, TrustGoal);
+            TrackTrust("log_trust", "task");
+        }
+
+        // Starts a progress bar in the journal for what the companion wants first.
+        protected void TrackTrust(string logId, string taskId)
+        {
+            _trustLog = AddDiscreteLog(Text(logId), Text(taskId), TrustShown, TrustGoal);
+        }
+
+        // Uses another camp, as long as the player has not been told about this one.
+        public void MoveTo(Settlement camp)
+        {
+            if (IsProving)
+                _camp = camp;
         }
 
         // The companion has said where to look.

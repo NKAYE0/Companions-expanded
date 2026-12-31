@@ -195,7 +195,7 @@ namespace CompanionsExpanded
                     return;
 
                 quest.ShowTrust();
-                if (quest.HasProven && !quest.IsPlaceKnown && QuestDialogue.IsHere(quest.QuestGiver, hunt.CompanionId) && _talked.Add(hunt.Key))
+                if (quest.HasProven && !hunt.StartsItself && QuestDialogue.IsHere(quest.QuestGiver, hunt.CompanionId) && _talked.Add(hunt.Key))
                     QuestMap.Talk(quest.QuestGiver);
                 else if (quest.IsSearching)
                     LookForCamp(hunt, quest);
@@ -278,6 +278,7 @@ namespace CompanionsExpanded
             ArmCaptain();
             Shogun.Dress();
             WhiteWalkers.Dress();
+            WarshipCaptain.Dress();
             foreach (CampHunt hunt in CampHunt.All)
                 AddDialogue(starter, hunt);
             AddCampMenu(starter);
@@ -314,20 +315,20 @@ namespace CompanionsExpanded
             // The player can ask again while searching.
             lines.Player("remind", QuestDialogue.MainOptions, "ce_reminded", () => lines.IsTalking && hunt.Quest is CampQuest quest && (quest.IsSearching && !quest.IsPlaceKnown || quest.IsFound));
             lines.Npc("reminded_found", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest?.IsFound == true);
-            if (!hunt.StartsItself)
+            if (!hunt.MarksPlace)
             {
                 lines.Npc("reminded_clue", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest?.HasClue == true);
                 lines.Npc("reminded", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest is CampQuest quest && quest.IsSearching && !quest.HasClue);
             }
 
-            // The enemy leader's words before the last fight. The base game's own replies follow, except for the shogun.
-            // The White Walker only gets this far if it could not attack at once.
+            // The enemy leader's words before the last fight. Jack's enemy gets the base game's own replies, and the shogun his own.
+            // The warship's captain and the White Walker offer no duel. The White Walker only speaks if it could not attack at once.
             bool isShogun = hunt.Key == CampHunt.Takeshi;
-            bool isWalker = hunt.Key == CampHunt.Ghost;
+            bool isNoDuel = hunt.Key == CampHunt.Ghost || hunt.Key == CampHunt.Silver;
             if (isShogun)
                 AddDuelChoice(lines);
-            Action attack = isWalker ? () => AfterTalk(HideoutMissionController.StartBossFightBattleMode) : (Action)null;
-            lines.Npc("leader", QuestDialogue.Start, isShogun ? "ce_challenge" : isWalker ? QuestDialogue.Close : "bandit_hideout_defender",
+            Action attack = isNoDuel ? () => AfterTalk(HideoutMissionController.StartBossFightBattleMode) : (Action)null;
+            lines.Npc("leader", QuestDialogue.Start, isShogun ? "ce_challenge" : isNoDuel ? QuestDialogue.Close : "bandit_hideout_defender",
                 () => CharacterObject.OneToOneConversationCharacter?.StringId == hunt.Crew.LeaderId && CurrentHunt == hunt, attack);
 
             if (hunt.Key == CampHunt.Jack)
@@ -357,7 +358,7 @@ namespace CompanionsExpanded
             lines.Npc("agreed", "ce_agreed", QuestDialogue.Close, null, () => hunt.Quest?.BeginSearch());
         }
 
-        // The companion keeps quiet until the player has earned the secret, then marks the place on the map.
+        // The companion keeps quiet until the player has earned the secret, then tells where the place is.
         private static void AddSecret(QuestDialogue lines, CampHunt hunt)
         {
             lines.Player("ask", QuestDialogue.MainOptions, "ce_story", () => lines.IsTalking && hunt.Quest?.HasProven == true);

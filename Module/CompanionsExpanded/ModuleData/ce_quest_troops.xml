@@ -454,4 +454,82 @@
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>
+	<NPCCharacter
+		id="ce_ship_captain"
+		name="{=ce_ship_captain}Imperial Warship Captain"
+		level="35"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_empire_veteran" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="240" />
+			<skill id="Riding" value="5" />
+			<skill id="OneHanded" value="230" />
+			<skill id="TwoHanded" value="210" />
+			<skill id="Polearm" value="220" />
+			<skill id="Bow" value="5" />
+			<skill id="Crossbow" value="0" />
+			<skill id="Throwing" value="230" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.empire_sword_5_t4" />
+				<equipment slot="Item1" id="Item.fortified_kite_shield" />
+				<equipment slot="Item2" id="Item.imperial_throwing_spear_1_t4" />
+				<equipment slot="Head" id="Item.imperial_goggled_helmet" />
+				<equipment slot="Cape" id="Item.imperial_lamellar_shoulders" />
+				<equipment slot="Body" id="Item.imperial_scale_armor" />
+				<equipment slot="Gloves" id="Item.decorated_imperial_gauntlets" />
+				<equipment slot="Leg" id="Item.decorated_imperial_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.empire_sword_5_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_ship_captain_rot"
+		name="{=ce_ship_captain_rot}Velaryon Warship Captain"
+		level="35"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="240" />
+			<skill id="Riding" value="5" />
+			<skill id="OneHanded" value="230" />
+			<skill id="TwoHanded" value="210" />
+			<skill id="Polearm" value="220" />
+			<skill id="Bow" value="5" />
+			<skill id="Crossbow" value="0" />
+			<skill id="Throwing" value="230" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.empire_sword_5_t4" />
+				<equipment slot="Item1" id="Item.fortified_kite_shield" />
+				<equipment slot="Item2" id="Item.imperial_throwing_spear_1_t4" />
+				<equipment slot="Head" id="Item.imperial_goggled_helmet" />
+				<equipment slot="Cape" id="Item.imperial_lamellar_shoulders" />
+				<equipment slot="Body" id="Item.imperial_scale_armor" />
+				<equipment slot="Gloves" id="Item.decorated_imperial_gauntlets" />
+				<equipment slot="Leg" id="Item.decorated_imperial_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.empire_sword_5_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
 </NPCCharacters>
