@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Helpers;
+using SandBox.Missions.MissionLogics.Hideout;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.ComponentInterfaces;
@@ -16,6 +17,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
+using TaleWorlds.MountAndBlade;
 using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
@@ -32,6 +34,7 @@ namespace CompanionsExpanded
         private readonly HashSet<string> _done = new HashSet<string>();
         private readonly HashSet<string> _talked = new HashSet<string>();
         private bool _hasFailed;
+        private bool _hasHired;
         private float _sinceCheck;
 
         private static CampQuestBehavior Instance => Campaign.Current?.GetCampaignBehavior<CampQuestBehavior>();
@@ -42,6 +45,8 @@ namespace CompanionsExpanded
             CampaignEvents.TickEvent.AddNonSerializedListener(this, OnTick);
             CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTick);
             CampaignEvents.MapEventEnded.AddNonSerializedListener(this, OnBattleEnded);
+            CampaignEvents.NewCompanionAdded.AddNonSerializedListener(this, _ => _hasHired = true);
+            CampaignEvents.OnCollectLootsItemsEvent.AddNonSerializedListener(this, OnCollectLoot);
             CampaignEvents.OnHideoutBattleCompletedEvent.AddNonSerializedListener(this, OnHideoutBattleCompleted);
         }
 
@@ -79,8 +84,27 @@ namespace CompanionsExpanded
             return camp.Parties.Any(p => p.IsCurrentlyUsedByAQuest) || Campaign.Current.QuestManager.TrackedObjects.ContainsKey(camp);
         }
 
+        // Begins the quests that need no conversation.
+        private void StartUnasked()
+        {
+            foreach (CampHunt hunt in CampHunt.All.Where(h => h.StartsItself && CanOffer(h)))
+            {
+                Hero companion = CompanionLoadouts.FindHero(hunt.CompanionId);
+                if (companion != null && QuestDialogue.IsHere(companion, hunt.CompanionId))
+                    hunt.Begin(companion);
+            }
+        }
+
         private void OnHourlyTick()
         {
+            try
+            {
+                StartUnasked();
+            }
+            catch (Exception e)
+            {
+                SubModule.Log("could not begin a quest: " + e);
+            }
             foreach (CampHunt hunt in CampHunt.All)
             {
                 try
@@ -133,6 +157,7 @@ namespace CompanionsExpanded
         {
             _done.Add(hunt.Key);
             hunt.Crew.Disband();
+            hunt.Crew.RemoveLeader();
             camp.IsVisible = false;
         }
 
@@ -156,6 +181,11 @@ namespace CompanionsExpanded
 
         private void CheckMap()
         {
+            if (_hasHired && QuestMap.IsFree())
+            {
+                _hasHired = false;
+                StartUnasked();
+            }
             foreach (CampHunt hunt in CampHunt.All)
             {
                 CampQuest quest = hunt.Quest;
@@ -165,7 +195,7 @@ namespace CompanionsExpanded
                     return;
 
                 quest.ShowTrust();
-                if (quest.HasProven && QuestDialogue.IsHere(quest.QuestGiver, hunt.CompanionId) && _talked.Add(hunt.Key))
+                if (quest.HasProven && !quest.IsPlaceKnown && QuestDialogue.IsHere(quest.QuestGiver, hunt.CompanionId) && _talked.Add(hunt.Key))
                     QuestMap.Talk(quest.QuestGiver);
                 else if (quest.IsSearching)
                     LookForCamp(hunt, quest);
@@ -180,17 +210,19 @@ namespace CompanionsExpanded
             }
         }
 
-        // The camp has no marker, so the player has to pass close by.
+        // Unless the companion marked it, the camp has no marker and the player has to pass close by.
         private static void LookForCamp(CampHunt hunt, CampQuest quest)
         {
             Settlement camp = quest.Camp;
             float range = MathF.Clamp(Campaign.Current.Models.MapVisibilityModel.GetHideoutSpottingDistance() * 0.5f, 4f, 8f);
-            if (MobileParty.MainParty.GetPosition2D.DistanceSquared(camp.GetPosition2D) > range * range)
+            if (!quest.IsPlaceKnown && MobileParty.MainParty.GetPosition2D.DistanceSquared(camp.GetPosition2D) > range * range)
                 return;
 
             hunt.Crew.Assemble(camp);
             camp.IsVisible = true;
             quest.Discover();
+            if (quest.IsPlaceKnown)
+                return;
             CampaignEventDispatcher.Instance.OnHideoutSpotted(PartyBase.MainParty, camp.Party);
             MBInformationManager.AddQuickInformation(QuestText.Find(hunt.TextGroup, "spotted"), 0, quest.QuestGiver?.CharacterObject);
         }
@@ -215,6 +247,22 @@ namespace CompanionsExpanded
             }
         }
 
+        private static void OnCollectLoot(PartyBase winner, ItemRoster loot)
+        {
+            if (winner != PartyBase.MainParty)
+                return;
+            try
+            {
+                Settlement place = MobileParty.MainParty.MapEvent?.MapEventSettlement;
+                CampQuest quest = place == null ? null : CampHunt.All.Select(h => h.Quest).FirstOrDefault(q => q != null && q.Camp == place && (q.IsFound || q.IsWon));
+                quest?.AddLoot(loot);
+            }
+            catch (Exception e)
+            {
+                SubModule.Log("could not add the quest's loot: " + e);
+            }
+        }
+
         private void OnHideoutBattleCompleted(BattleSideEnum winner, HideoutEventComponent battle, HideoutEventComponent.HideoutBattleEndState state)
         {
             CampHunt hunt = FindHunt(battle.MapEvent.MapEventSettlement);
@@ -228,6 +276,8 @@ namespace CompanionsExpanded
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
             ArmCaptain();
+            Shogun.Dress();
+            WhiteWalkers.Dress();
             foreach (CampHunt hunt in CampHunt.All)
                 AddDialogue(starter, hunt);
             AddCampMenu(starter);
@@ -248,22 +298,37 @@ namespace CompanionsExpanded
             {
                 Settlement camp = hunt.Camp;
                 if (camp != null)
-                    text.SetTextVariable("REGION", QuestText.Region(hunt.TextGroup, camp)).SetTextVariable("LANDMARK", QuestText.Landmark(camp));
+                {
+                    QuestText.DescribePlace(text, camp);
+                    text.SetTextVariable("REGION", QuestText.Region(hunt.TextGroup, camp));
+                }
                 text.SetTextVariable("COUNT", hunt.Quest?.TrustLeft ?? 0);
             });
-            if (hunt.HasTrust)
+            if (hunt.StartsItself)
+                AddSecret(lines, hunt);
+            else if (hunt.HasTrust)
                 AddTrust(lines, hunt);
             else
                 lines.AddOffer(() => CanOffer(hunt), () => hunt.Begin(Hero.OneToOneConversationHero));
 
             // The player can ask again while searching.
-            lines.Player("remind", QuestDialogue.MainOptions, "ce_reminded", () => lines.IsTalking && hunt.Quest is CampQuest quest && (quest.IsSearching || quest.IsFound));
+            lines.Player("remind", QuestDialogue.MainOptions, "ce_reminded", () => lines.IsTalking && hunt.Quest is CampQuest quest && (quest.IsSearching && !quest.IsPlaceKnown || quest.IsFound));
             lines.Npc("reminded_found", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest?.IsFound == true);
-            lines.Npc("reminded_clue", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest?.HasClue == true);
-            lines.Npc("reminded", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest is CampQuest quest && quest.IsSearching && !quest.HasClue);
+            if (!hunt.StartsItself)
+            {
+                lines.Npc("reminded_clue", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest?.HasClue == true);
+                lines.Npc("reminded", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest is CampQuest quest && quest.IsSearching && !quest.HasClue);
+            }
 
-            // The enemy leader's words before the last fight. The base game's own replies follow.
-            lines.Npc("leader", QuestDialogue.Start, "bandit_hideout_defender", () => CharacterObject.OneToOneConversationCharacter?.StringId == hunt.Crew.LeaderId && CurrentHunt == hunt);
+            // The enemy leader's words before the last fight. The base game's own replies follow, except for the shogun.
+            // The White Walker only gets this far if it could not attack at once.
+            bool isShogun = hunt.Key == CampHunt.Takeshi;
+            bool isWalker = hunt.Key == CampHunt.Ghost;
+            if (isShogun)
+                AddDuelChoice(lines);
+            Action attack = isWalker ? () => AfterTalk(HideoutMissionController.StartBossFightBattleMode) : (Action)null;
+            lines.Npc("leader", QuestDialogue.Start, isShogun ? "ce_challenge" : isWalker ? QuestDialogue.Close : "bandit_hideout_defender",
+                () => CharacterObject.OneToOneConversationCharacter?.StringId == hunt.Crew.LeaderId && CurrentHunt == hunt, attack);
 
             if (hunt.Key == CampHunt.Jack)
                 AddGoldChoice(lines, hunt);
@@ -290,6 +355,37 @@ namespace CompanionsExpanded
             lines.Npc("offer", "ce_offer", "ce_agree");
             lines.Player("agree", "ce_agree", "ce_agreed");
             lines.Npc("agreed", "ce_agreed", QuestDialogue.Close, null, () => hunt.Quest?.BeginSearch());
+        }
+
+        // The companion keeps quiet until the player has earned the secret, then marks the place on the map.
+        private static void AddSecret(QuestDialogue lines, CampHunt hunt)
+        {
+            lines.Player("ask", QuestDialogue.MainOptions, "ce_story", () => lines.IsTalking && hunt.Quest?.HasProven == true);
+            lines.Npc("story", "ce_story", "ce_place");
+            lines.Npc("place", "ce_place", "ce_offer");
+            lines.Npc("offer", "ce_offer", "ce_answer");
+            lines.Player("accept", "ce_answer", "ce_accepted");
+            lines.Player("refuse", "ce_answer", "ce_refused");
+            lines.Npc("accepted", "ce_accepted", QuestDialogue.Close, null, () => hunt.Quest?.BeginSearch());
+            lines.Npc("refused", "ce_refused", QuestDialogue.MainOptions);
+        }
+
+        // The player faces the shogun alone, or with everyone who is left.
+        private static void AddDuelChoice(QuestDialogue lines)
+        {
+            lines.Player("duel", "ce_challenge", QuestDialogue.Close, null, () => AfterTalk(HideoutMissionController.StartBossFightDuelMode));
+            lines.Player("together", "ce_challenge", QuestDialogue.Close, null, () => AfterTalk(HideoutMissionController.StartBossFightBattleMode), () => HasFighters() ? null : "no_fighters");
+        }
+
+        private static void AfterTalk(Action action)
+        {
+            Campaign.Current.ConversationManager.ConversationEndOneShot += action;
+        }
+
+        // True while somebody besides the player is still standing.
+        private static bool HasFighters()
+        {
+            return Mission.Current?.PlayerTeam?.ActiveAgents.Any(a => a.IsHuman && a.Character != CharacterObject.PlayerCharacter) == true;
         }
 
         // Jack's gold is won and has to be shared, or not.

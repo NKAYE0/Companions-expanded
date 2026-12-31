@@ -40,16 +40,18 @@ namespace CompanionsExpanded
         }
 
         // The companion tells their story and asks for help.
-        public void AddOffer(Func<bool> canOffer, Action begin)
+        // A companion with a second quest puts "name" in front of its lines.
+        public void AddOffer(Func<bool> canOffer, Action begin, string name = "")
         {
-            Player("ask", MainOptions, "ce_story", () => IsTalking && canOffer());
-            Npc("story", "ce_story", "ce_place");
-            Npc("place", "ce_place", "ce_offer");
-            Npc("offer", "ce_offer", "ce_answer");
-            Player("accept", "ce_answer", "ce_accepted");
-            Player("refuse", "ce_answer", "ce_refused");
-            Npc("accepted", "ce_accepted", MainOptions, null, begin);
-            Npc("refused", "ce_refused", MainOptions);
+            string step = "ce_" + name;
+            Player(name + "ask", MainOptions, step + "story", () => IsTalking && canOffer());
+            Npc(name + "story", step + "story", step + "place");
+            Npc(name + "place", step + "place", step + "offer");
+            Npc(name + "offer", step + "offer", step + "answer");
+            Player(name + "accept", step + "answer", step + "accepted");
+            Player(name + "refuse", step + "answer", step + "refused");
+            Npc(name + "accepted", step + "accepted", MainOptions, null, begin);
+            Npc(name + "refused", step + "refused", MainOptions);
         }
 
         // The companion speaks once the fight is won, and the quest can end.
@@ -61,9 +63,22 @@ namespace CompanionsExpanded
         }
 
         // Steps that start with "ce_" belong to this quest alone. Any other step is the base game's.
-        public void Player(string id, string from, string to, Func<bool> condition = null, Action consequence = null)
+        // "problem" gives the text that explains why the line cannot be chosen, or null if it can.
+        public void Player(string id, string from, string to, Func<bool> condition = null, Action consequence = null, Func<string> problem = null)
         {
-            _starter.AddPlayerLine(_group + "_" + id, Step(from), Step(to), Line(id), () => Prepare(id, condition), Run(consequence), 100);
+            _starter.AddPlayerLine(_group + "_" + id, Step(from), Step(to), Line(id), () => Prepare(id, condition), Run(consequence), 100, Check(problem));
+        }
+
+        private ConversationSentence.OnClickableConditionDelegate Check(Func<string> problem)
+        {
+            if (problem == null)
+                return null;
+            return (out TextObject reason) =>
+            {
+                string found = problem();
+                reason = found == null ? null : QuestText.Find(_group, found);
+                return found == null;
+            };
         }
 
         public void Npc(string id, string from, string to, Func<bool> condition = null, Action consequence = null)
@@ -118,8 +133,13 @@ namespace CompanionsExpanded
         // The companion speaks up without being asked.
         public static void Talk(Hero companion)
         {
+            Talk(companion.CharacterObject);
+        }
+
+        public static void Talk(CharacterObject person)
+        {
             CampaignMapConversation.OpenConversation(new ConversationCharacterData(CharacterObject.PlayerCharacter, PartyBase.MainParty),
-                new ConversationCharacterData(companion.CharacterObject, PartyBase.MainParty, true));
+                new ConversationCharacterData(person, PartyBase.MainParty, true));
         }
     }
 }

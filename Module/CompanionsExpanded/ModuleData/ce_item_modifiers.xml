@@ -7,4 +7,119 @@
 		loot_drop_score="0"
 		production_drop_score="0"
 		price_factor="0.1" />
+	<!-- Bulma's wish. The same bonuses as the base game's legendary weapons. -->
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_melee"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="7"
+		speed="3"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_bow"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="7"
+		speed="4"
+		missile_speed="4"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_crossbow"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="4"
+		speed="4"
+		missile_speed="15"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_sling"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="4"
+		speed="3"
+		missile_speed="3"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_arrows"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="3"
+		stack_count="5"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_bolts"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="3"
+		stack_count="4"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_sling_stones"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="3"
+		stack_count="4"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_throwing_axe"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		stack_count="4"
+		missile_speed="3"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_throwing_knife"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		stack_count="4"
+		missile_speed="8"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_javelin"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		damage="3"
+		speed="2"
+		missile_speed="6"
+		price_factor="1.8"
+		quality="legendary" />
+	<ItemModifier
+		modifier_group="ItemModifierGroup.ce_shenron"
+		id="ce_shenron_shield"
+		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		loot_drop_score="0"
+		production_drop_score="0"
+		hit_points="210"
+		armor="8"
+		price_factor="1.8"
+		quality="legendary" />
 </ItemModifiers>

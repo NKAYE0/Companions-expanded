@@ -12,9 +12,8 @@ namespace CompanionsExpanded
     {
         public const string Jack = "jack";
         public const string Ghost = "ashen_ghost";
-        public const string Bulma = "bulma";
-
         public const string Silver = "silver";
+        public const string Takeshi = "takeshi";
 
         public static readonly CampHunt[] All =
         {
@@ -31,22 +30,23 @@ namespace CompanionsExpanded
             },
             // Only Realm of Thrones has these hideouts, so the quest is never offered without it.
             new CampHunt(Ghost, "ce_ashen_ghost", "ce_blades", "wildlings", (hero, camp) => new BladesQuest(hero, camp),
-                new CampCrew(Ghost, "sadistic_wight", 55, 15, new Dictionary<string, int>
+                new CampCrew(Ghost, WhiteWalkers.Leader, 55, 15, new Dictionary<string, int>
                 {
                     { "angry_wight", 14 },
                     { "scorned_wight", 16 },
-                    { "cursed_wight", 15 },
-                    { "vicious_wight", 12 },
+                    { "cursed_wight", 13 },
+                    { "vicious_wight", 10 },
                     { "dexterous_wight", 6 },
-                    { "sadistic_wight", 6 }
-                })),
-            new CampHunt(Bulma, "ce_bulma", "ce_orb", "forest_bandits", (hero, camp) => new OrbQuest(hero, camp),
-                new CampCrew(Bulma, "forest_bandits_boss", 30, 10, new Dictionary<string, int>
+                    { "sadistic_wight", 5 },
+                    { WhiteWalkers.Walker, 5 }
+                })
                 {
-                    { "forest_bandits_bandit", 16 },
-                    { "forest_bandits_raider", 14 },
-                    { "forest_bandits_chief", 9 }
-                })),
+                    LeavesNoPrisoners = true
+                })
+            {
+                StartsItself = true,
+                TeamIds = new[] { "ce_ashen_ghost" }
+            },
             // Imperial soldiers of the same strength crew the ship without Realm of Thrones.
             new CampHunt(Silver, "ce_silver", "ce_ship", "sea_raiders", (hero, camp) => new ManOWarQuest(hero, camp),
                 new CampCrew(Silver, "imperial_legionary", 35, 10, new Dictionary<string, int>
@@ -65,6 +65,17 @@ namespace CompanionsExpanded
             {
                 NeedsWarSails = true,
                 TeamIds = new[] { "ce_silver" }
+            },
+            // Only Realm of Thrones has these hideouts too.
+            new CampHunt(Takeshi, "ce_takeshi", "ce_exile", "yiti_bandits", (hero, camp) => new ShogunQuest(hero, camp),
+                new CampCrew(Takeshi, "ce_shogun", 20, 10, new Dictionary<string, int>
+                {
+                    { "ce_samurai", 14 },
+                    { "ce_samurai_archer", 5 },
+                    { "ce_samurai_master", 10 }
+                }))
+            {
+                TeamIds = new[] { "ce_takeshi" }
             }
         };
 
@@ -88,6 +99,9 @@ namespace CompanionsExpanded
         }
 
         private bool NeedsWarSails { get; set; }
+
+        // True when the quest begins as soon as the companion is in the party.
+        public bool StartsItself { get; private set; }
 
         // True when the companion wants the player to earn the secret first.
         public bool HasTrust => TeamIds.Length > 0;

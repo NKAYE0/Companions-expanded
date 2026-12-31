@@ -213,7 +213,7 @@ namespace CompanionsExpanded
         private static void PickCampToMove()
         {
             List<InquiryElement> options = CampHunt.All.Where(h => h.Camp != null).Select(h => new InquiryElement(h, QuestText.Find(h.TextGroup, "title").ToString(), null)).ToList();
-            Ask("{=ce_tool_camp_title}Which quest's camp should move?", "{=ce_tool_camp_text}It moves to the nearest hideout of the right kind: coastal for Jack Rackham and John Silver, forest for Bulma, beyond the Wall for the Ashen Ghost.",
+            Ask("{=ce_tool_camp_title}Which quest's camp should move?", "{=ce_tool_camp_text}It moves to the nearest hideout of the right kind: coastal for Jack Rackham and John Silver, beyond the Wall for the Ashen Ghost.",
                 options, 1, picked => MoveCamp((CampHunt)picked[0].Identifier));
         }
 
@@ -235,10 +235,14 @@ namespace CompanionsExpanded
         private static void PickTrustToEarn()
         {
             List<InquiryElement> options = CampHunt.All.Where(h => h.Quest?.IsProving == true).Select(h => VisitOption(h.TextGroup, () => h.Quest?.EarnTrust())).ToList();
+            if (CompanionQuest.Running<StarOrbsQuest>() is StarOrbsQuest orbs && !orbs.HasAll)
+                options.Add(VisitOption("ce_orb", orbs.FindTheRest));
+            if (CompanionQuest.Running<TrainingQuest>() is TrainingQuest training && !training.IsBuilt)
+                options.Add(new InquiryElement((Action)training.GiveMaterials, training.Title.ToString(), null));
             if (options.Count == 0)
-                Say(new TextObject("{=ce_tool_trust_none}No running quest has a first part left to complete. Start Jack's or John Silver's quest first."), false);
+                Say(new TextObject("{=ce_tool_trust_none2}No running quest has a first part left to complete. Start Jack's, John Silver's, Takeshi's or Bulma's quest first, or hire the Ashen Ghost."), false);
             else
-                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text}The companion speaks to you as soon as you are back on the map.", options, 1, picked => ((Action)picked[0].Identifier)());
+                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text2}Jack, John Silver and Takeshi speak to you as soon as you are back on the map. The Ashen Ghost waits for you to talk to him. For Bulma, you get what she needs and then talk to her.", options, 1, picked => ((Action)picked[0].Identifier)());
         }
 
         // Copies one of the player's own ships, upgrades included.

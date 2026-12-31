@@ -1,6 +1,7 @@
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -53,6 +54,9 @@ namespace CompanionsExpanded
 
         public int TrustLeft => MathF.Max(0, TrustGoal - Trust);
 
+        // True when the companion marks the camp on the map, so there is nothing to search for.
+        public virtual bool IsPlaceKnown => false;
+
         public bool IsProving => _stage == Proving;
 
         // True once the companion is ready to share the secret.
@@ -82,17 +86,18 @@ namespace CompanionsExpanded
         }
 
         // The companion has said where to look.
-        public void BeginSearch()
+        public virtual void BeginSearch()
         {
             _stage = Searching;
             _started = CampaignTime.Now;
-            AddLog(Text("log_start").SetTextVariable("REGION", QuestText.Region(TextGroup, _camp)));
+            if (!IsPlaceKnown)
+                AddLog(Text("log_start").SetTextVariable("REGION", QuestText.Region(TextGroup, _camp)));
         }
 
         private int TrustShown => MBMath.ClampInt(Trust, 0, TrustGoal);
 
         // Keeps the progress in the journal up to date.
-        public void ShowTrust()
+        public virtual void ShowTrust()
         {
             if (IsProving && _trustLog != null && _trustLog.CurrentProgress != TrustShown)
                 UpdateQuestTaskStage(_trustLog, TrustShown);
@@ -108,12 +113,17 @@ namespace CompanionsExpanded
         {
         }
 
-        // The player has spotted the camp.
+        // Adds something special to the spoils of the camp.
+        public virtual void AddLoot(ItemRoster loot)
+        {
+        }
+
+        // The player knows where the camp is.
         public void Discover()
         {
             _stage = Found;
             AddTrackedObject(_camp);
-            AddLog(Text("log_found"));
+            AddLog(Text("log_found").SetTextVariable("REGION", QuestText.Region(TextGroup, _camp)));
         }
 
         public void Win()
@@ -168,32 +178,14 @@ namespace CompanionsExpanded
         }
     }
 
-    // The Ashen Ghost's quest: win back the blades he threw away beyond the Wall.
-    public class BladesQuest : CampQuest
-    {
-        public BladesQuest(Hero ghost, Settlement camp) : base("ce_ashen_blades", ghost, camp, 0)
-        {
-        }
-
-        public override string Key => CampHunt.Ghost;
-
-        public override string TextGroup => "ce_blades";
-
-        protected override void GiveReward()
-        {
-            GiveItem("ce_chaos_blade_left");
-            GiveItem("ce_chaos_blade_right");
-        }
-    }
-
-    // Bulma's quest: recover the orb from the outlaws who have it.
+    // The first version of Bulma's quest. Only kept so that older saves still load.
     public class OrbQuest : CampQuest
     {
         public OrbQuest(Hero bulma, Settlement camp) : base("ce_bulma_orb", bulma, camp, 0)
         {
         }
 
-        public override string Key => CampHunt.Bulma;
+        public override string Key => "bulma";
 
         public override string TextGroup => "ce_orb";
 

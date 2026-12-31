@@ -3,11 +3,13 @@ using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Encounters;
 using TaleWorlds.CampaignSystem.MapEvents;
+using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
 {
-    // Runs Lady Elizabeth's quest: her dialogue, the lord's words and the battle.
+    // Runs Lady Elizabeth's quest: her dialogue, the lord's hunt, the battle and what follows it.
     internal class LordBattleBehavior : CampaignBehaviorBase
     {
         public const string Quest = "elizabeth";
@@ -17,8 +19,12 @@ namespace CompanionsExpanded
 
         private bool _isDone;
         private bool _hasTalked;
+        private bool _isBeaten;
         private bool _hasFailed;
         private float _sinceCheck;
+
+        // The lord's army stays on the map after a defeat for as long as it holds the player.
+        private MobileParty _captor;
 
         private static LordBattleQuest Running => CompanionQuest.Running<LordBattleQuest>();
 
@@ -34,6 +40,7 @@ namespace CompanionsExpanded
         public override void SyncData(IDataStore dataStore)
         {
             dataStore.SyncData("ce_elizabeth_quest_done", ref _isDone);
+            dataStore.SyncData("ce_elizabeth_captor", ref _captor);
         }
 
         private static void Try(Action action)
@@ -51,7 +58,7 @@ namespace CompanionsExpanded
         private void WatchCompanion()
         {
             LordBattleQuest quest = Running;
-            if (quest == null || quest.IsSettled || quest.HasCompanion || PlayerEncounter.Current != null || quest.Army?.MapEvent != null)
+            if (quest == null || quest.IsSettled || quest.IsLost || quest.IsUndecided || quest.HasCompanion || PlayerEncounter.Current != null || quest.Army?.MapEvent != null)
                 return;
             _isDone = true;
             quest.LoseCompanion();
@@ -68,11 +75,13 @@ namespace CompanionsExpanded
         private void OnBattleEnded(MapEvent battle)
         {
             LordBattleQuest quest = Running;
-            if (quest == null || !quest.IsWaiting || quest.Army == null || !battle.IsPlayerMapEvent || !battle.HasWinner || battle.WinningSide != battle.PlayerSide
-                || !battle.InvolvedParties.Contains(quest.Army.Party))
+            if (quest == null || !quest.IsWaiting || quest.Army == null || !battle.IsPlayerMapEvent || !battle.HasWinner || !battle.InvolvedParties.Contains(quest.Army.Party))
                 return;
             _hasTalked = false;
-            quest.Win();
+            // Getting away also counts as a win for the lord, so the quest is only lost once the player is a prisoner.
+            _isBeaten = battle.WinningSide != battle.PlayerSide;
+            if (!_isBeaten)
+                quest.Win();
         }
 
         private void OnTick(float dt)
@@ -96,9 +105,32 @@ namespace CompanionsExpanded
         private void CheckMap()
         {
             LordBattleQuest quest = Running;
-            if (quest == null || quest.IsWaiting || !QuestMap.IsFree())
+            if (quest == null)
+            {
+                SendCaptorAway();
                 return;
-            if (quest.IsSettled)
+            }
+            if (quest.IsWaiting)
+            {
+                WatchLord(quest);
+                return;
+            }
+            if (quest.IsLost)
+            {
+                EndInDefeat(quest);
+                return;
+            }
+            if (!QuestMap.IsFree())
+                return;
+
+            if (quest.IsUndecided)
+            {
+                if (_hasTalked)
+                    return;
+                _hasTalked = true;
+                QuestMap.Talk(MBObjectManager.Instance.GetObject<CharacterObject>(LordArmy.LordId));
+            }
+            else if (quest.IsSettled)
             {
                 _isDone = true;
                 quest.Finish();
@@ -110,6 +142,53 @@ namespace CompanionsExpanded
             }
         }
 
+        private void WatchLord(LordBattleQuest quest)
+        {
+            if (quest.Army == null)
+                return;
+            // Giving up without a fight counts as a defeat too.
+            if (Hero.MainHero.IsPrisoner && (_isBeaten || Hero.MainHero.PartyBelongedToAsPrisoner == quest.Army.Party))
+            {
+                quest.Lose();
+                return;
+            }
+            if (!quest.Army.IsActive || quest.Army.MapEvent != null || PlayerEncounter.Current != null)
+                return;
+            _isBeaten = false;
+            LordArmy.Hunt(quest.Army, quest.Town);
+        }
+
+        private void EndInDefeat(LordBattleQuest quest)
+        {
+            if (PlayerEncounter.Current != null || MobileParty.MainParty.MapEvent != null || quest.Army?.MapEvent != null)
+                return;
+            _isDone = true;
+            _captor = quest.Army;
+            if (_captor != null && _captor.IsActive)
+                LordArmy.Patrol(_captor, quest.Town);
+            quest.Fail();
+        }
+
+        private void SendCaptorAway()
+        {
+            if (_captor == null || !QuestMap.IsFree())
+                return;
+            LordArmy.Disband(_captor);
+            _captor = null;
+        }
+
+        private void Decide(bool isExecuted)
+        {
+            Running?.Decide(isExecuted);
+            // Lets Elizabeth speak up next.
+            _hasTalked = false;
+        }
+
+        private static bool IsLord()
+        {
+            return CharacterObject.OneToOneConversationCharacter?.StringId == LordArmy.LordId;
+        }
+
         private void AddDialogue(CampaignGameStarter starter)
         {
             QuestDialogue lines = new QuestDialogue(starter, "ce_lord", ElizabethId, text =>
@@ -118,19 +197,47 @@ namespace CompanionsExpanded
                 if (town != null)
                     text.SetTextVariable("TOWN", town.Name);
             });
-            lines.AddOffer(() => !_isDone && Running == null && QuestCamps.FindTown(Quest) != null,
-                () => new LordBattleQuest(Hero.OneToOneConversationHero, QuestCamps.FindTown(Quest)).Begin());
+            lines.Player("ask", QuestDialogue.MainOptions, "ce_story", () => lines.IsTalking && !_isDone && Running == null && QuestCamps.FindTown(Quest) != null);
+            lines.Npc("story", "ce_story", "ce_why");
+            lines.Player("why", "ce_why", "ce_because");
+            lines.Npc("because", "ce_because", "ce_place");
+            lines.Npc("place", "ce_place", "ce_answer");
+            lines.Player("accept", "ce_answer", "ce_accepted");
+            lines.Player("refuse", "ce_answer", "ce_refused");
+            lines.Npc("accepted", "ce_accepted", QuestDialogue.MainOptions, null, () => new LordBattleQuest(Hero.OneToOneConversationHero, QuestCamps.FindTown(Quest)).Begin());
+            lines.Npc("refused", "ce_refused", QuestDialogue.MainOptions);
 
             lines.Player("remind", QuestDialogue.MainOptions, "ce_reminded", () => lines.IsTalking && Running?.IsWaiting == true);
             lines.Npc("reminded", "ce_reminded", QuestDialogue.MainOptions);
 
-            // The lord himself, before the battle.
-            lines.Npc("lord", QuestDialogue.Start, "ce_challenge", () => CharacterObject.OneToOneConversationCharacter?.StringId == LordArmy.LordId && Running?.IsWaiting == true);
-            lines.Player("fight", "ce_challenge", "ce_defiance");
-            lines.Player("walk_away", "ce_challenge", QuestDialogue.Close, null, () => PlayerEncounter.LeaveEncounter = true);
-            lines.Npc("defiance", "ce_defiance", QuestDialogue.Close);
+            // The lord himself, before the battle. Elizabeth gives her own answer if she is there.
+            lines.Npc("lord", QuestDialogue.Start, "ce_challenge", () => IsLord() && Running?.IsWaiting == true);
+            lines.Player("fight", "ce_challenge", "ce_answered");
+            lines.Npc("insult", "ce_answered", "ce_rage", () => IsElizabethHere());
+            lines.Npc("defiance", "ce_answered", QuestDialogue.Close, () => !IsElizabethHere(), () => Running?.Insult(false));
+            lines.Npc("rage", "ce_rage", QuestDialogue.Close, null, () => Running?.Insult(true));
 
-            lines.AddEnding(() => Running?.IsWon == true, () => Running?.Settle());
+            // The lord again, once he is beaten.
+            lines.Npc("beaten", QuestDialogue.Start, "ce_fate", () => IsLord() && Running?.IsUndecided == true);
+            lines.Player("execute", "ce_fate", "ce_executed");
+            lines.Player("ransom", "ce_fate", "ce_ransomed");
+            lines.Npc("executed", "ce_executed", QuestDialogue.Close, null, () => Decide(true));
+            lines.Npc("ransomed", "ce_ransomed", QuestDialogue.Close, null, () => Decide(false));
+
+            // Elizabeth reacts to the choice, and the quest ends.
+            lines.Npc("won_executed", QuestDialogue.Start, "ce_thanks", () => lines.IsTalking && IsOver() && Running.WasExecuted);
+            lines.Npc("won_ransomed", QuestDialogue.Start, "ce_thanks", () => lines.IsTalking && IsOver() && !Running.WasExecuted);
+            lines.Player("thanks", "ce_thanks", QuestDialogue.Close, null, () => Running?.Settle());
+        }
+
+        private static bool IsElizabethHere()
+        {
+            return Running != null && QuestDialogue.IsHere(Running.QuestGiver, ElizabethId);
+        }
+
+        private static bool IsOver()
+        {
+            return Running != null && Running.IsWon && !Running.IsUndecided;
         }
     }
 }

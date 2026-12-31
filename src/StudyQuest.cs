@@ -19,7 +19,7 @@ namespace CompanionsExpanded
         [SaveableField(1)]
         private Settlement _town;
 
-        public StudyQuest(Hero edric, Settlement town) : base("ce_edric_studies", edric, 0)
+        public StudyQuest(Hero edric, Settlement town) : base("ce_edric_studies_" + (int)CampaignTime.Now.ToHours, edric, 0)
         {
             _town = town;
         }
@@ -58,9 +58,10 @@ namespace CompanionsExpanded
             ChangeRelationAction.ApplyPlayerRelation(edric, 15);
         }
 
+        // Closes the quest without failing it. He asks again if he is hired back.
         public void LoseCompanion()
         {
-            CompleteQuestWithFail(Text("log_lost"));
+            CompleteQuestWithCancel(Text("log_lost"));
         }
     }
 }

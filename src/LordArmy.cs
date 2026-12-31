@@ -19,6 +19,14 @@ namespace CompanionsExpanded
 
         private const string PartyId = "ce_lord_army";
 
+        // How close the player has to be for the lord to give chase, and how far away to lose him again.
+        private const float Sight = 12f;
+        private const float LostSight = 18f;
+
+        // How far the lord may stray from the town, and how close he rides back before turning again.
+        private const float FarFromTown = 15f;
+        private const float NearTown = 7f;
+
         private static readonly KeyValuePair<string, int>[] ValeTroops =
         {
             new KeyValuePair<string, int>("vale_houseguard", 25),
@@ -51,11 +59,45 @@ namespace CompanionsExpanded
             army.InitializePartyTrade(0);
             army.SetPartyUsedByQuest(true);
             army.IgnoreByOtherPartiesTill(CampaignTime.Never);
-            // They wait on the road and let the player come to them.
-            army.SetMoveModeHold();
-            army.Ai.DisableAi();
             Fill(army);
+            Patrol(army, town);
             return army;
+        }
+
+        // The lord rides around the town and attacks the player on sight, whatever the odds. He leaves everyone else alone.
+        public static void Hunt(MobileParty army, Settlement town)
+        {
+            MobileParty player = MobileParty.MainParty;
+            bool isChasing = army.DefaultBehavior == AiBehavior.EngageParty && army.TargetParty == player;
+            float range = isChasing ? LostSight : Sight;
+            bool canChase = player.IsActive && player.CurrentSettlement == null && !player.IsCurrentlyAtSea && army.Ai.DoNotAttackMainPartyUntil.IsPast
+                && army.GetPosition2D.DistanceSquared(player.GetPosition2D) < range * range;
+            if (canChase)
+            {
+                if (!isChasing)
+                    army.SetMoveEngageParty(player, MobileParty.NavigationType.Default);
+                return;
+            }
+
+            float distance = army.GetPosition2D.Distance(town.GatePosition.ToVec2());
+            bool isReturning = army.DefaultBehavior == AiBehavior.GoToPoint;
+            if (distance > FarFromTown)
+            {
+                if (!isReturning)
+                    army.SetMoveGoToPoint(town.GatePosition, MobileParty.NavigationType.Default);
+            }
+            else if (army.DefaultBehavior != AiBehavior.PatrolAroundPoint && (!isReturning || distance < NearTown))
+            {
+                Patrol(army, town);
+            }
+        }
+
+        public static void Patrol(MobileParty army, Settlement town)
+        {
+            army.Ai.EnableAi();
+            army.Ai.SetDoNotMakeNewDecisions(true);
+            army.Ai.SetInitiative(0f, 0f, CampaignTime.HoursInDay * 1000f);
+            army.SetMovePatrolAroundSettlement(town, MobileParty.NavigationType.Default, false);
         }
 
         // Brings the army back to full strength.

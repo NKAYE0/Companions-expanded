@@ -174,7 +174,14 @@
 		culture="Culture.sea_raiders"
 		occupation="Bandit">
 		<face>
-			<face_key_template value="BodyProperty.fighter_vlandia" />
+			<BodyProperties version="4" age="42" weight="0.162" build="0.3657" key="00000007800000000160000000113151100171100000100021111101800101000050600305111101000000000000000000000000000000000000000000A00000" />
+			<BodyPropertiesMax version="4" age="42" weight="0.733" build="0.5651" key="0010C80E40003A5CEF8EFCBC985EBED9E9EE8EE8EEB6FEEDEDFFEEEE8DCA8F6D0388803508EFEEEF000000000000000000000000000000000000000067009005" />
+			<beard_tags>
+				<beard_tag name="CircleBeard" />
+			</beard_tags>
+			<tattoo_tags>
+				<tattoo_tag name="Scar3" />
+			</tattoo_tags>
 		</face>
 		<skills>
 			<skill id="Athletics" value="260" />
@@ -198,6 +205,143 @@
 			</EquipmentRoster>
 			<EquipmentRoster civilian="true">
 				<equipment slot="Item0" id="Item.falchion_sword_t2" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The shogun who exiled Takeshi, and his samurai. Their armour and swords are put on in the code. -->
+	<NPCCharacter
+		id="ce_samurai"
+		name="{=ce_samurai}Samurai"
+		level="26"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.khuzait"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_khuzait" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="150" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="140" />
+			<skill id="TwoHanded" value="150" />
+			<skill id="Polearm" value="140" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="60" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_samurai_archer"
+		name="{=ce_samurai_archer}Samurai Archer"
+		level="26"
+		default_group="Ranged"
+		is_hidden_encyclopedia="true"
+		culture="Culture.khuzait"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_khuzait" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="140" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="120" />
+			<skill id="TwoHanded" value="130" />
+			<skill id="Polearm" value="60" />
+			<skill id="Bow" value="140" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="20" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_samurai_master"
+		name="{=ce_samurai_master}Samurai Master"
+		level="31"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.khuzait"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_khuzait" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="250" />
+			<skill id="Riding" value="60" />
+			<skill id="OneHanded" value="210" />
+			<skill id="TwoHanded" value="260" />
+			<skill id="Polearm" value="210" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="60" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_shogun"
+		name="{=ce_shogun}The Shogun"
+		level="36"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.khuzait"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_khuzait" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="250" />
+			<skill id="Riding" value="100" />
+			<skill id="OneHanded" value="250" />
+			<skill id="TwoHanded" value="200" />
+			<skill id="Polearm" value="200" />
+			<skill id="Bow" value="100" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="100" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
 				<equipment slot="Body" id="Item.leather_coat" />
 				<equipment slot="Leg" id="Item.leather_shoes" />
 			</EquipmentRoster>
@@ -239,6 +383,74 @@
 				<equipment slot="Leg" id="Item.mail_chausses" />
 				<equipment slot="Horse" id="Item.noble_horse" />
 				<equipment slot="HorseHarness" id="Item.chain_barding" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_white_walker"
+		name="{=ce_white_walker}White Walker"
+		level="36"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sturgia"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_sturgia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="250" />
+			<skill id="Riding" value="100" />
+			<skill id="OneHanded" value="250" />
+			<skill id="TwoHanded" value="250" />
+			<skill id="Polearm" value="250" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="100" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_white_walker_lord"
+		name="{=ce_white_walker_lord}White Walker Commander"
+		level="41"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sturgia"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_sturgia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="300" />
+			<skill id="Riding" value="100" />
+			<skill id="OneHanded" value="300" />
+			<skill id="TwoHanded" value="300" />
+			<skill id="Polearm" value="300" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="100" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.studded_leather_coat" />
+				<equipment slot="Leg" id="Item.leather_cavalier_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>

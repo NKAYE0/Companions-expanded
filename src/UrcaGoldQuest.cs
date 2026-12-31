@@ -1,3 +1,4 @@
+using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -13,6 +14,7 @@ namespace CompanionsExpanded
 
         private const int Betrayed = Settled + 1;
         private const int WinsNeeded = 5;
+        private const int Respect = 35;
 
         [SaveableField(1)]
         private int _wins;
@@ -38,6 +40,14 @@ namespace CompanionsExpanded
         public override void EarnTrust()
         {
             _wins = WinsNeeded;
+        }
+
+        // Jack and Anne both think better of the player once the sea battles are won.
+        public override void BeginSearch()
+        {
+            base.BeginSearch();
+            foreach (Hero hero in CampHunt.All.First(h => h.Key == Key).Team)
+                ChangeRelationAction.ApplyPlayerRelation(hero, Respect);
         }
 
         public void Betray()

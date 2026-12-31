@@ -47,26 +47,41 @@ namespace CompanionsExpanded
                 _hairPatched = true;
                 TryPatch("hat hair", () => HatHairPatch.Apply(GameHarmony));
                 TryPatch("hair color", () => HairColorPatch.Apply(GameHarmony));
+                TryPatch("silent boss", () => SilentBossPatch.Apply(GameHarmony));
             }
 
             CompanionLoadouts.Load();
             QuestCamps.Load();
             HairColorPatch.Reset();
+            Later.Clear();
             starter.AddBehavior(new CompanionSpawnBehavior());
             starter.AddBehavior(new CompanionPairBehavior());
             starter.AddBehavior(new CompanionStoryBehavior());
             starter.AddBehavior(new CampQuestBehavior());
             starter.AddBehavior(new LordBattleBehavior());
             starter.AddBehavior(new StudyBehavior());
+            starter.AddBehavior(new BulmaQuestBehavior());
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
             starter.AddModel<BanditDensityModel>(new CampCrewModel());
             starter.AddModel<EncounterGameMenuModel>(new CampMenuModel());
+        }
+
+        // Runs when a battle or any other scene starts.
+        public override void OnMissionBehaviorInitialize(Mission mission)
+        {
+            base.OnMissionBehaviorInitialize(mission);
+            if (Campaign.Current != null)
+            {
+                MeleeKillCounter.AddTo(mission);
+                SharedBattleCounter.AddTo(mission);
+            }
         }
 
         // Runs every frame.
         protected override void OnApplicationTick(float dt)
         {
             base.OnApplicationTick(dt);
+            Later.Tick();
             CompanionTool.Tick();
         }
 

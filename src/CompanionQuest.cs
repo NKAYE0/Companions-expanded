@@ -66,6 +66,9 @@ namespace CompanionsExpanded
             AddClassDefinition(typeof(LordBattleQuest), 6);
             AddClassDefinition(typeof(StudyQuest), 7);
             AddClassDefinition(typeof(ManOWarQuest), 8);
+            AddClassDefinition(typeof(StarOrbsQuest), 9);
+            AddClassDefinition(typeof(TrainingQuest), 10);
+            AddClassDefinition(typeof(ShogunQuest), 11);
         }
     }
 
@@ -90,17 +93,25 @@ namespace CompanionsExpanded
         // For example "along the coast south-east of Starfall".
         public static TextObject Region(string group, Settlement camp)
         {
-            Settlement town = Nearest(camp, s => s.IsTown);
-            Vec2 offset = camp.GetPosition2D - town.GetPosition2D;
-            double turn = System.Math.Atan2(offset.x, offset.y) / (System.Math.PI / 4);
-            string direction = Directions[((int)System.Math.Round(turn) + 8) % 8];
-            return Find(group, "region").SetTextVariable("DIRECTION", Find(direction)).SetTextVariable("TOWN", town.Name);
+            TextObject region = Find(group, "region");
+            DescribePlace(region, camp);
+            return region;
         }
 
-        // The closest village, castle or town.
-        public static TextObject Landmark(Settlement camp)
+        // Names the nearest town and the nearest place of any kind, and the way from each one to the camp.
+        public static void DescribePlace(TextObject text, Settlement camp)
         {
-            return Nearest(camp, s => s.IsVillage || s.IsCastle || s.IsTown).Name;
+            Settlement town = Nearest(camp, s => s.IsTown);
+            Settlement landmark = Nearest(camp, s => s.IsVillage || s.IsCastle || s.IsTown);
+            text.SetTextVariable("TOWN", town.Name).SetTextVariable("DIRECTION", Direction(town, camp));
+            text.SetTextVariable("LANDMARK", landmark.Name).SetTextVariable("LANDMARK_DIRECTION", Direction(landmark, camp));
+        }
+
+        private static TextObject Direction(Settlement from, Settlement to)
+        {
+            Vec2 offset = to.GetPosition2D - from.GetPosition2D;
+            double turn = System.Math.Atan2(offset.x, offset.y) / (System.Math.PI / 4);
+            return Find(Directions[((int)System.Math.Round(turn) + 8) % 8]);
         }
 
         private static Settlement Nearest(Settlement camp, System.Func<Settlement, bool> fits)

@@ -4,4 +4,8 @@
 		id="ce_companion"
 		no_modifier_loot_score="1"
 		no_modifier_production_score="1" />
+	<ItemModifierGroup
+		id="ce_shenron"
+		no_modifier_loot_score="1"
+		no_modifier_production_score="1" />
 </ItemModifierGroups>

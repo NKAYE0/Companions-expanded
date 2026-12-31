@@ -36,7 +36,6 @@ namespace CompanionsExpanded
             StudyQuest quest = Running;
             if (quest == null || quest.HasCompanion)
                 return;
-            _isDone = true;
             quest.LoseCompanion();
         }
 

@@ -22,6 +22,9 @@ namespace CompanionsExpanded
         public readonly int LastWave;
         public readonly string LeaderId;
 
+        // True when none of the quest's own fighters can be kept as prisoners.
+        public bool LeavesNoPrisoners { get; set; }
+
         private readonly string _partyId;
         private readonly Dictionary<string, int> _troops;
 
@@ -67,6 +70,22 @@ namespace CompanionsExpanded
                 if (party.MapEvent == null)
                     DestroyPartyAction.Apply(null, party);
             }
+        }
+
+        // A leader made for the quest does not stay behind as a prisoner to recruit.
+        public void RemoveLeader()
+        {
+            RemovePrisoners(LeaderId);
+            if (LeavesNoPrisoners)
+                _troops.Keys.ToList().ForEach(RemovePrisoners);
+        }
+
+        private static void RemovePrisoners(string id)
+        {
+            CharacterObject troop = id.StartsWith("ce_", StringComparison.Ordinal) ? Find(id) : null;
+            int held = troop == null ? 0 : MobileParty.MainParty.PrisonRoster.GetTroopCount(troop);
+            if (held > 0)
+                MobileParty.MainParty.PrisonRoster.AddToCounts(troop, -held);
         }
 
         // Moves ordinary bandits out of a camp that is kept for a quest.

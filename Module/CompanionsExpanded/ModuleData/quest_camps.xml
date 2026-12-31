@@ -6,9 +6,7 @@
 	<Camp quest="silver" map="rot" hideout="hideout_seaside_8" />
 	<Camp quest="silver" map="war_sails" hideout="hideout_seaside_19" />
 	<Camp quest="ashen_ghost" map="rot" hideout="wight_hideout_5" />
-	<Camp quest="bulma" map="rot" hideout="hideout_forest_80" />
-	<Camp quest="bulma" map="war_sails" hideout="hideout_forest_13" />
-	<Camp quest="bulma" map="vanilla" hideout="hideout_forest_14" />
+	<Camp quest="takeshi" map="rot" hideout="hideout_yiti_2" />
 	<Town quest="elizabeth" map="rot" town="town_EN2" />
 	<Town quest="elizabeth" map="war_sails" town="town_V3" />
 	<Town quest="elizabeth" map="vanilla" town="town_V3" />

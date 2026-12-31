@@ -172,7 +172,7 @@
 	<string id="ce_bio.ce_kozharo" text="{=ce_kozharo_bio}An undefeated horselord turned sword for hire. Kozharo's braid is as long as the list of men who tried to cut it." />
 	<!-- Bulma -->
 	<string id="prebackstory.ce_bulma" text="{=ce_bulma_pre}Hands off! That took me three weeks to build, and you were about to lean on it." />
-	<string id="backstory_a.ce_bulma" text="{=ce_bulma_a}I'm the finest engineer you will ever meet. I once crossed half the world hunting seven lost jewels, with a compass I built myself. Dragons, bandits, idiots, nothing stopped me. So, what do you need built?" />
+	<string id="backstory_a.ce_bulma" text="{=ce_bulma_a}I'm the finest engineer you will ever meet. I once crossed half the world hunting seven lost gems, with a compass I built myself. Dragons, bandits, idiots, nothing stopped me. So, what do you need built?" />
 	<string id="backstory_b.ce_bulma" text="" />
 	<string id="backstory_c.ce_bulma" text="" />
 	<string id="response_1.ce_bulma" text="{=ce_bulma_r1}Siege engines. Good ones." />
@@ -515,61 +515,133 @@
 	<string id="ce_quest.too_few" text="{=ce_quest_too_few}You need at least {COUNT} healthy troops to attack." />
 	<string id="ce_quest.camp_empty" text="{=ce_quest_camp_empty}The camp is empty. There is nothing left to do here." />
 	<string id="ce_blades.title" text="{=ce_blades_title}The Discarded Blades" />
-	<string id="ce_blades.ask" text="{=ce_blades_ask}You keep looking north. What is out there?" />
-	<string id="ce_blades.story" text="{=ce_blades_story}Blades. Mine. I carried them for years, and everyone near me paid for it. When I came to this land I walked until there was nothing left but snow, and I threw them away." />
-	<string id="ce_blades.place" text="{=ce_blades_place}I chose a place nobody would go, {REGION}. I thought the cold would bury them. It has not. I hear the chains at night." />
-	<string id="ce_blades.offer" text="{=ce_blades_offer}The dead are gathering there. Dozens. I will not leave those blades for them to find. Come with me. If we live, you may carry them. I will not." />
-	<string id="ce_blades.accept" text="{=ce_blades_accept}Then we go and take them back." />
-	<string id="ce_blades.refuse" text="{=ce_blades_refuse}Not yet." />
-	<string id="ce_blades.accepted" text="{=ce_blades_accepted}Good. Bring fire, warm cloaks and your best fighters. No more than fifteen can get close. The dead do not tire." />
-	<string id="ce_blades.refused" text="{=ce_blades_refused}Then I wait. They will not." />
-	<string id="ce_blades.remind" text="{=ce_blades_remind}Tell me again where you left the blades." />
-	<string id="ce_blades.reminded" text="{=ce_blades_reminded}Where I said, {REGION}. Go slowly. You will have to be close to see it." />
-	<string id="ce_blades.reminded_clue" text="{=ce_blades_reminded_clue}I remember more now. The last place I passed with a living soul in it was {LANDMARK}. Start there." />
-	<string id="ce_blades.reminded_found" text="{=ce_blades_reminded_found}You have seen it. It is on your map. Rest, and then we finish it." />
-	<string id="ce_blades.spotted" text="{=ce_blades_spotted}There. The snow is trodden flat, and nothing that did it was breathing." />
-	<string id="ce_blades.leader" text="{=ce_blades_leader}(The dead thing makes no answer. It lifts its weapon and waits.)" />
-	<string id="ce_blades.won" text="{=ce_blades_won}It is done. They are lighter than I remember. Or I am older. Take them." />
+	<string id="ce_blades.respected" text="{=ce_blades_respected}The Ashen Ghost has something to tell you." />
+	<string id="ce_blades.ask" text="{=ce_blades2_ask}Thirty battles now, and you have barely said a word. What is on your mind?" />
+	<string id="ce_blades.story" text="{=ce_blades2_story}You fight well. I have stood beside you through all of it, and not once did you waste a life. It would be a disservice to keep this from you. I do not enjoy telling it." />
+	<string id="ce_blades.place" text="{=ce_blades2_place}I had blades once. I carried them for years, and everyone near me paid for it. When I came to this land I walked north until there was nothing left but snow, and I threw them away." />
+	<string id="ce_blades.offer" text="{=ce_blades2_offer}They are still out there, {REGION}. I have never held better weapons, and I have never hated any more. It is a dangerous land. But if you want them, I will mark the place on your map." />
+	<string id="ce_blades.accept" text="{=ce_blades2_accept}Mark it. We will go and get them together." />
+	<string id="ce_blades.refuse" text="{=ce_blades2_refuse}Leave them where they are for now." />
+	<string id="ce_blades.accepted" text="{=ce_blades2_accepted}Hm. There. Bring warm cloaks and your best fighters. The way in is narrow, so no more than fifteen of us, and I will be one of them. They are my burden." />
+	<string id="ce_blades.refused" text="{=ce_blades2_refused}Good. A part of me hoped you would say that." />
+	<string id="ce_blades.remind" text="{=ce_blades2_remind}Tell me again about your blades." />
+	<string id="ce_blades.reminded_found" text="{=ce_blades2_reminded_found}They lie where I marked your map, {REGION}. It is a hard road, and I would not trust the quiet out there. Go when you are ready, not before." />
+	<string id="ce_blades.leader" text="{=ce_blades2_leader}(The White Walker makes no sound. It lifts its blade and comes for you.)" />
+	<string id="ce_blades.won" text="{=ce_blades2_won}The dead. So that is what found them. I did not know, or I would have told you. Take the blades. I will not carry them again." />
 	<string id="ce_blades.thanks" text="{=ce_blades_thanks}I will use them better than you did." />
 	<string id="ce_blades.farewell" text="{=ce_blades_farewell}See that you do. If you ever start to enjoy it, put them down." />
 	<string id="ce_blades.region" text="{=ce_blades_region}in the frozen land beyond the Wall, {DIRECTION} of {TOWN}" />
-	<string id="ce_blades.camp" text="{=ce_blades_camp}Broken chains hang from a dead tree, and beneath it two blades still glow dully in the ice. The dead stand around them in rows, quite still, with frost on their eyes." />
-	<string id="ce_blades.camp_alert" text="{=ce_blades_camp_alert}The dead are awake now and moving through the trees. It would be wise to come back in a few days." />
+	<string id="ce_blades.camp" text="{=ce_blades2_camp}Broken chains hang from a dead tree, and beneath it two blades still glow dully in the ice. They are not alone. The dead stand around them in rows, quite still, with frost on their eyes, and tall pale figures walk slowly between them." />
+	<string id="ce_blades.camp_alert" text="{=ce_blades2_camp_alert}The dead are awake now and moving through the trees, as many as there were before. It would be wise to come back in a few days." />
 	<string id="ce_blades.attack" text="{=ce_blades_attack}Attack the dead" />
-	<string id="ce_blades.log_start" text="{=ce_blades_log_start}Before he came to this land, the Ashen Ghost threw away a pair of cursed blades. He left them {REGION}, and the dead have begun to gather around them. I must search the snow to find the place. If I need to hear the way again, I can ask him." />
-	<string id="ce_blades.log_found" text="{=ce_blades_log_found}I have found where the blades lie. About seventy of the dead stand guard. I can bring about fifteen fighters, so I should choose them well." />
-	<string id="ce_blades.log_won" text="{=ce_blades_log_won}The dead are destroyed and the blades are ours. The Ashen Ghost wants a word." />
-	<string id="ce_blades.log_done" text="{=ce_blades_log_done}The Ashen Ghost gave me his old blades. He would not touch them again." />
-	<string id="ce_blades.log_lost" text="{=ce_blades_log_lost}The Ashen Ghost is no longer with me, and nobody else knows where the blades are." />
+	<string id="ce_blades.task" text="{=ce_blades_task}Battles fought together" />
+	<string id="ce_blades.log_trust" text="{=ce_blades_log_trust}The Ashen Ghost has joined me, but he keeps his thoughts to himself. If I fight 30 battles with him in my party, I may earn his respect. Battles in the field and at sea, hideouts and sieges all count, as long as I fight in them myself. Tournaments do not." />
+	<string id="ce_blades.log_proven" text="{=ce_blades_log_proven}The Ashen Ghost and I have fought 30 battles together, and I have earned his respect. There is something he wants to tell me. I should talk to him." />
+	<string id="ce_blades.log_found" text="{=ce_blades2_log_found}The Ashen Ghost told me of the blades he threw away long ago, {REGION}. He has marked the place on my map and warned me that it is a dangerous land. I can bring about fifteen fighters, and he must be one of them. If we are driven off, we can try again after a few days." />
+	<string id="ce_blades.log_won" text="{=ce_blades2_log_won}We have beaten the dead and the White Walkers who led them. The Blades of Chaos are among the spoils. The Ashen Ghost wants a word." />
+	<string id="ce_blades.log_done" text="{=ce_blades2_log_done}The Blades of Chaos are mine now. The Ashen Ghost would not touch them again." />
+	<string id="ce_blades.log_lost" text="{=ce_blades2_log_lost}The Ashen Ghost is no longer with me, and whatever he was keeping to himself went with him." />
 	<string id="ce_blades.log_alone" text="{=ce_blades_log_alone}The Ashen Ghost is gone, but the dead are beaten and I have his blades." />
-	<string id="ce_orb.title" text="{=ce_orb_title}The Wishing Orb" />
-	<string id="ce_orb.ask" text="{=ce_orb_ask}Is that compass of yours supposed to be beeping?" />
-	<string id="ce_orb.story" text="{=ce_orb_story}Yes! It has not done that in years. You remember the seven jewels I told you about? Glass orbs, about so big, with little red stars inside. It has found one." />
-	<string id="ce_orb.place" text="{=ce_orb_place}It is {REGION}. The needle spins when I try to be more exact, which is the needle's fault and not mine." />
-	<string id="ce_orb.offer" text="{=ce_orb_offer}There is one small problem. A gang of outlaws has it. About forty of them. They think it is a lucky charm. Get it back and you can keep it. I only want to look at it. What do you say?" />
-	<string id="ce_orb.accept" text="{=ce_orb_accept}Let us go and find your orb." />
-	<string id="ce_orb.refuse" text="{=ce_orb_refuse}Not now, Bulma." />
-	<string id="ce_orb.accepted" text="{=ce_orb_accepted}I knew you had taste! Only about fifteen of us can sneak up on them, so bring good ones. I will be right behind you. A fair way behind you." />
-	<string id="ce_orb.refused" text="{=ce_orb_refused}Fine. But if somebody else gets it first, I will be impossible to live with. Ask anyone." />
-	<string id="ce_orb.remind" text="{=ce_orb_remind}Where did the compass say the orb was?" />
-	<string id="ce_orb.reminded" text="{=ce_orb_reminded}It is {REGION}. Keep your eyes open, because their camp is well hidden and you will have to pass close by." />
-	<string id="ce_orb.reminded_clue" text="{=ce_orb_reminded_clue}I took the compass apart and put it back together, and now it works properly. The nearest place to the orb is {LANDMARK}. You are welcome." />
-	<string id="ce_orb.reminded_found" text="{=ce_orb_reminded_found}We have already found the camp! It is on your map. The outlaws are the only thing left, and that is your department." />
-	<string id="ce_orb.spotted" text="{=ce_orb_spotted}There! Smoke in the trees, and my compass is going mad. That is the place." />
-	<string id="ce_orb.leader" text="{=ce_orb_leader}You came all this way for our lucky ball? Then it must be worth more than I thought. It stays where it is, and so do you." />
-	<string id="ce_orb.won" text="{=ce_orb_won}You got it! Look at that, four little stars, and not a scratch on it. It is the real thing. I told you my compass worked!" />
-	<string id="ce_orb.thanks" text="{=ce_orb_thanks}What does it do?" />
-	<string id="ce_orb.farewell" text="{=ce_orb_farewell}On its own? Nothing at all. You need all seven. But it is the prettiest nothing you will ever own, and somebody would pay a fortune for it. Keep it safe." />
-	<string id="ce_orb.region" text="{=ce_orb_region}in the deep woods {DIRECTION} of {TOWN}" />
-	<string id="ce_orb.camp" text="{=ce_orb_camp}Smoke drifts between the trees. A few dozen outlaws lounge around their fires, and on a stump in the middle, on a folded cloak, sits a glass orb that glows like amber." />
-	<string id="ce_orb.camp_alert" text="{=ce_orb_camp_alert}The outlaws have doubled their watch since the last attack. You will have to come back in a few days." />
-	<string id="ce_orb.attack" text="{=ce_orb_attack}Attack the outlaws" />
-	<string id="ce_orb.log_start" text="{=ce_orb_log_start}Bulma's compass has found one of the glass orbs she once hunted across half the world. About forty outlaws have it, {REGION}. I must search the woods to find their camp. If I need to hear the way again, I can ask her." />
-	<string id="ce_orb.log_found" text="{=ce_orb_log_found}I have found the outlaws' camp. I can bring about fifteen fighters, so I should choose them well." />
-	<string id="ce_orb.log_won" text="{=ce_orb_log_won}The outlaws are beaten and we have the orb. Bulma cannot wait to see it." />
-	<string id="ce_orb.log_done" text="{=ce_orb_log_done}Bulma has seen her orb, and it is mine to keep. It does nothing, but it is worth a great deal." />
-	<string id="ce_orb.log_lost" text="{=ce_orb_log_lost}Bulma is no longer with me, and her compass went with her." />
-	<string id="ce_orb.log_alone" text="{=ce_orb_log_alone}Bulma is gone, but the outlaws are beaten and the orb is mine." />
+	<string id="ce_exile.title" text="{=ce_exile_title}The Exile's Return" />
+	<string id="ce_exile.ask" text="{=ce_exile_ask}You never speak of the lord you served, Takeshi." />
+	<string id="ce_exile.story" text="{=ce_exile_story}He was the shogun, and every sword in that land belonged to him. One night he sent me to a house to end a family. I would not do it, and he sent another man. You know the rest." />
+	<string id="ce_exile.test" text="{=ce_exile_test}I have thought of going back. But he keeps the finest swords in the east around him, and I will not lead you to your death. Let me see you fight first. Three hundred enemies, by your own hand. A blade, an axe, a spear, but not a bow." />
+	<string id="ce_exile.accept" text="{=ce_exile_accept}Of course, Takeshi." />
+	<string id="ce_exile.refuse" text="{=ce_exile_refuse}Let the past rest for now." />
+	<string id="ce_exile.accepted" text="{=ce_exile_accepted}Thank you, let us put an end to his tyranny." />
+	<string id="ce_exile.refused" text="{=ce_exile_refused}It has rested for years. It can rest a little longer." />
+	<string id="ce_exile.remind_trust" text="{=ce_exile_remind_trust}Have you seen enough yet, Takeshi?" />
+	<string id="ce_exile.reminded_trust" text="{=ce_exile_reminded_trust}Not yet. {COUNT} more, close enough to see their faces. I am counting. I do not miss any." />
+	<string id="ce_exile.trusted" text="{=ce_exile_trusted}Three hundred. I stopped doubting you long before the last one. I believe you could stand in front of the shogun and live." />
+	<string id="ce_exile.place" text="{=ce_exile_place}He no longer sleeps in his palace. He has made too many enemies for that. He keeps to a hidden camp in the far east, {REGION}, with his best swordsmen around him." />
+	<string id="ce_exile.offer" text="{=ce_exile_offer}There will be about thirty of them, and most have held a sword since they could walk. I cannot do this alone. Will you come with me?" />
+	<string id="ce_exile.agree" text="{=ce_exile_agree}We end this together." />
+	<string id="ce_exile.agreed" text="{=ce_exile_agreed}Thank you. I did not think anyone would say that to me again. Only about fifteen of us can get close unseen, and I must be one of them." />
+	<string id="ce_exile.remind" text="{=ce_exile_remind}Where does the shogun hide?" />
+	<string id="ce_exile.reminded" text="{=ce_exile_reminded}In the far east, {REGION}. Go slowly. We will have to pass close by to see his camp." />
+	<string id="ce_exile.reminded_clue" text="{=ce_exile_reminded_clue}I have tried to remember the road I left by. The first town I reached was {TOWN}, after many days of walking. His camp is {DIRECTION} of there, and {REGION}. Where those two meet, we will find him." />
+	<string id="ce_exile.reminded_found" text="{=ce_exile_reminded_found}It is on your map now. Rest first, and choose your fighters with care. He will not be alone." />
+	<string id="ce_exile.spotted" text="{=ce_exile_spotted}There. Those are his banners. I carried one of them for twelve years." />
+	<string id="ce_exile.leader" text="{=ce_exile_leader}Takeshi. I took your name from you, and still you bring it back to me. And you, stranger. You have cut down men I trained for twenty years. Face me alone, if you have the courage. Or hide behind your friends." />
+	<string id="ce_exile.duel" text="{=ce_exile_duel}You and me, then. Nobody else draws a sword." />
+	<string id="ce_exile.together" text="{=ce_exile_together}You are owed no honour. Take him, all of you!" />
+	<string id="ce_exile.no_fighters" text="{=ce_exile_no_fighters}There is nobody left to fight beside you." />
+	<string id="ce_exile.won" text="{=ce_exile_won}It is over. I thought I would feel more than this. Mostly I feel that I can stop walking. His armour and his sword are yours. I want nothing that belonged to him." />
+	<string id="ce_exile.thanks" text="{=ce_exile_thanks}You have your name back, Takeshi." />
+	<string id="ce_exile.farewell" text="{=ce_exile_farewell}Yes. Takeshi Arakawa. It sounds different now. I would like to carry it at your side, if you will let me." />
+	<string id="ce_exile.region" text="{=ce_exile_region}{LANDMARK_DIRECTION} of {LANDMARK}" />
+	<string id="ce_exile.camp" text="{=ce_exile_camp}Dark banners stand around a ring of tents, and nobody speaks above a whisper. Samurai in fine armour watch every path. In the largest tent a man in a golden mask sits with a red sword across his knees." />
+	<string id="ce_exile.camp_alert" text="{=ce_exile_camp_alert}The shogun's guard has been doubled since the last attack, and new swordsmen have taken the places of the fallen. You will have to come back in a few days." />
+	<string id="ce_exile.attack" text="{=ce_exile_attack}Attack the shogun's camp" />
+	<string id="ce_exile.task" text="{=ce_exile_task}Enemies defeated in close combat" />
+	<string id="ce_exile.log_trust" text="{=ce_exile_log_trust}Takeshi wants to face the shogun who exiled him, but he wants to see me fight first. I must defeat 300 enemies in battle myself, with a one-handed weapon, a two-handed weapon or a polearm, while Takeshi is in my party. Bows, crossbows and thrown weapons do not count." />
+	<string id="ce_exile.log_start" text="{=ce_exile_log_start}Takeshi believes I am strong enough. The shogun hides in the far east, {REGION}. I must pass close by to find his camp. If I need to hear the way again, I can ask Takeshi." />
+	<string id="ce_exile.log_found" text="{=ce_exile_log_found}I have found the shogun's camp. He has about thirty samurai with him, and all of them are highly trained. I can bring about fifteen fighters, and Takeshi must be one of them. If we are driven off, they will be back to full strength when we return." />
+	<string id="ce_exile.log_won" text="{=ce_exile_log_won}The shogun is beaten. Takeshi wants a word." />
+	<string id="ce_exile.log_done" text="{=ce_exile_log_done}The shogun's armour and his red sword are mine, and Takeshi has his name back." />
+	<string id="ce_exile.log_lost" text="{=ce_exile_log_lost}Takeshi is no longer with me. The shogun will have to wait for somebody else." />
+	<string id="ce_exile.log_alone" text="{=ce_exile_log_alone}Takeshi is gone, but the shogun is beaten. His armour and his red sword are mine." />
+	<string id="ce_orb.title" text="{=ce_orb2_title}The Starred Orbs" />
+	<string id="ce_orb.ask" text="{=ce_orb2_ask}You said you once hunted seven lost gems. What were they?" />
+	<string id="ce_orb.story" text="{=ce_orb2_story}The starred orbs! Seven of them, each about the size of an apple and the color of amber, with little ruby red stars inside. One star in the first, two in the second, all the way up to seven." />
+	<string id="ce_orb.place" text="{=ce_orb2_place}They are hidden all over the world. Bandits love anything that shines, so every one I ever tracked had ended up in some filthy hideout. And if the myths are to be believed, whoever brings all seven together holds a great power." />
+	<string id="ce_orb.offer" text="{=ce_orb2_offer}I never managed to finish the set. But with you doing the fighting and me doing the thinking, we could. Shall we hunt them together?" />
+	<string id="ce_orb.accept" text="{=ce_orb2_accept}Let's find all seven." />
+	<string id="ce_orb.refuse" text="{=ce_orb2_refuse}Not now, Bulma." />
+	<string id="ce_orb.accepted" text="{=ce_orb2_accepted}I knew you had taste! Clear out any hideout you come across, and search it from top to bottom. Most of them will have nothing, so be patient. I hear patience is a virtue. I would not know." />
+	<string id="ce_orb.refused" text="{=ce_orb2_refused}Fine. But if somebody else gets them first, I will be impossible to live with. Ask anyone." />
+	<string id="ce_orb.remind" text="{=ce_orb2_remind}How is the hunt for the orbs going?" />
+	<string id="ce_orb.reminded" text="{=ce_orb2_reminded}We have {COUNT} of the seven. Keep clearing out hideouts, any kind, anywhere. The rest are out there somewhere." />
+	<string id="ce_orb.reminded_lost" text="{=ce_orb2_reminded_lost}We found all seven, but you are not carrying them all! Go and get the rest. If one is gone for good, keep clearing out hideouts. These things have a way of turning up again." />
+	<string id="ce_orb.found" text="{=ce_orb2_found}You found the {ORB}! That makes {COUNT} of 7." />
+	<string id="ce_orb.found_last" text="{=ce_orb2_found_last}You found the {ORB}! That is all seven. Talk to Bulma." />
+	<string id="ce_orb.nothing" text="{=ce_orb2_nothing}You searched the hideout, but there was no orb here." />
+	<string id="ce_orb.give" text="{=ce_orb2_give}I have all seven orbs. Here, take them." />
+	<string id="ce_orb.given" text="{=ce_orb2_given}All seven! Do you know how many people have lived and died without ever seeing this? Hand them over. Gently!" />
+	<string id="ce_orb.what" text="{=ce_orb2_what}What are you going to do with them?" />
+	<string id="ce_orb.hush" text="{=ce_orb2_hush}Don't worry about it. You'll like it." />
+	<string id="ce_orb.question" text="{=ce_orb2_question}Now, a question. If you could wish for anything, what would it be?" />
+	<string id="ce_orb.wish_gold" text="{=ce_orb2_wish_gold}A mountain of gold." />
+	<string id="ce_orb.gold" text="{=ce_orb2_gold}Ok, I see. I will return shortly." />
+	<string id="ce_orb.wish_weapon" text="{=ce_orb2_wish_weapon}A weapon of legend that could cut down any foe." />
+	<string id="ce_orb.no_weapon" text="{=ce_orb2_no_weapon}Put the weapon you want to improve in your first weapon slot, then talk to Bulma again." />
+	<string id="ce_orb.already_legendary" text="{=ce_orb2_already_legendary}The weapon in your first slot is already legendary. Put a different one there, then talk to Bulma again." />
+	<string id="ce_orb.weapon" text="{=ce_orb2_weapon}Good answer. Give me your {WEAPON}, then." />
+	<string id="ce_orb.hand_over" text="{=ce_orb2_hand_over}Here. Be careful with it." />
+	<string id="ce_orb.keep" text="{=ce_orb2_keep}Wait, not that one." />
+	<string id="ce_orb.kept" text="{=ce_orb2_kept}Then hold on to the orbs for now. Put the right weapon in your first slot and come back to me. And hurry up, I have been waiting years for this!" />
+	<string id="ce_orb.forged" text="{=ce_orb2_forged}Wait here. And if the sky goes dark, that is perfectly normal." />
+	<string id="ce_orb.returned" text="{=ce_orb2_returned}There! It has Shenron's own power in it now. It is in your bags. No, I will not explain. You would not believe me." />
+	<string id="ce_orb.blessed" text="{=ce_orb2_blessed}Your {WEAPON} now holds the power of Shenron. It is in your inventory." />
+	<string id="ce_orb.task" text="{=ce_orb2_task}Orbs found" />
+	<string id="ce_orb.log_start" text="{=ce_orb2_log_start}Bulma wants to find the seven starred orbs, which are said to hold a great power together. Nobody knows where they are, but secret hideouts might be a good place to look." />
+	<string id="ce_orb.log_all" text="{=ce_orb2_log_all}I have found all seven orbs. I should talk to Bulma." />
+	<string id="ce_orb.log_gold" text="{=ce_orb2_log_gold}I gave Bulma the seven orbs and wished for a mountain of gold. I got it." />
+	<string id="ce_orb.log_weapon" text="{=ce_orb2_log_weapon}I gave Bulma the seven orbs and wished for a weapon of legend. She brought mine back with the power of Shenron in it." />
+	<string id="ce_orb.log_lost" text="{=ce_orb2_log_lost}Bulma is no longer with me, so the hunt for the orbs is over." />
+	<string id="ce_orb.train_title" text="{=ce_orb2_train_title}The Training Area" />
+	<string id="ce_orb.train_ask" text="{=ce_orb2_train_ask}You look annoyed, Bulma." />
+	<string id="ce_orb.train_story" text="{=ce_orb2_train_story}Of course I am annoyed! You and the others sit around camp all evening and call it training. I have seen people work up more of a sweat watering plants." />
+	<string id="ce_orb.train_place" text="{=ce_orb2_train_place}I could build you the perfect training area. Weights, targets, dummies that hit back, everything. All I need is the right materials." />
+	<string id="ce_orb.train_offer" text="{=ce_orb2_train_offer}Bring me {MATERIALS}, and I will make a proper fighter of you. What do you say?" />
+	<string id="ce_orb.train_accept" text="{=ce_orb2_train_accept}You will have your materials." />
+	<string id="ce_orb.train_refuse" text="{=ce_orb2_train_refuse}We train hard enough." />
+	<string id="ce_orb.train_accepted" text="{=ce_orb2_train_accepted}Good! And buy proper steel, not something that used to be a bucket. I will know." />
+	<string id="ce_orb.train_refused" text="{=ce_orb2_train_refused}Ha! Say that again when you are out of breath." />
+	<string id="ce_orb.train_remind" text="{=ce_orb2_train_remind}What do you still need for the training area?" />
+	<string id="ce_orb.train_reminded" text="{=ce_orb2_train_reminded}I still need {MISSING}. I cannot build it out of good intentions." />
+	<string id="ce_orb.train_give" text="{=ce_orb2_train_give}I have everything you need for the training area." />
+	<string id="ce_orb.train_given" text="{=ce_orb2_train_given}Let me see. Wood, iron, steel, and the good steel. It is all here! Give me a moment. There, finished. I told you I was a genius." />
+	<string id="ce_orb.train_again" text="{=ce_orb2_train_again}I am ready to train." />
+	<string id="ce_orb.train_choose" text="{=ce_orb2_train_choose}So, what do you want to get better at?" />
+	<string id="ce_orb.train_pick" text="{=ce_orb2_train_pick}Choose what to train" />
+	<string id="ce_orb.train_pick_text" text="{=ce_orb2_train_pick_text}Bulma's training area raises one skill by {BOOST}." />
+	<string id="ce_orb.train_done" text="{=ce_orb2_train_done}Your training is complete. {SKILL} has gone up by {BOOST}." />
+	<string id="ce_orb.train_log_start" text="{=ce_orb2_train_log_start}Bulma says we do not train hard enough. She will build a training area if I bring her {MATERIALS}." />
+	<string id="ce_orb.train_log_item" text="{=ce_orb2_train_log_item}Bring Bulma {ITEM}." />
+	<string id="ce_orb.train_log_built" text="{=ce_orb2_train_log_built}Bulma has built the training area. I should tell her what I want to train." />
+	<string id="ce_orb.train_log_done" text="{=ce_orb2_train_log_done}I trained hard in Bulma's training area. My {SKILL} has gone up by {BOOST}." />
+	<string id="ce_orb.train_log_lost" text="{=ce_orb2_train_log_lost}Bulma is no longer with me, so there will be no training area." />
 	<string id="ce_ship.title" text="{=ce_ship_title}Man O' War" />
 	<string id="ce_ship.ask" text="{=ce_ship_ask}You are holding something back, John." />
 	<string id="ce_ship.story" text="{=ce_ship_story}Me? I am only a cook, and not even that. But people do talk in front of a cook, and I have heard about something worth more than everything we own. I would dearly love to share it with you." />
@@ -609,43 +681,57 @@
 	<string id="ce_ship.ship" text="{=ce_ship_ship}Man O' War" />
 	<string id="ce_lord.title" text="{=ce_lord_title}The Unwanted Bridegroom" />
 	<string id="ce_lord.ask" text="{=ce_lord_ask}You have been watching the road behind us all day, Elizabeth." />
-	<string id="ce_lord.story" text="{=ce_lord_story}It is him. Lord Humbert Gorse, the man I was promised to. He has not taken my leaving at all well. He tells everyone that I was stolen." />
-	<string id="ce_lord.place" text="{=ce_lord_place}He is camped on the road near {TOWN} with a hundred of his best soldiers, stopping every traveller and asking for me by name. He will not go home, and he will not grow tired of it. He never even tires of supper." />
-	<string id="ce_lord.offer" text="{=ce_lord_offer}I could keep running. I would rather not. Beat him, in the open, where all his men can see it, and he will never dare to come after me again. Will you?" />
-	<string id="ce_lord.accept" text="{=ce_lord_accept}He will not trouble you again. I promise." />
-	<string id="ce_lord.refuse" text="{=ce_lord_refuse}We are not ready for that yet." />
-	<string id="ce_lord.accepted" text="{=ce_lord_accepted}Thank you. They are proper soldiers, so please do not be brave and foolish at once. I do one of those often enough for both of us." />
+	<string id="ce_lord.story" text="{=ce_lord_story}It is him. Lord Gorse, the man I was promised to. He has not taken my leaving at all well. He tells everyone that I was stolen." />
+	<string id="ce_lord.why" text="{=ce_lord_why}Why did your family not just refuse him?" />
+	<string id="ce_lord.because" text="{=ce_lord_because}Refuse him? He keeps a hundred of the best soldiers in the land. My father has eleven guards and a gate that does not close. When Lord Gorse asks for something, he is not really asking, and they all knew it." />
+	<string id="ce_lord.place" text="{=ce_lord2_place}Now he is riding the roads around {TOWN} with his soldiers, stopping every traveller and asking for me by name. He will not go home, and he will not grow tired of it." />
+	<string id="ce_lord.accept" text="{=ce_lord2_accept}Then I will deal with him for good. You will never have to look behind you again." />
+	<string id="ce_lord.refuse" text="{=ce_lord2_refuse}We are not ready for him yet." />
+	<string id="ce_lord.accepted" text="{=ce_lord2_accepted}You would do that for me? Then you should know that he will come for you the moment he sees you, whatever the odds. And if we lose, I do not think he will want me for a bride any more." />
 	<string id="ce_lord.refused" text="{=ce_lord_refused}Then we shall take the back roads a little longer. I am getting rather good at them." />
 	<string id="ce_lord.remind" text="{=ce_lord_remind}Where is Lord Gorse now?" />
-	<string id="ce_lord.reminded" text="{=ce_lord_reminded}Still on the road near {TOWN}, with his hundred soldiers and at least three cooks. If we wear him down and leave, he will only send for more men, so finish it in one battle." />
-	<string id="ce_lord.army" text="{=ce_lord_army}Lord Gorse's Household" />
-	<string id="ce_lord.lord" text="{=ce_lord_lord}Hah! So you are the thief who has my bride. I paid for that wedding. Forty geese! Hand her over, and I may let you walk home." />
-	<string id="ce_lord.fight" text="{=ce_lord_fight}She made her choice. Now draw your sword, if you can reach it." />
-	<string id="ce_lord.walk_away" text="{=ce_lord_walk_away}Another day, my lord." />
-	<string id="ce_lord.defiance" text="{=ce_lord_defiance}You dare! Soldiers! Bring me that one's head, and somebody bring me my horse!" />
-	<string id="ce_lord.won" text="{=ce_lord_won}Did you see his face? He gave me his word, in front of what was left of his men, that he will never speak my name again. It is over. It is truly over." />
+	<string id="ce_lord.reminded" text="{=ce_lord2_reminded}Still riding around {TOWN} with his hundred soldiers. He will attack as soon as he sees us. If we wear him down and get away, he will only send for more men, so we must finish it in one battle." />
+	<string id="ce_lord.army" text="{=ce_lord_army}Lord Gorse's party" />
+	<string id="ce_lord.lord" text="{=ce_lord2_lord}So you are the thief who has my bride. I paid for that wedding! Hand her over now, and I may let you walk home." />
+	<string id="ce_lord.fight" text="{=ce_lord2_fight}She made her choice. She is not going anywhere with you." />
+	<string id="ce_lord.insult" text="{=ce_lord_insult}(Lady Elizabeth rides up beside you.) &quot;I would sooner have married a pig, my lord. It would have been better looking.&quot;" />
+	<string id="ce_lord.rage" text="{=ce_lord_rage}You dare? In front of my men? I would have made you a great lady! When this is over, girl, I will have your head for that. Soldiers, to me!" />
+	<string id="ce_lord.defiance" text="{=ce_lord2_defiance}Then I will find her myself, once you are dead. Soldiers, to me!" />
+	<string id="ce_lord.beaten" text="{=ce_lord_beaten}Enough! I yield, I yield. Listen to me. I am a rich man. Fifty thousand, and you may have it today. Let me go home, and neither of you will ever see me again." />
+	<string id="ce_lord.execute" text="{=ce_lord_execute}She will only ever be free of you one way. (Execute him.)" />
+	<string id="ce_lord.ransom" text="{=ce_lord_ransom}Fifty thousand, and you never come near her again. (Take the ransom.)" />
+	<string id="ce_lord.executed" text="{=ce_lord_executed}No! You cannot do this, I am a lord! I am a..." />
+	<string id="ce_lord.ransomed" text="{=ce_lord_ransomed}Done! Take it, take all of it. Somebody help me onto my horse." />
+	<string id="ce_lord.won_executed" text="{=ce_lord_won_executed}So it is done. I thought I would feel sorry for him. I keep waiting for it, and it does not come. Nobody can ever send me back to him now. Here is some of my coin I have saved, you deserve it." />
+	<string id="ce_lord.won_ransomed" text="{=ce_lord_won_ransomed}You let him go?! No, I do understand. Fifty thousand is a great deal of money, and I have never seen a man so frightened. I think he will keep his word." />
 	<string id="ce_lord.thanks" text="{=ce_lord_thanks}You are free, Elizabeth." />
-	<string id="ce_lord.farewell" text="{=ce_lord_farewell}I am, aren't I? He left his war chest behind when he ran. Twenty-five thousand. I think we may call it a wedding present." />
-	<string id="ce_lord.log_start" text="{=ce_lord_log_start}Lord Humbert Gorse still means to marry Lady Elizabeth, whatever she says. He is camped near {TOWN} with a hundred strong soldiers. If I beat him in open battle, he will leave her alone." />
-	<string id="ce_lord.log_won" text="{=ce_lord_log_won}Lord Gorse's army is broken. Lady Elizabeth should hear the news." />
-	<string id="ce_lord.log_done" text="{=ce_lord_log_done}Lord Gorse has given up his claim, and Lady Elizabeth is free. His war chest of twenty-five thousand is ours." />
+	<string id="ce_lord.log_start" text="{=ce_lord2_log_start}Lord Humbert Gorse means to drag Lady Elizabeth back to the wedding she ran away from. He is riding around {TOWN} with a hundred strong soldiers, and he will attack me on sight. I must beat him in battle. If I lose, Elizabeth may pay for it with her life." />
+	<string id="ce_lord.log_won" text="{=ce_lord2_log_won}Lord Gorse is beaten, and his life is in my hands." />
+	<string id="ce_lord.log_executed" text="{=ce_lord_log_executed}I executed Lord Gorse. He will never trouble Lady Elizabeth again." />
+	<string id="ce_lord.log_ransomed" text="{=ce_lord_log_ransomed}I let Lord Gorse go for a ransom of fifty thousand. He has sworn that we will never see him again." />
+	<string id="ce_lord.log_done" text="{=ce_lord2_log_done}Lady Elizabeth is free of the man she never wanted to marry." />
+	<string id="ce_lord.log_killed" text="{=ce_lord_log_killed}Lord Gorse beat us, and he did not forget what Lady Elizabeth said to him. She is dead." />
+	<string id="ce_lord.log_beaten" text="{=ce_lord_log_beaten}Lord Gorse beat me and went home to boast about it. I have failed Lady Elizabeth." />
 	<string id="ce_lord.log_lost" text="{=ce_lord_log_lost}Lady Elizabeth is no longer with me. Lord Gorse's quarrel is not mine any more." />
-	<string id="ce_lord.log_alone" text="{=ce_lord_log_alone}Lady Elizabeth is gone, but Lord Gorse is beaten and his war chest of twenty-five thousand is mine." />
+	<string id="ce_lord.log_alone" text="{=ce_lord2_log_alone}Lady Elizabeth is gone, but Lord Gorse will never trouble anyone again." />
+	<string id="ce_lord.killed_title" text="{=ce_lord_killed_title}Lady Elizabeth is dead" />
+	<string id="ce_lord.killed" text="{=ce_lord_killed}Lord Gorse had not forgotten what she said to him in front of his men. When the battle was lost he had her brought to him. She did not beg, and she did not take it back." />
+	<string id="ce_lord.killed_close" text="{=ce_lord_killed_close}Farewell, Elizabeth" />
 	<string id="ce_study.title" text="{=ce_study_title}A Scholar's Shopping List" />
 	<string id="ce_study.ask" text="{=ce_study_ask}You have read that same page four times, Edric." />
 	<string id="ce_study.story" text="{=ce_study_story}Five. It is the only book I managed to bring. The rest were too heavy for the window. I have been treating your people from memory, and my memory stops at chapter nine." />
-	<string id="ce_study.place" text="{=ce_study_place}There are booksellers in {TOWN} who would have everything I need. Anatomy, accounts, the building of bridges. I have made a list. It is a long list." />
+	<string id="ce_study.place" text="{=ce_study_place}There is a great library in {TOWN} that would have everything I need. Anatomy, accounts, the building of bridges. I have made a list. It is a long list." />
 	<string id="ce_study.offer" text="{=ce_study_offer}It would cost about {COST} gold. I know that is a great deal. But I would be far more use to you, and I would never have to guess again. Would you consider it?" />
 	<string id="ce_study.accept" text="{=ce_study_accept}Write the list out neatly. We will buy your books." />
 	<string id="ce_study.refuse" text="{=ce_study_refuse}We cannot afford that now." />
-	<string id="ce_study.accepted" text="{=ce_study_accepted}Truly? Thank you! I will alphabetise it. Look for the booksellers when we are in {TOWN}." />
+	<string id="ce_study.accepted" text="{=ce_study_accepted}Truly? Thank you! I will alphabetise it." />
 	<string id="ce_study.refused" text="{=ce_study_refused}No, of course. I quite understand. I shall read page forty again. It is a good page." />
 	<string id="ce_study.remind" text="{=ce_study_remind}Where can we buy your books?" />
-	<string id="ce_study.reminded" text="{=ce_study_reminded}In {TOWN}. The booksellers will want about {COST} gold for everything on the list. I have already crossed out the ones that were only for fun." />
+	<string id="ce_study.reminded" text="{=ce_study_reminded}In {TOWN}. They will want about {COST} gold for everything on the list." />
 	<string id="ce_study.buy" text="{=ce_study_buy}Buy Edric's learning materials ({COST} gold)" />
 	<string id="ce_study.too_poor" text="{=ce_study_too_poor}You do not have enough gold." />
 	<string id="ce_study.bought" text="{=ce_study_bought}All of them? Even the one about bridges? I shall start at once. Please, nobody speak to me until Thursday." />
-	<string id="ce_study.log_start" text="{=ce_study_log_start}Edric Wexley needs books to finish his studies. The booksellers in {TOWN} have what he wants, for about {COST} gold. I can buy them from the town menu." />
+	<string id="ce_study.log_start" text="{=ce_study_log_start}Edric Wexley needs books to finish his studies. The library in {TOWN} has what he wants, for about {COST} gold. I can buy them from the town menu." />
 	<string id="ce_study.log_done" text="{=ce_study_log_done}I bought Edric his books. He has hardly looked up since, and he is much the better for it." />
 	<string id="ce_study.log_lost" text="{=ce_study_log_lost}Edric Wexley is no longer with me, so there is nobody to buy the books for." />
 </strings>
