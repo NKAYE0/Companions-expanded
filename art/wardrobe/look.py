@@ -211,6 +211,7 @@ sc.render.resolution_y = int(opts.get("size", 900))
 sc.render.resolution_x = int(sc.render.resolution_y * float(opts.get("wide", .72)))
 for v in views:
     yaw, z, tall = VIEWS[v]
+    yaw += float(opts.get("turn", 0))
     a = math.radians(yaw)
     way = Vector((math.sin(a), math.cos(a), .10)).normalized()
     aim = Vector((0, .02, z))

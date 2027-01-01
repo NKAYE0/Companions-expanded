@@ -76,6 +76,9 @@ namespace CompanionsExpanded
             List<InquiryElement> options = new List<InquiryElement>
             {
                 Option(HireEveryone, "{=ce_tool_hire}Bring every companion to my party, free"),
+                TestingLimits.IsOn
+                    ? Option(AskNormalLimit, "{=ce_tool_limit_off}Put my companion limit back to normal")
+                    : Option(RaiseLimit, "{=ce_tool_limit_on}Raise my companion limit to 99 for testing"),
                 Option(PickLooks, "{=ce_tool_looks}Change a companion's looks"),
                 Option(Export, "{=ce_tool_export}Send gear and looks to the review page"),
                 Option(PickReset, "{=ce_tool_reset}Put chosen companions back to their mod defaults"),
@@ -113,6 +116,32 @@ namespace CompanionsExpanded
                     AddHeroToPartyAction.Apply(hero, MobileParty.MainParty);
             }
             Say(new TextObject("{=ce_tool_hired}{COUNT} companions joined your party.").SetTextVariable("COUNT", Clan.PlayerClan.Companions.Count - before), true);
+        }
+
+        private static void RaiseLimit()
+        {
+            if (TestingLimits.Set(true))
+                Say(new TextObject("{=ce_tool_limit_is_on}Your companion limit is now {LIMIT}, and your party has room for {ROOM} more. It lasts as long as cheat mode is on.")
+                    .SetTextVariable("LIMIT", Clan.PlayerClan.CompanionLimit).SetTextVariable("ROOM", TestingLimits.ExtraTroops), true);
+            else
+                Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
+        }
+
+        // Asks first, because the game sends companions away when there are too many.
+        private static void AskNormalLimit()
+        {
+            InformationManager.ShowInquiry(new InquiryData(
+                new TextObject("{=ce_tool_limit_title}Go back to the normal limit?").ToString(),
+                new TextObject("{=ce_tool_limit_text}If you have more companions than the normal limit, the game warns you and then sends them away one by one after about six days.").ToString(),
+                true, true, GameTexts.FindText("str_yes").ToString(), GameTexts.FindText("str_no").ToString(), () => _next = RestoreLimit, null), true);
+        }
+
+        private static void RestoreLimit()
+        {
+            if (TestingLimits.Set(false))
+                Say(new TextObject("{=ce_tool_limit_is_off}Your companion limit is back to {LIMIT}.").SetTextVariable("LIMIT", Clan.PlayerClan.CompanionLimit), true);
+            else
+                Say(new TextObject("{=ce_tool_not_saved}The file could not be saved."), false);
         }
 
         private static void PickLooks()

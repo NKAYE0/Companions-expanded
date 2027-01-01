@@ -1,4 +1,4 @@
-"""Takes pictures of a finished weapon. Run: blender -b --python picture.py -- folder file picture-name "x,y,z,distance,turn,tilt[,roll]" ... [size=1100x800] [light=1] [pull=0..1] [parts=handle+blade] [solid=1]"""
+"""Takes pictures of a finished weapon. Run: blender -b --python picture.py -- folder file picture-name "x,y,z,distance,turn,tilt[,roll]" ... [size=1100x800] [light=1] [pull=0..1] [bow=1] [parts=handle+blade] [solid=1]"""
 import json
 import math
 import os
@@ -60,7 +60,14 @@ for q in json.load(open(stem + ".json")):
     P, N, uv, T = (np.array(q[k]).reshape(-1, w) for k, w in (("p", 3), ("n", 3), ("uv", 2), ("i", 3)))
     P = P.astype(float)
     pull = float(opts.get("pull", 0))
-    if pull and "c" in q:
+    if pull and "c" in q and "bow" in opts:
+        # The same bending the game does when a bow is drawn.
+        C = np.array(q["c"]).reshape(-1, 3)
+        d, L, k = pull * 30, 51.5, np.clip(P[:, 2] / 51.5, -1, 1)
+        bend = (abs(k) + .5) / 1.4
+        P[:, 2] -= k * (L - np.sqrt(L * L - d * d)) * bend
+        P[:, 0] += abs(k) * d * bend * .7 + (1 - abs(k)) * pull * 60 * C[:, 1]
+    elif pull and "c" in q:
         # The same bending the game does when a crossbow is drawn.
         C = np.array(q["c"]).reshape(-1, 3)
         go, L = pull * C[:, 2], 35.0

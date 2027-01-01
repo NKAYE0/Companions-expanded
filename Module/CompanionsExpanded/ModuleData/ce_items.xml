@@ -1716,7 +1716,7 @@
 		Type="Cape">
 		<ItemComponent>
 			<Armor
-				body_armor="3"
+				body_armor="25"
 				material_type="Leather" />
 		</ItemComponent>
 		<Flags
@@ -1824,5 +1824,89 @@
 		</ItemComponent>
 		<Flags
 			Civilian="true" />
+	</Item>
+	<!-- Hartsong, the bow for Robin Hood's quest. -->
+	<Item
+		id="ce_hartsong"
+		name="{=ce_hartsong}Hartsong"
+		body_name="bo_shortbow_a"
+		value="60000"
+		is_merchandise="false"
+		mesh="ce_hartsong"
+		culture="Culture.battania"
+		weight="0.4"
+		difficulty="120"
+		appearance="1"
+		Type="Bow"
+		item_holsters="bow_hip:bow_hip_2:bow_back:bow_back_2">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Bow"
+				ammo_class="Arrow"
+				ammo_limit="1"
+				thrust_speed="118"
+				speed_rating="100"
+				missile_speed="97"
+				weapon_length="112"
+				accuracy="104"
+				thrust_damage="82"
+				thrust_damage_type="Pierce"
+				item_usage="bow"
+				physics_material="wood_weapon"
+				center_of_mass="0.0,0,-0.15">
+				<WeaponFlags
+					RangedWeapon="true"
+					HasString="true"
+					StringHeldByHand="true"
+					NotUsableWithOneHand="true"
+					TwoHandIdleOnMount="true"
+					AutoReload="true"
+					UnloadWhenSheathed="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			ForceAttachOffHandPrimaryItemBone="true" />
+	</Item>
+	<!-- The same item, priced for Realm of Thrones. -->
+	<Item
+		id="ce_hartsong_rot"
+		name="{=ce_hartsong}Hartsong"
+		body_name="bo_shortbow_a"
+		value="160000"
+		is_merchandise="false"
+		mesh="ce_hartsong"
+		culture="Culture.battania"
+		weight="0.4"
+		difficulty="120"
+		appearance="1"
+		Type="Bow"
+		item_holsters="bow_hip:bow_hip_2:bow_back:bow_back_2">
+		<ItemComponent>
+			<Weapon
+				weapon_class="Bow"
+				ammo_class="Arrow"
+				ammo_limit="1"
+				thrust_speed="118"
+				speed_rating="100"
+				missile_speed="97"
+				weapon_length="112"
+				accuracy="104"
+				thrust_damage="82"
+				thrust_damage_type="Pierce"
+				item_usage="bow"
+				physics_material="wood_weapon"
+				center_of_mass="0.0,0,-0.15">
+				<WeaponFlags
+					RangedWeapon="true"
+					HasString="true"
+					StringHeldByHand="true"
+					NotUsableWithOneHand="true"
+					TwoHandIdleOnMount="true"
+					AutoReload="true"
+					UnloadWhenSheathed="true" />
+			</Weapon>
+		</ItemComponent>
+		<Flags
+			ForceAttachOffHandPrimaryItemBone="true" />
 	</Item>
 </Items>

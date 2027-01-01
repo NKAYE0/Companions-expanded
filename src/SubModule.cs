@@ -54,6 +54,7 @@ namespace CompanionsExpanded
 
             CompanionLoadouts.Load();
             QuestCamps.Load();
+            TestingLimits.Load();
             HairColorPatch.Reset();
             Later.Clear();
             starter.AddBehavior(new CompanionSpawnBehavior());
@@ -71,6 +72,8 @@ namespace CompanionsExpanded
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
             starter.AddModel<BanditDensityModel>(new CampCrewModel());
             starter.AddModel<EncounterGameMenuModel>(new CampMenuModel());
+            starter.AddModel<ClanTierModel>(new TestingClanModel());
+            starter.AddModel<PartySizeLimitModel>(new TestingPartyModel());
         }
 
         // Runs when a battle or any other scene starts.
