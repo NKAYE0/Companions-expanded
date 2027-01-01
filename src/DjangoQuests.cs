@@ -91,9 +91,13 @@ namespace CompanionsExpanded
         {
             base.Begin();
             foreach (Settlement hideout in Targets)
+            {
                 AddTrackedObject(hideout);
+                // The player may have cleared it not long ago.
+                hideout.Hideout?.SetNextPossibleAttackTime(CampaignTime.Zero);
+            }
             if (_needed > 1)
-                _count = AddDiscreteLog(Line("log_task"), Line("task"), 0, _needed);
+                _count = AddQuietCount(Line("log_task"), Line("task"), 0, _needed);
             KeepManned();
         }
 

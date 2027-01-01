@@ -23,7 +23,7 @@ using TaleWorlds.ObjectSystem;
 namespace CompanionsExpanded
 {
     // Runs every quest that has a hidden camp: the dialogue, finding the camp and the fight.
-    internal class CampQuestBehavior : CampaignBehaviorBase
+    internal class CampQuestBehavior : CampaignBehaviorBase, IReplayable
     {
         public const string CampMenu = "ce_quest_camp";
 
@@ -67,6 +67,41 @@ namespace CompanionsExpanded
         public static CampHunt FindHunt(Settlement settlement)
         {
             return settlement == null || !settlement.IsHideout ? null : CampHunt.All.FirstOrDefault(h => h.Quest is CampQuest quest && quest.IsFound && quest.Camp == settlement);
+        }
+
+        // True when somebody can send the player to this quest's camp now.
+        public static bool CanGive(string key)
+        {
+            return Instance != null && Instance.CanOffer(CampHunt.All.First(h => h.Key == key));
+        }
+
+        public static void Give(string key, Hero companion)
+        {
+            if (CanGive(key))
+                CampHunt.All.First(h => h.Key == key).Begin(companion);
+        }
+
+        public IEnumerable<QuestReplay> Replays => CampHunt.All.Where(h => !h.IsGivenElsewhere && h.Camp != null)
+            .Select(h => new QuestReplay(h.CompanionId, QuestText.Find(h.TextGroup, "title"), () => Reset(h.Key)));
+
+        // Makes a quest ready to be given again, with its camp hidden and open to attack.
+        public static void Reset(string key)
+        {
+            CampHunt hunt = CampHunt.All.First(h => h.Key == key);
+            Settlement camp = hunt.Camp;
+            if (Instance == null || camp == null)
+                return;
+            if (hunt.Quest is CampQuest quest)
+            {
+                quest.CompleteQuestWithCancel();
+                Instance.EndHunt(hunt, camp, false);
+            }
+            camp.Hideout.SetNextPossibleAttackTime(CampaignTime.Zero);
+            Instance._done.Remove(key);
+            Instance._talked.Remove(key);
+            Instance._hasFailed = false;
+            // Starts the quests that need no conversation.
+            Instance._hasHired = true;
         }
 
         // The quest camp the player is at now, or null.
@@ -139,23 +174,31 @@ namespace CompanionsExpanded
             if (!quest.HasCompanion)
             {
                 Settlement camp = quest.Camp;
+                bool wasWon = quest.IsWon;
                 quest.LoseCompanion();
-                EndHunt(hunt, camp);
+                EndHunt(hunt, camp, !hunt.IsGivenElsewhere || wasWon);
             }
             else if (quest.IsProving || quest.IsSearching)
             {
                 KeepCampEmpty(hunt, quest.Camp);
             }
-            else if (quest.IsFound && (!quest.Camp.IsVisible || !quest.Camp.Hideout.IsInfested))
+            else if (quest.IsFound)
             {
-                hunt.Crew.Assemble(quest.Camp);
-                quest.Camp.IsVisible = true;
+                if (!quest.Camp.IsVisible || !quest.Camp.Hideout.IsInfested)
+                {
+                    hunt.Crew.Assemble(quest.Camp);
+                    quest.Camp.IsVisible = true;
+                }
+                hunt.Crew.ClaimCamp(quest.Camp);
             }
         }
 
-        private void EndHunt(CampHunt hunt, Settlement camp)
+        // "isOver" is false when the quest can still be given again.
+        private void EndHunt(CampHunt hunt, Settlement camp, bool isOver = true)
         {
-            _done.Add(hunt.Key);
+            if (isOver)
+                _done.Add(hunt.Key);
+            hunt.Crew.LeaveCamp(camp);
             hunt.Crew.Disband();
             hunt.Crew.RemoveLeader();
             camp.IsVisible = false;
@@ -195,6 +238,8 @@ namespace CompanionsExpanded
                     return;
 
                 quest.ShowTrust();
+                if (quest.IsWon)
+                    quest.Return();
                 if (quest.HasProven && !hunt.StartsItself && QuestDialogue.IsHere(quest.QuestGiver, hunt.CompanionId) && _talked.Add(hunt.Key))
                     QuestMap.Talk(quest.QuestGiver);
                 else if (quest.IsSearching)
@@ -279,6 +324,7 @@ namespace CompanionsExpanded
             Shogun.Dress();
             WhiteWalkers.Dress();
             WarshipCaptain.Dress();
+            Thunder.Dress();
             foreach (CampHunt hunt in CampHunt.All)
                 AddDialogue(starter, hunt);
             AddCampMenu(starter);
@@ -309,7 +355,7 @@ namespace CompanionsExpanded
                 AddSecret(lines, hunt);
             else if (hunt.HasTrust)
                 AddTrust(lines, hunt);
-            else
+            else if (!hunt.IsGivenElsewhere)
                 lines.AddOffer(() => CanOffer(hunt), () => hunt.Begin(Hero.OneToOneConversationHero));
 
             // The player can ask again while searching.
@@ -321,14 +367,14 @@ namespace CompanionsExpanded
                 lines.Npc("reminded", "ce_reminded", QuestDialogue.MainOptions, () => hunt.Quest is CampQuest quest && quest.IsSearching && !quest.HasClue);
             }
 
-            // The enemy leader's words before the last fight. Jack's enemy gets the base game's own replies, and the shogun his own.
+            // The enemy leader's words before the last fight. Jack's enemy gets the base game's own replies, and the shogun and the giant their own.
             // The warship's captain and the White Walker offer no duel. The White Walker only speaks if it could not attack at once.
-            bool isShogun = hunt.Key == CampHunt.Takeshi;
+            bool hasDuelWords = hunt.Key == CampHunt.Takeshi || hunt.Key == CampHunt.Thunder;
             bool isNoDuel = hunt.Key == CampHunt.Ghost || hunt.Key == CampHunt.Silver;
-            if (isShogun)
+            if (hasDuelWords)
                 AddDuelChoice(lines);
             Action attack = isNoDuel ? () => AfterTalk(HideoutMissionController.StartBossFightBattleMode) : (Action)null;
-            lines.Npc("leader", QuestDialogue.Start, isShogun ? "ce_challenge" : isNoDuel ? QuestDialogue.Close : "bandit_hideout_defender",
+            lines.Npc("leader", QuestDialogue.Start, hasDuelWords ? "ce_challenge" : isNoDuel ? QuestDialogue.Close : "bandit_hideout_defender",
                 () => CharacterObject.OneToOneConversationCharacter?.StringId == hunt.Crew.LeaderId && CurrentHunt == hunt, attack);
 
             if (hunt.Key == CampHunt.Jack)
@@ -340,6 +386,7 @@ namespace CompanionsExpanded
         // The companion only hints at the secret, and tells the rest once the player has earned it.
         private void AddTrust(QuestDialogue lines, CampHunt hunt)
         {
+            lines.Announce(() => hunt.IsTeamHere && CanOffer(hunt));
             lines.Player("ask", QuestDialogue.MainOptions, "ce_story", () => lines.IsTalking && hunt.IsTeamHere && CanOffer(hunt));
             lines.Npc("story", "ce_story", "ce_test");
             lines.Npc("test", "ce_test", "ce_answer");
@@ -371,7 +418,7 @@ namespace CompanionsExpanded
             lines.Npc("refused", "ce_refused", QuestDialogue.MainOptions);
         }
 
-        // The player faces the shogun alone, or with everyone who is left.
+        // The player faces the leader alone, or with everyone who is left.
         private static void AddDuelChoice(QuestDialogue lines)
         {
             lines.Player("duel", "ce_challenge", QuestDialogue.Close, null, () => AfterTalk(HideoutMissionController.StartBossFightDuelMode));

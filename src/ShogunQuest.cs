@@ -5,6 +5,7 @@ using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
+using TaleWorlds.ObjectSystem;
 using TaleWorlds.SaveSystem;
 
 namespace CompanionsExpanded
@@ -58,6 +59,11 @@ namespace CompanionsExpanded
     // What the shogun and his samurai wear and carry. These items only exist with Realm of Thrones.
     internal static class Shogun
     {
+        // A golden dragon in a black and gold ring, on red.
+        public const string Banner = "11.142.142.1528.1528.764.764.1.0.0.503.116.116.700.700.764.764.0.0.0.500.171.116.690.690.764.764.0.0.0.154.171.116.520.520.764.764.0.0.0";
+
+        private const string Culture = "yiti";
+
         public static readonly Dictionary<EquipmentIndex, string> Gear = Samurai("samurai_helmet3", "samurai_shoulders", "ce_red_death_rot");
 
         private static readonly Dictionary<string, Dictionary<EquipmentIndex, string>> Troops = new Dictionary<string, Dictionary<EquipmentIndex, string>>
@@ -87,8 +93,14 @@ namespace CompanionsExpanded
         {
             if (!CompanionLoadouts.IsRotActive)
                 return;
+            CultureObject culture = MBObjectManager.Instance.GetObject<CultureObject>(Culture);
             foreach (KeyValuePair<string, Dictionary<EquipmentIndex, string>> troop in Troops)
+            {
                 QuestTroops.Equip(troop.Key, null, troop.Value);
+                CharacterObject samurai = MBObjectManager.Instance.GetObject<CharacterObject>(troop.Key);
+                if (culture != null && samurai != null)
+                    ((BasicCharacterObject)samurai).Culture = culture;
+            }
         }
     }
 
@@ -103,13 +115,24 @@ namespace CompanionsExpanded
 
         public override void OnAgentRemoved(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow blow)
         {
-            // Practice fights and tournaments are not battles, so they do not count.
-            if (MapEvent.PlayerMapEvent == null || affectedAgent == null || !affectedAgent.IsHuman || affectorAgent?.Character != CharacterObject.PlayerCharacter
-                || agentState != AgentState.Killed && agentState != AgentState.Unconscious || !affectedAgent.IsEnemyOf(affectorAgent) || !IsMelee(blow))
+            if (!IsPlayerKill(affectedAgent, affectorAgent, agentState, blow))
                 return;
             ShogunQuest quest = CompanionQuest.Running<ShogunQuest>();
             if (quest != null && QuestDialogue.IsHere(quest.QuestGiver, "ce_takeshi"))
                 quest.CountKill();
+        }
+
+        // True when the player has beaten an enemy up close. Practice fights and tournaments are not battles, so they do not count.
+        public static bool IsPlayerKill(Agent affectedAgent, Agent affectorAgent, AgentState agentState, KillingBlow blow)
+        {
+            return IsPlayerWin(affectedAgent, affectorAgent, agentState) && IsMelee(blow);
+        }
+
+        // The same, with any weapon.
+        public static bool IsPlayerWin(Agent affectedAgent, Agent affectorAgent, AgentState agentState)
+        {
+            return MapEvent.PlayerMapEvent != null && affectedAgent != null && affectedAgent.IsHuman && affectorAgent?.Character == CharacterObject.PlayerCharacter
+                && (agentState == AgentState.Killed || agentState == AgentState.Unconscious) && affectedAgent.IsEnemyOf(affectorAgent);
         }
 
         // One-handed, two-handed and polearm weapons, as long as they were not thrown.

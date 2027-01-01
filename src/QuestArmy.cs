@@ -9,6 +9,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Party.PartyComponents;
 using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 using TaleWorlds.MountAndBlade;
@@ -25,7 +26,11 @@ namespace CompanionsExpanded
             () => CompanionLoadouts.IsRotActive ? ValeTroops : VlandianTroops);
 
         // The horde of the dead that Daryl asks about.
-        public static readonly QuestArmy Horde = new QuestArmy("ce_horde", "ce_dead", "army", WhiteWalkers.Rider, () => Dead);
+        public static readonly QuestArmy Horde = new QuestArmy("ce_horde", "ce_dead", "army", WhiteWalkers.Rider, () => Dead)
+        {
+            Banner = WhiteWalkers.FindBanner,
+            PeopleText = "ce_blades"
+        };
 
         // Valahor rides alone. He finds the player wherever they are on the peninsula.
         public static readonly QuestArmy Dragon = new QuestArmy("ce_dragon_rider", "ce_doom", "army", "ce_valahor", () => Nobody)
@@ -42,6 +47,46 @@ namespace CompanionsExpanded
             NearHome = 12f
         };
 
+        // The rich warlord who carries the last starred orb. He travels with his goods and attacks nobody.
+        public static readonly QuestArmy Convoy = new QuestArmy("ce_orb_convoy", "ce_orb", "convoy", "ce_gilded_warlord",
+            () => CompanionLoadouts.IsRotActive ? RealmMercenaries : Mercenaries)
+        {
+            IsPeaceful = true,
+            Goods = new Dictionary<string, int>
+            {
+                { "jewelry", 8 }, { "velvet", 10 }, { "fur", 15 }, { "spice", 15 }, { "oil", 15 }, { "wine", 30 }, { "silver", 30 }, { "mule", 40 }
+            }
+        };
+
+        // The khalasar that Kozharo wants to fight. It rides after the player from far away.
+        public static readonly QuestArmy Khalasar = new QuestArmy("ce_khalasar", "ce_khal", "khal_army", "ce_khal_vharo", () => Riders)
+        {
+            Sight = 30f,
+            LostSight = 45f
+        };
+
+        // The rich caravan that Robin Hood wants to rob.
+        public static readonly QuestArmy RichCaravan = new QuestArmy("ce_rich_caravan", "ce_robin", "army", "ce_caravan_master",
+            () => CompanionLoadouts.IsRotActive ? RoyalTraders : Traders)
+        {
+            IsPeaceful = true,
+            Goods = new Dictionary<string, int>
+            {
+                { "spice", 10 }, { "wine", 15 }, { "fur", 8 }, { "oil", 8 }, { "mule", 15 }
+            }
+        };
+
+        // The next caravan, with a lord and his fifty soldiers.
+        public static readonly QuestArmy LordsCaravan = new QuestArmy("ce_lords_caravan", "ce_robin", "lord_army", "ce_hunting_lord",
+            () => CompanionLoadouts.IsRotActive ? RoyalTradersAndSoldiers : TradersAndSoldiers)
+        {
+            IsPeaceful = true,
+            Goods = new Dictionary<string, int>
+            {
+                { "spice", 15 }, { "wine", 25 }, { "fur", 12 }, { "oil", 12 }, { "silver", 10 }, { "mule", 20 }
+            }
+        };
+
         private static readonly Dictionary<string, int> Nobody = new Dictionary<string, int>();
 
         private static readonly Dictionary<string, int> ValeTroops = new Dictionary<string, int>
@@ -56,9 +101,52 @@ namespace CompanionsExpanded
             { "vlandian_vanguard", 15 }, { "vlandian_champion", 12 }, { "vlandian_banner_knight", 8 }
         };
 
+        // Forty-nine of them ride, and so does the warlord.
+        private static readonly Dictionary<string, int> RealmMercenaries = new Dictionary<string, int>
+        {
+            { "ROT_mercenary5", 25 }, { "ROT_mercenary4", 24 }, { "golden_pikeman", 50 }, { "golden_master_crossbowman", 45 },
+            { "mercenary_7", 30 }, { "eastern_mercenary_t5", 25 }
+        };
+
+        private static readonly Dictionary<string, int> Mercenaries = new Dictionary<string, int>
+        {
+            { "mercenary_9", 25 }, { "eastern_mounted_mercenary_t5", 14 }, { "sword_sisters_sister_t5", 10 }, { "mercenary_7", 40 },
+            { "western_mercenary_t5", 35 }, { "eastern_mercenary_t5", 25 }, { "western_crossbow_t5", 30 }, { "mercenary_8", 20 }
+        };
+
+        // All of them ride. With the khal they are three hundred.
+        private static readonly Dictionary<string, int> Riders = new Dictionary<string, int>
+        {
+            { "khuzait_tribal_warrior", 50 }, { "khuzait_noble_son", 20 }, { "khuzait_horseman", 50 }, { "khuzait_raider", 45 }, { "khuzait_qanqli", 24 },
+            { "khuzait_lancer", 30 }, { "khuzait_horse_archer", 25 }, { "khuzait_torguud", 15 }, { "khuzait_heavy_lancer", 15 },
+            { "khuzait_heavy_horse_archer", 15 }, { "khuzait_khans_guard", 10 }
+        };
+
+        private static readonly Dictionary<string, int> RoyalTraders = new Dictionary<string, int>
+        {
+            { "armed_trader_crownlands", 12 }, { "caravan_guard_crownlands", 20 }, { "veteran_caravan_guard_crownlands", 10 }
+        };
+
+        private static readonly Dictionary<string, int> Traders = new Dictionary<string, int>
+        {
+            { "armed_trader_vlandia", 12 }, { "caravan_guard_vlandia", 20 }, { "veteran_caravan_guard_vlandia", 10 }
+        };
+
+        private static readonly Dictionary<string, int> RoyalTradersAndSoldiers = new Dictionary<string, int>
+        {
+            { "ce_caravan_master", 1 }, { "armed_trader_crownlands", 12 }, { "caravan_guard_crownlands", 20 }, { "veteran_caravan_guard_crownlands", 10 },
+            { "stormlands_master_archer", 35 }, { "western_mercenary_t5", 8 }, { "eastern_mercenary_t5", 7 }
+        };
+
+        private static readonly Dictionary<string, int> TradersAndSoldiers = new Dictionary<string, int>
+        {
+            { "ce_caravan_master", 1 }, { "armed_trader_vlandia", 12 }, { "caravan_guard_vlandia", 20 }, { "veteran_caravan_guard_vlandia", 10 },
+            { "battanian_fian", 35 }, { "western_mercenary_t5", 8 }, { "eastern_mercenary_t5", 7 }
+        };
+
         private static readonly Dictionary<string, int> Dead = new Dictionary<string, int>
         {
-            { "wight_recruit", 400 }
+            { "wight_recruit", 500 }
         };
 
         private static readonly Dictionary<string, int> DornishBrigands = new Dictionary<string, int>
@@ -101,6 +189,18 @@ namespace CompanionsExpanded
 
         private float NearHome { get; set; } = 7f;
 
+        // True when the army only defends itself.
+        private bool IsPeaceful { get; set; }
+
+        // Gives the army's own banner, or null to use the outlaws' banner.
+        private Func<Banner> Banner { get; set; }
+
+        // Where the name of the army's people is kept, or null to use the outlaws' name.
+        public string PeopleText { get; private set; }
+
+        // What the army carries with it.
+        private Dictionary<string, int> Goods { get; set; }
+
         public CharacterObject Leader => MBObjectManager.Instance.GetObject<CharacterObject>(LeaderId);
 
         // Places the army a short ride away from a spot.
@@ -133,7 +233,7 @@ namespace CompanionsExpanded
             MobileParty player = MobileParty.MainParty;
             bool isChasing = army.DefaultBehavior == AiBehavior.EngageParty && army.TargetParty == player;
             float range = isChasing ? LostSight : Sight;
-            bool canChase = player.IsActive && player.CurrentSettlement == null && !player.IsCurrentlyAtSea && army.Ai.DoNotAttackMainPartyUntil.IsPast
+            bool canChase = !IsPeaceful && player.IsActive && player.CurrentSettlement == null && !player.IsCurrentlyAtSea && army.Ai.DoNotAttackMainPartyUntil.IsPast
                 && army.GetPosition2D.DistanceSquared(player.GetPosition2D) < range * range;
             if (canChase)
             {
@@ -170,7 +270,42 @@ namespace CompanionsExpanded
             Add(army, LeaderId, 1);
             foreach (KeyValuePair<string, int> troop in _troops())
                 Add(army, troop.Key, troop.Value);
+            if (Goods != null)
+                Load(army);
+            Banner banner = army.Party.CustomBanner == null ? Banner?.Invoke() : null;
+            if (banner != null)
+                army.Party.SetCustomBanner(new Banner(banner));
             army.Party.SetVisualAsDirty();
+        }
+
+        private void Load(MobileParty army)
+        {
+            army.ItemRoster.Clear();
+            foreach (KeyValuePair<string, int> goods in Goods)
+            {
+                ItemObject item = MBObjectManager.Instance.GetObject<ItemObject>(goods.Key);
+                if (item == null)
+                    SubModule.Log("quest goods not found: " + goods.Key);
+                else
+                    army.ItemRoster.AddToCounts(item, goods.Value);
+            }
+        }
+
+        // True for a party of one of the armies that travel with goods.
+        public static bool HasMules(MobileParty party)
+        {
+            return party != null && (Convoy.IsParty(party) || RichCaravan.IsParty(party) || LordsCaravan.IsParty(party));
+        }
+
+        // Gives the army that has its own people and banner, if this party is one.
+        public static QuestArmy FindOwnPeople(MobileParty party)
+        {
+            return party != null && Horde.IsParty(party) ? Horde : null;
+        }
+
+        private bool IsParty(MobileParty party)
+        {
+            return party.StringId.StartsWith(_partyId, StringComparison.Ordinal);
         }
 
         public static void Disband(MobileParty army)

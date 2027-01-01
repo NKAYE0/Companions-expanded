@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Encounters;
@@ -9,7 +10,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 namespace CompanionsExpanded
 {
     // Runs Lady Elizabeth's quest: her dialogue, the lord's hunt, the battle and what follows it.
-    internal class LordBattleBehavior : CampaignBehaviorBase
+    internal class LordBattleBehavior : CampaignBehaviorBase, IReplayable
     {
         public const string Quest = "elizabeth";
 
@@ -26,6 +27,33 @@ namespace CompanionsExpanded
         private MobileParty _captor;
 
         private static LordBattleQuest Running => CompanionQuest.Running<LordBattleQuest>();
+
+        public IEnumerable<QuestReplay> Replays
+        {
+            get
+            {
+                if (QuestCamps.FindTown(Quest) != null)
+                    yield return new QuestReplay(ElizabethId, QuestText.Find("ce_lord", "title"), Reset);
+            }
+        }
+
+        private void Reset()
+        {
+            LordBattleQuest quest = Running;
+            if (quest != null)
+            {
+                MobileParty army = quest.Army;
+                quest.CompleteQuestWithCancel();
+                QuestArmy.Disband(army);
+            }
+            QuestArmy.Disband(_captor);
+            QuestArmy.Gorse.ReleaseLeader();
+            _captor = null;
+            _isDone = false;
+            _isBeaten = false;
+            _hasTalked = false;
+            _hasFailed = false;
+        }
 
         public override void RegisterEvents()
         {
@@ -196,7 +224,9 @@ namespace CompanionsExpanded
                 if (town != null)
                     text.SetTextVariable("TOWN", town.Name);
             });
-            lines.Player("ask", QuestDialogue.MainOptions, "ce_story", () => lines.IsTalking && !_isDone && Running == null && QuestCamps.FindTown(Quest) != null);
+            Func<bool> canOffer = () => !_isDone && Running == null && QuestCamps.FindTown(Quest) != null;
+            lines.Announce(canOffer);
+            lines.Player("ask", QuestDialogue.MainOptions, "ce_story", () => lines.IsTalking && canOffer());
             lines.Npc("story", "ce_story", "ce_why");
             lines.Player("why", "ce_why", "ce_because");
             lines.Npc("because", "ce_because", "ce_place");

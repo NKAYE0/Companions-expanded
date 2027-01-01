@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.GameMenus;
+using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Localization;
@@ -123,11 +125,11 @@ namespace CompanionsExpanded
         }
     }
 
-    // Runs Flokmar's quests: the harbour, and the seeress who keeps the sword.
+    // Runs Flokmar's quests: the harbour, and the seeress who keeps the sword and knows what comes after it.
     internal class FlokmarQuestBehavior : StagedQuestBehavior
     {
         private const string TextGroup = "ce_boat";
-        private const string Seeress = "ce_sword_keeper";
+        internal const string Seeress = "ce_sword_keeper";
         private const string TownMenu = "town";
 
         // Dark paint around the eyes and on the lips, in black.
@@ -141,7 +143,7 @@ namespace CompanionsExpanded
         {
         }
 
-        // Both quests need ships.
+        // Every one of them needs ships.
         protected override QuestStep[] CreateSteps()
         {
             if (!CompanionLoadouts.IsWarSailsActive)
@@ -149,7 +151,41 @@ namespace CompanionsExpanded
             QuestStep boat = new QuestStep("boat", "", hero => new BoatQuest(hero)) { EndsAtOnce = true, Reminders = new[] { "reminded", "reminded_ready" } };
             if (VoyageQuest.Island == null)
                 return new[] { boat };
-            return new[] { boat, new QuestStep("voyage", "isle_", hero => new VoyageQuest(hero)) { IsVolunteered = true } };
+            return new[]
+            {
+                boat,
+                new QuestStep("voyage", "isle_", hero => new VoyageQuest(hero)) { IsVolunteered = true },
+                CreateTest(StrengthQuest.Sea, false),
+                CreateTest(StrengthQuest.Land, true)
+            };
+        }
+
+        // The seeress gives the last quest, which has a camp of its own.
+        public override IEnumerable<QuestReplay> Replays
+        {
+            get
+            {
+                foreach (QuestReplay replay in base.Replays)
+                {
+                    yield return new QuestReplay(replay.CompanionId, replay.Title, () =>
+                    {
+                        CampQuestBehavior.Reset(CampHunt.Thunder);
+                        replay.Restart();
+                    });
+                }
+                if (!CompanionLoadouts.IsWarSailsActive || VoyageQuest.Island == null || CampHunt.All.First(h => h.Key == CampHunt.Thunder).Camp == null)
+                    yield break;
+                yield return new QuestReplay("ce_flokmar", QuestText.Find("ce_thunder", "title"), () =>
+                {
+                    CampQuestBehavior.Reset(CampHunt.Thunder);
+                    GoToEnd();
+                });
+            }
+        }
+
+        private static QuestStep CreateTest(string key, bool isOnLand)
+        {
+            return new QuestStep(key, key + "_", hero => new StrengthQuest(hero, isOnLand)) { IsOffered = false, EndsAtOnce = true, Reminders = new[] { "reminded", "reminded_ready" } };
         }
 
         protected override void Fill(TextObject text)
@@ -169,16 +205,39 @@ namespace CompanionsExpanded
         {
             base.OnHour();
             (Quest as BoatQuest)?.ShowProgress();
+            // The test at sea begins by itself once the sword is won.
+            if (Offered?.Key != StrengthQuest.Sea || !IsHere || !QuestMap.IsFree())
+                return;
+            new StrengthQuest(Companion, false).Begin();
+            MBInformationManager.AddQuickInformation(QuestText.Find(TextGroup, "sea_begun"), 0, Keeper);
         }
+
+        protected override void OnMap(StagedQuest quest)
+        {
+            (quest as StrengthQuest)?.ShowProgress();
+        }
+
+        protected override void OnWin(MapEvent battle)
+        {
+            (Quest as StrengthQuest)?.CountWin(battle);
+        }
+
+        private static CharacterObject Keeper => MBObjectManager.Instance.GetObject<CharacterObject>(Seeress);
+
+        // True when the seeress has to hear about the battles at sea.
+        private bool IsBackFromSea => Quest is StrengthQuest quest ? quest.IsProven && !quest.IsOnLand : Quest == null && Offered?.Key == StrengthQuest.Land;
+
+        // True when she has to hear about the battles on land.
+        private bool IsBackFromLand => Quest is StrengthQuest quest ? quest.IsProven && quest.IsOnLand : Quest == null && IsDone(StrengthQuest.Land) && CampQuestBehavior.CanGive(CampHunt.Thunder);
 
         protected override void AddLines(CampaignGameStarter starter, QuestDialogue lines)
         {
             starter.AddGameMenuOption(TownMenu, "ce_boat_build", "{=!}{CE_BOAT_BUILD}", CanBuild, _ => Build(), false, 5);
-            starter.AddGameMenuOption(TownMenu, "ce_isle_visit", "{=!}{CE_ISLE_VISIT}", CanVisit, _ => QuestMap.Talk(MBObjectManager.Instance.GetObject<CharacterObject>(Seeress)), false, 5);
+            starter.AddGameMenuOption(TownMenu, "ce_isle_visit", "{=!}{CE_ISLE_VISIT}", CanVisit, _ => QuestMap.Talk(Keeper), false, 5);
 
             // The seeress asks three questions, each with one good answer and two bad ones.
             QuestTroops.PaintFace(Seeress, SeeressPaint, BlackPaint);
-            lines.Npc("isle_keeper", QuestDialogue.Start, "ce_isle_what", () => CharacterObject.OneToOneConversationCharacter?.StringId == Seeress);
+            lines.Npc("isle_keeper", QuestDialogue.Start, "ce_isle_what", () => IsKeeperTalking && Quest is VoyageQuest);
             lines.Player("isle_what", "ce_isle_what", "ce_isle_sword");
             lines.Npc("isle_sword", "ce_isle_sword", "ce_isle_question_1");
             for (int i = 1; i <= GoodPlaces.Length; i++)
@@ -194,7 +253,19 @@ namespace CompanionsExpanded
             }
             lines.Npc("isle_wrong", "ce_isle_wrong", QuestDialogue.Close, null, () => (Quest as VoyageQuest)?.SendAway());
             lines.Npc("isle_given", "ce_isle_given", QuestDialogue.Close, null, () => Later.Run(TakeSword));
+
+            // She sends the player from the sea to the land, and then to the hammer.
+            lines.Npc("land_keeper", QuestDialogue.Start, "ce_land_ready", () => IsKeeperTalking && IsBackFromSea);
+            lines.Player("land_ready", "ce_land_ready", "ce_land_given");
+            lines.Npc("land_given", "ce_land_given", QuestDialogue.Close, null, () => Later.Run(SendToLand));
+            lines.Npc("god_keeper", QuestDialogue.Start, "ce_god_what", () => IsKeeperTalking && IsBackFromLand);
+            lines.Player("god_what", "ce_god_what", "ce_god_hammer");
+            lines.Npc("god_hammer", "ce_god_hammer", "ce_god_where");
+            lines.Player("god_where", "ce_god_where", "ce_god_given");
+            lines.Npc("god_given", "ce_god_given", QuestDialogue.Close, null, () => Later.Run(SendToHammer));
         }
+
+        private static bool IsKeeperTalking => CharacterObject.OneToOneConversationCharacter?.StringId == Seeress;
 
         private bool CanBuild(MenuCallbackArgs args)
         {
@@ -223,11 +294,14 @@ namespace CompanionsExpanded
 
         private bool CanVisit(MenuCallbackArgs args)
         {
-            if (!(Quest is VoyageQuest quest) || !quest.IsOpen || !IsHere || Settlement.CurrentSettlement != quest.Place)
+            if (!IsHere || Settlement.CurrentSettlement == null || Settlement.CurrentSettlement != VoyageQuest.Island)
+                return false;
+            VoyageQuest voyage = Quest as VoyageQuest;
+            if (voyage?.IsOpen != true && !IsBackFromSea && !IsBackFromLand)
                 return false;
             args.optionLeaveType = GameMenuOption.LeaveType.Conversation;
             MBTextManager.SetTextVariable("CE_ISLE_VISIT", QuestText.Find(TextGroup, "isle_visit"));
-            if (!quest.CanTalk)
+            if (voyage?.CanTalk == false || IsBackFromLand && !CampQuestBehavior.CanGive(CampHunt.Thunder))
                 Disable(args, QuestText.Find(TextGroup, "isle_wait"));
             return true;
         }
@@ -237,7 +311,33 @@ namespace CompanionsExpanded
             if (!(Quest is VoyageQuest quest))
                 return;
             quest.TakeSword();
-            // Hides the option straight away.
+            HideVisit();
+        }
+
+        private void SendToLand()
+        {
+            if (!IsBackFromSea)
+                return;
+            if (Quest != null)
+                End(Quest);
+            if (Companion != null && Offered?.Key == StrengthQuest.Land)
+                new StrengthQuest(Companion, true).Begin();
+            HideVisit();
+        }
+
+        private void SendToHammer()
+        {
+            if (!IsBackFromLand || !CampQuestBehavior.CanGive(CampHunt.Thunder))
+                return;
+            if (Quest != null)
+                End(Quest);
+            CampQuestBehavior.Give(CampHunt.Thunder, Companion);
+            HideVisit();
+        }
+
+        // Takes the option out of the town's menu straight away.
+        private static void HideVisit()
+        {
             if (Campaign.Current.CurrentMenuContext != null)
                 GameMenu.SwitchToMenu(TownMenu);
         }

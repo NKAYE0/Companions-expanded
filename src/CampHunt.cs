@@ -4,6 +4,7 @@ using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.Core;
 
 namespace CompanionsExpanded
 {
@@ -14,6 +15,7 @@ namespace CompanionsExpanded
         public const string Ghost = "ashen_ghost";
         public const string Silver = "silver";
         public const string Takeshi = "takeshi";
+        public const string Thunder = "thunder";
 
         public static readonly CampHunt[] All =
         {
@@ -41,28 +43,41 @@ namespace CompanionsExpanded
                     { WhiteWalkers.Walker, 5 }
                 })
                 {
-                    LeavesNoPrisoners = true
+                    LeavesNoPrisoners = true,
+                    Banner = WhiteWalkers.FindBanner,
+                    PeopleText = "ce_blades"
                 })
             {
                 StartsItself = true,
                 MarksPlace = true,
                 TeamIds = new[] { "ce_ashen_ghost" }
             },
-            // Imperial soldiers of the same strength crew the ship without Realm of Thrones.
+            // Imperial sailors of the same strength crew the ship without Realm of Thrones.
             new CampHunt(Silver, "ce_silver", "ce_ship", "sea_raiders", (hero, camp) => new ManOWarQuest(hero, camp),
-                new CampCrew(Silver, WarshipCaptain.Imperial, 35, 10, new Dictionary<string, int>
+                new CampCrew(Silver, WarshipCaptain.Imperial, 42, 14, new Dictionary<string, int>
                 {
-                    { "imperial_trained_infantryman", 10 },
-                    { "imperial_veteran_infantryman", 24 },
-                    { "imperial_legionary", 10 }
-                }),
-                new CampCrew(Silver, WarshipCaptain.Velaryon, 35, 10, new Dictionary<string, int>
+                    { "empire_marine_t3", 6 },
+                    { "empire_marine_t4", 18 },
+                    { "empire_marine_t5", 15 },
+                    { WarshipCaptain.Guard, 16 }
+                })
                 {
-                    { "velaryon_soldier", 10 },
-                    { "velaryon_warrior", 24 },
-                    { "velaryon_renegade", 8 },
-                    { "velaryon_sea_guard", 2 }
-                }))
+                    Banner = WarshipCaptain.FindBanner,
+                    Pole = "empire_tier_2_banner",
+                    PeopleText = "ce_ship"
+                },
+                new CampCrew(Silver, WarshipCaptain.Velaryon, 42, 14, new Dictionary<string, int>
+                {
+                    { "velaryon_soldier", 6 },
+                    { "velaryon_warrior", 18 },
+                    { "velaryon_renegade", 15 },
+                    { "velaryon_sea_guard", 16 }
+                })
+                {
+                    Banner = WarshipCaptain.FindBanner,
+                    Pole = "vlandia_tier_2_banner",
+                    PeopleText = "ce_ship_rot"
+                })
             {
                 NeedsWarSails = true,
                 StartsItself = true,
@@ -75,9 +90,33 @@ namespace CompanionsExpanded
                     { "ce_samurai", 14 },
                     { "ce_samurai_archer", 5 },
                     { "ce_samurai_master", 10 }
-                }))
+                })
+                {
+                    Banner = () => new Banner(Shogun.Banner),
+                    Pole = "khuzait_tier_2_banner",
+                    PeopleText = "ce_exile"
+                })
             {
                 TeamIds = new[] { "ce_takeshi" }
+            },
+            // The seeress gives this one. It belongs to Flokmar's line.
+            new CampHunt(Thunder, "ce_flokmar", "ce_thunder", "sea_raiders", (hero, camp) => new ThunderQuest(hero, camp),
+                new CampCrew(Thunder, CompanionsExpanded.Thunder.Giant, 20, 11, new Dictionary<string, int>
+                {
+                    { CompanionsExpanded.Thunder.Reaver, 8 },
+                    { CompanionsExpanded.Thunder.ShieldBearer, 7 },
+                    { CompanionsExpanded.Thunder.Thrower, 5 },
+                    { CompanionsExpanded.Thunder.Guard, 10 }
+                })
+                {
+                    Banner = () => new Banner(CompanionsExpanded.Thunder.Banner),
+                    Pole = "sturgia_tier_2_banner",
+                    PeopleText = "ce_thunder"
+                })
+            {
+                NeedsWarSails = true,
+                MarksPlace = true,
+                IsGivenElsewhere = true
             }
         };
 
@@ -107,6 +146,9 @@ namespace CompanionsExpanded
 
         // True when the companion marks the camp on the map, so the player never has to ask the way.
         public bool MarksPlace { get; private set; }
+
+        // True when somebody other than the companion gives the quest. It can be given again if the companion leaves and comes back.
+        public bool IsGivenElsewhere { get; private set; }
 
         // True when the companion wants the player to earn the secret first.
         public bool HasTrust => TeamIds.Length > 0;

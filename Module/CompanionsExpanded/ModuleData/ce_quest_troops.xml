@@ -494,6 +494,46 @@
 		</Equipments>
 	</NPCCharacter>
 	<NPCCharacter
+		id="ce_ship_guard"
+		name="{=ce_ship_guard}Imperial Sea Guard"
+		level="31"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_empire_veteran" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="190" />
+			<skill id="Riding" value="20" />
+			<skill id="OneHanded" value="180" />
+			<skill id="TwoHanded" value="110" />
+			<skill id="Polearm" value="130" />
+			<skill id="Bow" value="5" />
+			<skill id="Crossbow" value="5" />
+			<skill id="Throwing" value="180" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.empire_sword_5_t4" />
+				<equipment slot="Item1" id="Item.stronger_reinforced_kite_shield" />
+				<equipment slot="Item2" id="Item.imperial_throwing_spear_1_t4" />
+				<equipment slot="Item3" id="Item.imperial_throwing_spear_1_t4_2" />
+				<equipment slot="Head" id="Item.ironlame_feathered_spangenhelm" />
+				<equipment slot="Cape" id="Item.imperial_lamellar_shoulders" />
+				<equipment slot="Body" id="Item.imperial_lamellar" />
+				<equipment slot="Gloves" id="Item.decorated_imperial_gauntlets" />
+				<equipment slot="Leg" id="Item.decorated_imperial_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.empire_sword_5_t4" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
 		id="ce_ship_captain_rot"
 		name="{=ce_ship_captain_rot}Velaryon Warship Captain"
 		level="35"
@@ -578,7 +618,7 @@
 		culture="Culture.sturgia"
 		occupation="Townsfolk">
 		<face>
-			<BodyProperties version="4" age="98" weight="0.15" build="0.2" key="0008D004002C0A4848DA6C5888588CD84762A6762D85B76377895735A7473CBE0073B6030788D97600000000000000000000000000000000000000005EDC5102" />
+			<BodyProperties version="4" age="98" weight="0" build="0.05" key="00048400002C000848DA6C5888588CD84762A6762D85B76377895735A7473CBE0073B6030788D97600000000000000000000000000000000000000005EDC5102" />
 		</face>
 		<skills>
 			<skill id="Athletics" value="10" />
@@ -847,6 +887,483 @@
 			<EquipmentRoster civilian="true">
 				<equipment slot="Body" id="Item.vlandian_noble_woman_dress" />
 				<equipment slot="Leg" id="Item.ladys_shoe" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The giant who carries Mjolnir, and his warriors. The gear from War Sails is put on in the code. -->
+	<NPCCharacter
+		id="ce_thunder_reaver"
+		name="{=ce_thunder_reaver}Thunder-Sworn Reaver"
+		level="31"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_sturgia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="260" />
+			<skill id="Riding" value="30" />
+			<skill id="OneHanded" value="260" />
+			<skill id="TwoHanded" value="290" />
+			<skill id="Polearm" value="180" />
+			<skill id="Bow" value="30" />
+			<skill id="Crossbow" value="30" />
+			<skill id="Throwing" value="240" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_ragnar_axe" />
+				<equipment slot="Item1" id="Item.northern_throwing_axe_1_t1" />
+				<equipment slot="Head" id="Item.nordic_helmet" />
+				<equipment slot="Body" id="Item.northern_brass_lamellar_over_mail" />
+				<equipment slot="Gloves" id="Item.northern_plated_gloves" />
+				<equipment slot="Leg" id="Item.northern_plated_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.sturgia_axe_4_t4" />
+				<equipment slot="Body" id="Item.northern_tunic" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_thunder_shieldbearer"
+		name="{=ce_thunder_shieldbearer}Thunder-Sworn Shield-Bearer"
+		level="31"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_sturgia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="250" />
+			<skill id="Riding" value="30" />
+			<skill id="OneHanded" value="290" />
+			<skill id="TwoHanded" value="240" />
+			<skill id="Polearm" value="180" />
+			<skill id="Bow" value="30" />
+			<skill id="Crossbow" value="30" />
+			<skill id="Throwing" value="240" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.sturgia_axe_5_t5" />
+				<equipment slot="Item1" id="Item.sturgia_old_shield_c" />
+				<equipment slot="Item2" id="Item.northern_throwing_axe_1_t1" />
+				<equipment slot="Head" id="Item.nordic_helmet" />
+				<equipment slot="Body" id="Item.northern_brass_lamellar_over_mail" />
+				<equipment slot="Gloves" id="Item.northern_plated_gloves" />
+				<equipment slot="Leg" id="Item.northern_plated_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.sturgia_axe_4_t4" />
+				<equipment slot="Body" id="Item.northern_tunic" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_thunder_thrower"
+		name="{=ce_thunder_thrower}Thunder-Sworn Axe-Thrower"
+		level="31"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_sturgia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="270" />
+			<skill id="Riding" value="30" />
+			<skill id="OneHanded" value="270" />
+			<skill id="TwoHanded" value="240" />
+			<skill id="Polearm" value="160" />
+			<skill id="Bow" value="30" />
+			<skill id="Crossbow" value="30" />
+			<skill id="Throwing" value="290" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.northern_throwing_axe_1_t1" />
+				<equipment slot="Item1" id="Item.northern_throwing_axe_1_t1" />
+				<equipment slot="Item2" id="Item.sturgia_axe_5_t5" />
+				<equipment slot="Item3" id="Item.sturgia_old_shield_c" />
+				<equipment slot="Head" id="Item.nordic_helmet" />
+				<equipment slot="Body" id="Item.northern_brass_lamellar_over_mail" />
+				<equipment slot="Gloves" id="Item.northern_plated_gloves" />
+				<equipment slot="Leg" id="Item.northern_plated_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.sturgia_axe_4_t4" />
+				<equipment slot="Body" id="Item.northern_tunic" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_thunder_guard"
+		name="{=ce_thunder_guard}Hammer Guard"
+		level="34"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<face_key_template value="BodyProperty.fighter_sturgia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="280" />
+			<skill id="Riding" value="30" />
+			<skill id="OneHanded" value="290" />
+			<skill id="TwoHanded" value="310" />
+			<skill id="Polearm" value="200" />
+			<skill id="Bow" value="30" />
+			<skill id="Crossbow" value="30" />
+			<skill id="Throwing" value="260" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_ragnar_axe" />
+				<equipment slot="Item1" id="Item.northern_throwing_axe_1_t1" />
+				<equipment slot="Head" id="Item.nordic_helmet" />
+				<equipment slot="Body" id="Item.northern_brass_lamellar_over_mail" />
+				<equipment slot="Gloves" id="Item.northern_plated_gloves" />
+				<equipment slot="Leg" id="Item.northern_plated_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.sturgia_axe_4_t4" />
+				<equipment slot="Body" id="Item.northern_tunic" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_thunder_giant"
+		name="{=ce_thunder_giant}Thorgrim Thunder-Born"
+		level="45"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.sea_raiders"
+		occupation="Bandit">
+		<face>
+			<BodyProperties version="4" age="38" weight="1" build="1" key="00001406C01414C27788740C5598FA3C58DD3180B090DA078E6679877C84AFA801BB60130BCB1AF0000000000000000000000000000000000000000073F89003" />
+			<BodyPropertiesMax version="4" age="38" weight="1" build="1" key="00001406C01414C27788740C5598FA3C58DD3180B090DA078E6679877C84AFA801BB60130BCB1AF0000000000000000000000000000000000000000073F89003" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="330" />
+			<skill id="Riding" value="30" />
+			<skill id="OneHanded" value="330" />
+			<skill id="TwoHanded" value="280" />
+			<skill id="Polearm" value="200" />
+			<skill id="Bow" value="30" />
+			<skill id="Crossbow" value="30" />
+			<skill id="Throwing" value="250" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_mjolnir" />
+				<equipment slot="Body" id="Item.armored_baggy_trunks" />
+				<equipment slot="Gloves" id="Item.northern_brass_bracers" />
+				<equipment slot="Leg" id="Item.battania_fur_boots" />
+			</EquipmentRoster>
+			<EquipmentRoster civilian="true">
+				<equipment slot="Item0" id="Item.sturgia_axe_4_t4" />
+				<equipment slot="Body" id="Item.northern_tunic" />
+				<equipment slot="Leg" id="Item.leather_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The rich warlord who shows off the last starred orb. -->
+	<NPCCharacter
+		id="ce_gilded_warlord"
+		name="{=ce_gilded_warlord}Vasaro the Gilded"
+		age="48"
+		level="36"
+		default_group="Cavalry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.empire"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_empire" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="140" />
+			<skill id="Riding" value="200" />
+			<skill id="OneHanded" value="240" />
+			<skill id="TwoHanded" value="160" />
+			<skill id="Polearm" value="200" />
+			<skill id="Bow" value="60" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Throwing" value="100" />
+			<skill id="Tactics" value="150" />
+			<skill id="Leadership" value="200" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.aserai_noble_sword_4_t5" />
+				<equipment slot="Item1" id="Item.wide_heater_shield" />
+				<equipment slot="Head" id="Item.aserai_battle_crown" />
+				<equipment slot="Body" id="Item.desert_scale_armor" />
+				<equipment slot="Cape" id="Item.noble_pauldron_with_cape" />
+				<equipment slot="Gloves" id="Item.lamellar_plate_gauntlets" />
+				<equipment slot="Leg" id="Item.lamellar_plate_boots" />
+				<equipment slot="Horse" id="Item.noble_horse_southern" />
+				<equipment slot="HorseHarness" id="Item.imperial_scale_barding" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The khal Kozharo wants to fight. His Dothraki clothes are put on in the code. -->
+	<NPCCharacter
+		id="ce_khal_vharo"
+		name="{=ce_khal_vharo}Khal Vharo"
+		age="42"
+		level="42"
+		default_group="HorseArcher"
+		is_hidden_encyclopedia="true"
+		culture="Culture.khuzait"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_khuzait" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="200" />
+			<skill id="Riding" value="320" />
+			<skill id="OneHanded" value="300" />
+			<skill id="TwoHanded" value="160" />
+			<skill id="Polearm" value="220" />
+			<skill id="Bow" value="280" />
+			<skill id="Crossbow" value="20" />
+			<skill id="Throwing" value="120" />
+			<skill id="Tactics" value="200" />
+			<skill id="Leadership" value="250" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.steppe_war_bow" />
+				<equipment slot="Item1" id="Item.steppe_arrows" />
+				<equipment slot="Item2" id="Item.steppe_arrows" />
+				<equipment slot="Item3" id="Item.khuzait_sword_4_t4" />
+				<equipment slot="Body" id="Item.eastern_plated_leather" />
+				<equipment slot="Leg" id="Item.khuzait_curved_boots" />
+				<equipment slot="Horse" id="Item.noble_horse_eastern" />
+				<equipment slot="HorseHarness" id="Item.steppe_harness" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The master of the caravans in the woods. -->
+	<NPCCharacter
+		id="ce_caravan_master"
+		name="{=ce_caravan_master}Caravan Master"
+		age="45"
+		level="26"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.vlandia"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="120" />
+			<skill id="Riding" value="80" />
+			<skill id="OneHanded" value="130" />
+			<skill id="TwoHanded" value="60" />
+			<skill id="Polearm" value="90" />
+			<skill id="Bow" value="40" />
+			<skill id="Crossbow" value="90" />
+			<skill id="Throwing" value="40" />
+			<skill id="Tactics" value="60" />
+			<skill id="Leadership" value="80" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_sword_1_t2" />
+				<equipment slot="Item1" id="Item.wide_heater_shield" />
+				<equipment slot="Head" id="Item.merchants_hat" />
+				<equipment slot="Body" id="Item.leather_coat" />
+				<equipment slot="Gloves" id="Item.strapped_leather_bracers" />
+				<equipment slot="Leg" id="Item.turndown_leather_boots" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The lord who carries Hartsong. -->
+	<NPCCharacter
+		id="ce_hunting_lord"
+		name="{=ce_hunting_lord}Lord Ambrose Fenwick"
+		age="44"
+		level="36"
+		default_group="Ranged"
+		is_hidden_encyclopedia="true"
+		culture="Culture.vlandia"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="200" />
+			<skill id="Riding" value="180" />
+			<skill id="OneHanded" value="230" />
+			<skill id="TwoHanded" value="120" />
+			<skill id="Polearm" value="140" />
+			<skill id="Bow" value="290" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Throwing" value="60" />
+			<skill id="Tactics" value="150" />
+			<skill id="Leadership" value="180" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_hartsong" />
+				<equipment slot="Item1" id="Item.bodkin_arrows_a" />
+				<equipment slot="Item2" id="Item.bodkin_arrows_a" />
+				<equipment slot="Item3" id="Item.vlandia_noble_sword_3_t5" />
+				<equipment slot="Head" id="Item.nasalhelm_over_mail" />
+				<equipment slot="Body" id="Item.coat_of_plates_over_mail" />
+				<equipment slot="Cape" id="Item.noble_pauldron_with_cape" />
+				<equipment slot="Gloves" id="Item.lordly_mail_mitten" />
+				<equipment slot="Leg" id="Item.mail_chausses" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<!-- The Black Swordsman's old captain and the men who stand around him. -->
+	<NPCCharacter
+		id="ce_hawk_veteran"
+		name="{=ce_hawk_veteran}White Hawk Veteran"
+		level="26"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.vlandia"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="130" />
+			<skill id="Riding" value="60" />
+			<skill id="OneHanded" value="140" />
+			<skill id="TwoHanded" value="140" />
+			<skill id="Polearm" value="140" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Throwing" value="80" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_sword_4_t4" />
+				<equipment slot="Item1" id="Item.heavy_heater_shield" />
+				<equipment slot="Head" id="Item.visored_helmet_over_laced_coif" />
+				<equipment slot="Body" id="Item.white_coat_over_mail" />
+				<equipment slot="Cape" id="Item.scale_shoulder_armor" />
+				<equipment slot="Gloves" id="Item.reinforced_mail_mitten" />
+				<equipment slot="Leg" id="Item.mail_chausses" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_polearm_1_t5" />
+				<equipment slot="Item1" id="Item.vlandia_sword_2_t3" />
+				<equipment slot="Head" id="Item.peaked_helmet_over_mail_coif" />
+				<equipment slot="Body" id="Item.white_coat_over_mail" />
+				<equipment slot="Cape" id="Item.scale_shoulder_armor" />
+				<equipment slot="Gloves" id="Item.reinforced_mail_mitten" />
+				<equipment slot="Leg" id="Item.mail_chausses" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_mace_2_t4" />
+				<equipment slot="Item1" id="Item.tall_heater_shield" />
+				<equipment slot="Head" id="Item.visored_helmet_over_laced_coif" />
+				<equipment slot="Body" id="Item.white_coat_over_mail" />
+				<equipment slot="Cape" id="Item.scale_shoulder_armor" />
+				<equipment slot="Gloves" id="Item.reinforced_mail_mitten" />
+				<equipment slot="Leg" id="Item.mail_chausses" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_hawk_champion"
+		name="{=ce_hawk_champion}White Hawk Champion"
+		level="31"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.vlandia"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="180" />
+			<skill id="Riding" value="60" />
+			<skill id="OneHanded" value="220" />
+			<skill id="TwoHanded" value="220" />
+			<skill id="Polearm" value="220" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Throwing" value="80" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_noble_sword_2_t5" />
+				<equipment slot="Item1" id="Item.wide_heater_shield" />
+				<equipment slot="Head" id="Item.full_helm_over_mail_coif" />
+				<equipment slot="Body" id="Item.coat_of_plates_over_mail" />
+				<equipment slot="Cape" id="Item.noble_pauldron" />
+				<equipment slot="Gloves" id="Item.lordly_mail_mitten" />
+				<equipment slot="Leg" id="Item.strapped_mail_chausses" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_2hsword_2_t5" />
+				<equipment slot="Head" id="Item.visored_helmet_over_mail_coif" />
+				<equipment slot="Body" id="Item.coat_of_plates_over_mail" />
+				<equipment slot="Cape" id="Item.noble_pauldron" />
+				<equipment slot="Gloves" id="Item.lordly_mail_mitten" />
+				<equipment slot="Leg" id="Item.strapped_mail_chausses" />
+			</EquipmentRoster>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.vlandia_mace_3_t5" />
+				<equipment slot="Item1" id="Item.heavy_heater_shield" />
+				<equipment slot="Head" id="Item.full_helm_over_mail_coif" />
+				<equipment slot="Body" id="Item.coat_of_plates_over_mail" />
+				<equipment slot="Cape" id="Item.noble_pauldron" />
+				<equipment slot="Gloves" id="Item.lordly_mail_mitten" />
+				<equipment slot="Leg" id="Item.strapped_mail_chausses" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_hawk_captain"
+		name="{=ce_hawk_captain}Griffard the White Hawk"
+		age="32"
+		level="42"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.vlandia"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_vlandia" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="270" />
+			<skill id="Riding" value="60" />
+			<skill id="OneHanded" value="290" />
+			<skill id="TwoHanded" value="290" />
+			<skill id="Polearm" value="200" />
+			<skill id="Bow" value="20" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Throwing" value="80" />
+			<skill id="Tactics" value="220" />
+			<skill id="Leadership" value="250" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.ce_dragon_slayer" />
+				<equipment slot="Head" id="Item.western_crowned_plated_helmet" />
+				<equipment slot="Body" id="Item.sturgian_fortified_armor" />
+				<equipment slot="Cape" id="Item.noble_pauldron_with_cape" />
+				<equipment slot="Gloves" id="Item.lordly_mail_mitten" />
+				<equipment slot="Leg" id="Item.strapped_mail_chausses" />
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>

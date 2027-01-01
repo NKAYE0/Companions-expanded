@@ -41,7 +41,7 @@ namespace CompanionsExpanded
         [SaveableField(5)]
         private bool _isInsulted;
 
-        public LordBattleQuest(Hero elizabeth, Settlement town) : base("ce_elizabeth_lord", elizabeth, 0)
+        public LordBattleQuest(Hero elizabeth, Settlement town) : base(Dated("ce_elizabeth_lord"), elizabeth, 0)
         {
             _town = town;
         }
@@ -69,7 +69,7 @@ namespace CompanionsExpanded
         {
             StartQuest();
             Muster();
-            AddLog(Text("log_start").SetTextVariable("TOWN", _town.EncyclopediaLinkWithName));
+            AddQuietLog(Text("log_start").SetTextVariable("TOWN", _town.EncyclopediaLinkWithName));
         }
 
         // Puts the army on the map, or back to full strength if it is already there.
@@ -154,7 +154,7 @@ namespace CompanionsExpanded
         private void End(string log)
         {
             MobileParty army = _army;
-            AddLog(Text(log));
+            AddQuietLog(Text(log));
             CompleteQuestWithSuccess();
             QuestArmy.Disband(army);
             QuestArmy.Gorse.ReleaseLeader();

@@ -375,4 +375,76 @@
 			<Material id="Iron2" count="1" />
 		</Materials>
 	</CraftingPiece>
+	<!-- Moon Tide, the blue katana. -->
+	<CraftingPiece id="ce_moon_tide_blade" name="{=ce_moon_tide_piece_blade}Moon Tide Blade" tier="5" piece_type="Blade" mesh="ce_moon_tide_blade" culture="Culture.khuzait" length="87.00" weight="0.45" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_moon_tide_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="3.35" />
+			<Swing damage_type="Cut" damage_factor="9.33" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_moon_tide_handle" name="{=ce_moon_tide_piece_handle}Moon Tide Handle" tier="5" piece_type="Handle" mesh="ce_moon_tide_handle" culture="Culture.khuzait" length="30.90" weight="0.12" is_hidden="true">
+		<BuildData piece_offset="-2.45" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="3" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- Tidebreaker, the trident. -->
+	<CraftingPiece id="ce_trident_head" name="{=ce_trident_piece_head}Tidebreaker Head" tier="5" piece_type="Blade" mesh="ce_trident_head" culture="Culture.empire" distance_to_next_piece="44.41" distance_to_previous_piece="17.1" weight="0.12" excluded_item_usage_features="swing" is_hidden="true">
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_spear_b">
+			<Thrust damage_type="Pierce" damage_factor="10.7" />
+		</BladeData>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_trident_handle" name="{=ce_trident_piece_handle}Tidebreaker Handle" tier="5" piece_type="Handle" mesh="ce_trident_handle" culture="Culture.empire" length="179.0" weight="1.15" item_holster_pos_shift="0,0,-0.43" is_hidden="true">
+		<BuildData piece_offset="59" next_piece_offset="0" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- Mjolnir. -->
+	<CraftingPiece id="ce_mjolnir_head" name="{=ce_mjolnir_piece_head}Mjolnir Head" tier="5" piece_type="Blade" mesh="ce_mjolnir_head" culture="Culture.sturgia" distance_to_next_piece="13.62" distance_to_previous_piece="4.3" weight="1.9" excluded_item_usage_features="thrust" is_hidden="true">
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_mace_a">
+			<Swing damage_type="Blunt" damage_factor="13.2" />
+		</BladeData>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_mjolnir_handle" name="{=ce_mjolnir_piece_handle}Mjolnir Handle" tier="5" piece_type="Handle" mesh="ce_mjolnir_handle" culture="Culture.sturgia" length="39.0" weight="1.3" item_holster_pos_shift="0,0,0.12" is_hidden="true">
+		<BuildData piece_offset="9.6" next_piece_offset="0" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<!-- The Sultan's Wrath. -->
+	<CraftingPiece id="ce_sultans_wrath_blade" name="{=ce_sultans_wrath_piece_blade}The Sultan's Wrath Blade" tier="5" piece_type="Blade" mesh="ce_sultans_wrath_blade" culture="Culture.aserai" length="97.90" weight="0.7" is_hidden="true">
+		<BuildData previous_piece_offset="0" />
+		<BladeData stack_amount="3" physics_material="metal_weapon" body_name="bo_sword_one_handed" holster_mesh="ce_sultans_wrath_scabbard">
+			<Thrust damage_type="Pierce" damage_factor="2.3" />
+			<Swing damage_type="Cut" damage_factor="5.35" />
+		</BladeData>
+		<Flags>
+			<Flag name="Civilian" type="ItemFlags" />
+		</Flags>
+		<Materials>
+			<Material id="Iron6" count="1" />
+		</Materials>
+	</CraftingPiece>
+	<CraftingPiece id="ce_sultans_wrath_handle" name="{=ce_sultans_wrath_piece_handle}The Sultan's Wrath Handle" tier="5" piece_type="Handle" mesh="ce_sultans_wrath_handle" culture="Culture.aserai" length="13.50" weight="0.35" is_hidden="true">
+		<BuildData piece_offset="0.5" next_piece_offset="0" previous_piece_offset="0" />
+		<StatContributions armor_bonus="2" />
+		<Materials>
+			<Material id="Iron2" count="1" />
+		</Materials>
+	</CraftingPiece>
 </CraftingPieces>

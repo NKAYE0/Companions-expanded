@@ -228,7 +228,7 @@ namespace CompanionsExpanded
             PlayerEncounter.StartBattle();
             GameMenu.ActivateGameMenu(AfterMenu);
             _isStarting = true;
-            CampaignMission.OpenSiegeLordsHallFightMission(FindHall(quest.Place), troops.ToFlattenedRoster());
+            FeastHall.Open(() => CampaignMission.OpenSiegeLordsHallFightMission(FindHall(quest.Place), troops.ToFlattenedRoster()));
         }
 
         private static string FindHall(Settlement town)
@@ -243,6 +243,7 @@ namespace CompanionsExpanded
             if (!_isStarting)
                 return;
             _isStarting = false;
+            FeastHall.AddTo(mission);
             mission.AddMissionBehavior(new FeastTimer());
         }
 

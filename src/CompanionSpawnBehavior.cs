@@ -15,7 +15,8 @@ namespace CompanionsExpanded
     internal class CompanionSpawnBehavior : CampaignBehaviorBase
     {
         private string _spawnedIds = "";
-        private bool _checkedThisSession;
+        // Nobody is tried twice after something went wrong.
+        private readonly HashSet<string> _failedIds = new HashSet<string>();
 
         public static CompanionSpawnBehavior Current => Campaign.Current?.GetCampaignBehavior<CompanionSpawnBehavior>();
 
@@ -43,26 +44,25 @@ namespace CompanionsExpanded
 
         private void OnDailyTick()
         {
-            if (!_checkedThisSession)
-                SpawnMissingCompanions();
             RemoveHiddenCompanions();
+            SpawnMissingCompanions();
         }
 
         // Takes companions who should not be seen out of the taverns. Anyone already hired stays.
         private void RemoveHiddenCompanions()
         {
-            foreach (CompanionLoadout loadout in CompanionLoadouts.All.Where(l => !l.IsEnabled || l.JoinsWithPartner))
+            foreach (CompanionLoadout loadout in CompanionLoadouts.All.Where(l => !l.IsEnabled || l.JoinsWithPartner || l.IsHeldBack))
             {
                 Hero hero = CompanionLoadouts.FindHero(loadout.Id);
                 // Someone who joins with a partner is only hidden while that partner can still be hired.
-                if (loadout.IsEnabled && hero != null && CompanionLoadouts.FindHireablePartner(hero) == null)
+                if (loadout.IsEnabled && !loadout.IsHeldBack && hero != null && CompanionLoadouts.FindHireablePartner(hero) == null)
                     continue;
                 if (hero == null || !CompanionLoadouts.IsHireable(hero) || hero.CurrentSettlement == null || hero.CurrentSettlement == Hero.MainHero.CurrentSettlement)
                     continue;
                 try
                 {
                     KillCharacterAction.ApplyByRemove(hero, false, true);
-                    // Forgetting them lets them appear again if they are switched back on or their partner is hired.
+                    // Forgetting them lets them appear again once the reason is gone.
                     _spawnedIds = string.Join(";", _spawnedIds.Split(';').Where(id => id != loadout.Id));
                 }
                 catch (Exception e)
@@ -75,25 +75,29 @@ namespace CompanionsExpanded
         // Creates every companion who has not appeared in this campaign yet.
         private void SpawnMissingCompanions()
         {
-            if (_checkedThisSession)
-                return;
-            _checkedThisSession = true;
-
             HashSet<string> spawned = new HashSet<string>(_spawnedIds.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries));
+            bool isFirst = spawned.Count == 0;
             int added = 0;
             foreach (CompanionLoadout loadout in CompanionLoadouts.All)
             {
-                if (!loadout.IsEnabled || loadout.JoinsWithPartner || spawned.Contains(loadout.Id))
+                if (!loadout.IsEnabled || loadout.JoinsWithPartner || loadout.IsHeldBack || spawned.Contains(loadout.Id) || _failedIds.Contains(loadout.Id))
                     continue;
                 try
                 {
                     if (!Spawn(loadout))
+                    {
+                        _failedIds.Add(loadout.Id);
                         continue;
+                    }
                     spawned.Add(loadout.Id);
-                    added++;
+                    if (loadout.MinLevel > 0 && !isFirst)
+                        Announce(CompanionLoadouts.FindHero(loadout.Id));
+                    else
+                        added++;
                 }
                 catch (Exception e)
                 {
+                    _failedIds.Add(loadout.Id);
                     SubModule.Log("could not create " + loadout.Id + ": " + e);
                 }
             }
@@ -105,6 +109,16 @@ namespace CompanionsExpanded
                 message.SetTextVariable("COUNT", added);
                 InformationManager.DisplayMessage(new InformationMessage(message.ToString(), Colors.Yellow));
             }
+        }
+
+        // Tells the player where a strong companion has turned up.
+        private static void Announce(Hero hero)
+        {
+            if (hero?.CurrentSettlement == null)
+                return;
+            TextObject message = new TextObject("{=ce_strong_arrived}Your name is known far and wide. {NAME} has been seen in {TOWN}.");
+            message.SetTextVariable("NAME", hero.Name).SetTextVariable("TOWN", hero.CurrentSettlement.Name);
+            InformationManager.DisplayMessage(new InformationMessage(message.ToString(), Colors.Yellow));
         }
 
         // True for someone who has not appeared yet and will come along when their partner is hired.

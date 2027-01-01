@@ -741,7 +741,7 @@
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.ce_dragon_slayer" />
+				<equipment slot="Item0" id="Item.battania_2hsword_3_t3" />
 				<equipment slot="Body" id="Item.ce_swordsman_armour" />
 				<equipment slot="Gloves" id="Item.ce_swordsman_bracers" />
 				<equipment slot="Leg" id="Item.leather_cavalier_boots" />

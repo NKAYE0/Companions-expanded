@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
-using TaleWorlds.CampaignSystem.MapEvents;
+using TaleWorlds.CampaignSystem.Encounters;
 using TaleWorlds.CampaignSystem.Extensions;
+using TaleWorlds.CampaignSystem.MapEvents;
+using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
@@ -11,13 +13,17 @@ using TaleWorlds.Localization;
 namespace CompanionsExpanded
 {
     // Runs Bulma's two quests: the starred orbs and the training area.
-    internal class BulmaQuestBehavior : CampaignBehaviorBase
+    internal class BulmaQuestBehavior : CampaignBehaviorBase, IReplayable
     {
         private const string BulmaId = "ce_bulma";
         private const string TextGroup = "ce_orb";
+        private const float CheckEvery = 0.2f;
 
         // What is left to say about the last hideout once the player is back on the map.
         private TextObject _news;
+        private bool _hasTalked;
+        private bool _hasFailed;
+        private float _sinceCheck;
         private bool _hasWished;
         private bool _hasTrained;
 
@@ -25,11 +31,37 @@ namespace CompanionsExpanded
 
         private static TrainingQuest Training => CompanionQuest.Running<TrainingQuest>();
 
+        public IEnumerable<QuestReplay> Replays => new[]
+        {
+            new QuestReplay(BulmaId, QuestText.Find(TextGroup, "title"), () => Reset(false)),
+            new QuestReplay(BulmaId, QuestText.Find(TextGroup, "train_title"), () => Reset(true))
+        };
+
+        // "hasWished" is true to go straight to the training area.
+        private void Reset(bool hasWished)
+        {
+            StarOrbsQuest orbs = Orbs;
+            if (orbs != null)
+            {
+                orbs.CompleteQuestWithCancel();
+                orbs.SendConvoyAway();
+            }
+            Training?.CompleteQuestWithCancel();
+            StarOrbsQuest.LoseOrbs();
+            _hasWished = hasWished;
+            _hasTrained = false;
+            _news = null;
+            _hasTalked = false;
+            _hasFailed = false;
+        }
+
         public override void RegisterEvents()
         {
             CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
             CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, () => Try(WatchCompanion));
+            CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, () => Try(RefillConvoy));
             CampaignEvents.TickEvent.AddNonSerializedListener(this, OnTick);
+            CampaignEvents.MapEventEnded.AddNonSerializedListener(this, battle => Try(() => OnBattleEnded(battle)));
             CampaignEvents.OnHideoutBattleCompletedEvent.AddNonSerializedListener(this, OnHideoutBattleCompleted);
             CampaignEvents.PlayerInventoryExchangeEvent.AddNonSerializedListener(this, (bought, sold, isTrading) => Try(() => Training?.ShowProgress()));
         }
@@ -67,7 +99,7 @@ namespace CompanionsExpanded
             Try(() =>
             {
                 StarOrbsQuest quest = Orbs;
-                if (quest == null || !quest.HasCompanion || quest.HasAll || !battle.MapEvent.IsPlayerMapEvent || winner != BattleSideEnum.Attacker)
+                if (quest == null || !quest.HasCompanion || quest.HasAll || quest.HasNews || quest.IsHuntingWarlord || !battle.MapEvent.IsPlayerMapEvent || winner != BattleSideEnum.Attacker)
                     return;
                 ItemObject orb = quest.Search();
                 _news = orb == null ? QuestText.Find(TextGroup, "nothing")
@@ -77,21 +109,82 @@ namespace CompanionsExpanded
 
         private void OnTick(float dt)
         {
-            if (_news == null || !QuestMap.IsFree())
+            _sinceCheck += dt;
+            if (_hasFailed || _sinceCheck < CheckEvery)
                 return;
-            TextObject news = _news;
-            _news = null;
-            Try(() => MBInformationManager.AddQuickInformation(news, 0, Orbs?.QuestGiver?.CharacterObject));
+            _sinceCheck = 0f;
+            try
+            {
+                CheckMap();
+            }
+            catch (Exception e)
+            {
+                // Stops trying until the save is loaded again.
+                _hasFailed = true;
+                SubModule.Log("the hunt for the orbs failed: " + e);
+            }
+        }
+
+        private void CheckMap()
+        {
+            StarOrbsQuest quest = Orbs;
+            if (quest?.IsHuntingWarlord == true)
+                GuideConvoy(quest.Convoy);
+            if (!QuestMap.IsFree())
+                return;
+            if (_news != null)
+            {
+                MBInformationManager.AddQuickInformation(_news, 0, quest?.QuestGiver?.CharacterObject);
+                _news = null;
+            }
+            if (quest == null)
+                return;
+            if (!quest.HasNews)
+                _hasTalked = false;
+            else if (!_hasTalked && QuestDialogue.IsHere(quest.QuestGiver, BulmaId))
+            {
+                _hasTalked = true;
+                QuestMap.Talk(quest.QuestGiver);
+            }
+            if (!quest.HasNews && !quest.IsHuntingWarlord)
+                quest.SendConvoyAway();
+        }
+
+        private static void GuideConvoy(MobileParty convoy)
+        {
+            if (convoy != null && convoy.IsActive && convoy.MapEvent == null && PlayerEncounter.Current == null)
+                QuestArmy.Convoy.Hunt(convoy, StarOrbsQuest.Home);
+        }
+
+        // The warlord replaces his losses, so he has to be beaten in one battle.
+        private static void RefillConvoy()
+        {
+            StarOrbsQuest quest = Orbs;
+            if (quest?.IsHuntingWarlord == true && PlayerEncounter.Current == null && quest.Convoy?.MapEvent == null)
+                quest.Muster();
+        }
+
+        private void OnBattleEnded(MapEvent battle)
+        {
+            StarOrbsQuest quest = Orbs;
+            if (quest?.Convoy == null || !quest.IsHuntingWarlord || !battle.IsPlayerMapEvent || !battle.HasWinner || battle.WinningSide != battle.PlayerSide
+                || !battle.InvolvedParties.Contains(quest.Convoy.Party))
+                return;
+            ItemObject orb = quest.BeatWarlord();
+            if (orb != null)
+                _news = QuestText.Find(TextGroup, "found_convoy").SetTextVariable("ORB", orb.Name);
         }
 
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
             QuestDialogue lines = new QuestDialogue(starter, TextGroup, BulmaId, text => text
                 .SetTextVariable("COUNT", Orbs?.FoundCount ?? 0)
+                .SetTextVariable("PLACE", StarOrbsQuest.DescribeHome())
                 .SetTextVariable("WEAPON", Shenron.Weapon.IsEmpty ? TextObject.GetEmpty() : Shenron.Weapon.GetModifiedItemName())
                 .SetTextVariable("MATERIALS", TrainingQuest.Materials.FullList)
                 .SetTextVariable("MISSING", TrainingQuest.Materials.MissingList));
             AddOrbHunt(lines);
+            AddWarlord(lines);
             AddWish(lines);
             AddTraining(lines);
         }
@@ -101,7 +194,27 @@ namespace CompanionsExpanded
             lines.AddOffer(() => !_hasWished && Orbs == null, () => new StarOrbsQuest(Hero.OneToOneConversationHero).Begin());
             lines.Player("remind", QuestDialogue.MainOptions, "ce_reminded", () => lines.IsTalking && Orbs?.HasAll == false);
             lines.Npc("reminded_lost", "ce_reminded", QuestDialogue.MainOptions, () => Orbs?.HasFoundAll == true);
-            lines.Npc("reminded", "ce_reminded", QuestDialogue.MainOptions, () => Orbs?.HasFoundAll == false);
+            lines.Npc("reminded", "ce_reminded", QuestDialogue.MainOptions, () => Orbs?.HasFoundAll == false && !Orbs.IsHuntingWarlord);
+            lines.Npc("reminded_convoy", "ce_reminded", QuestDialogue.MainOptions, () => Orbs?.IsHuntingWarlord == true);
+        }
+
+        // With six orbs found, Bulma knows who has the last one.
+        private static void AddWarlord(QuestDialogue lines)
+        {
+            lines.Npc("six_news", QuestDialogue.Start, "ce_six_first", () => lines.IsTalking && Orbs?.HasNews == true);
+            lines.Player("six_first", "ce_six_first", "ce_six_good");
+            lines.Npc("six_good", "ce_six_good", "ce_six_then");
+            lines.Player("six_then", "ce_six_then", "ce_six_bad");
+            lines.Npc("six_bad", "ce_six_bad", "ce_six_guards");
+            lines.Npc("six_guards", "ce_six_guards", "ce_six_answer");
+            lines.Player("six_accept", "ce_six_answer", "ce_six_accepted");
+            lines.Npc("six_accepted", "ce_six_accepted", QuestDialogue.Close, null, () => Later.Run(() => Orbs?.HuntWarlord()));
+
+            lines.Npc("warlord", QuestDialogue.Start, "ce_warlord", () => CharacterObject.OneToOneConversationCharacter?.StringId == QuestArmy.Convoy.LeaderId && Orbs?.IsHuntingWarlord == true);
+            lines.Player("warlord_take", "ce_warlord", "ce_warlord_angry");
+            lines.Npc("warlord_angry", "ce_warlord_angry", QuestDialogue.Close);
+            lines.Player("warlord_leave", "ce_warlord", "ce_warlord_left");
+            lines.Npc("warlord_left", "ce_warlord_left", QuestDialogue.Close, null, () => PlayerEncounter.LeaveEncounter = true);
         }
 
         private void AddWish(QuestDialogue lines)

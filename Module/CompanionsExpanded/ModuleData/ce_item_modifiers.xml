@@ -11,7 +11,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_melee"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="7"
@@ -21,7 +21,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_bow"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="7"
@@ -32,7 +32,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_crossbow"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="4"
@@ -43,7 +43,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_sling"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="4"
@@ -54,7 +54,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_arrows"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="3"
@@ -64,7 +64,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_bolts"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="3"
@@ -74,7 +74,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_sling_stones"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="3"
@@ -84,7 +84,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_throwing_axe"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		stack_count="4"
@@ -94,7 +94,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_throwing_knife"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		stack_count="4"
@@ -104,7 +104,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_javelin"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		damage="3"
@@ -115,7 +115,7 @@
 	<ItemModifier
 		modifier_group="ItemModifierGroup.ce_shenron"
 		id="ce_shenron_shield"
-		name="{=ce_shenron_name}Shenron {ITEMNAME}"
+		name="{=ce_shenron_name}Dragon-Blessed {ITEMNAME}"
 		loot_drop_score="0"
 		production_drop_score="0"
 		hit_points="210"

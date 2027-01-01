@@ -85,8 +85,11 @@ namespace CompanionsExpanded
                 Option(AskResetAll, "{=ce_tool_reset_all}Set all companions to default gear and appearance"),
                 Option(PickCampToMove, "{=ce_tool_camp}Move a quest's camp to the nearest hideout"),
                 Option(PickPlaceToVisit, "{=ce_tool_camp_go}Take me to a quest's location"),
-                Option(PickTrustToEarn, "{=ce_tool_trust}Complete the first part of a running quest")
+                Option(PickTrustToEarn, "{=ce_tool_trust}Complete the first part of a running quest"),
+                Option(PickQuestsToReset, "{=ce_tool_replay}Reset quests so they can be played again")
             };
+            if (CompanionLoadouts.IsRotActive)
+                options.Insert(3, Option(EditAemon, "{=ce_tool_aemon}Change Maester Aemon's looks"));
             if (CompanionLoadouts.IsWarSailsActive)
                 options.Add(Option(PickPrizeShip, "{=ce_tool_ship}Choose the ship won in Man O' War"));
             Ask("{=ce_tool_title}Companion setup", "{=ce_tool_text}To change gear, close this and use your inventory screen. In cheat mode it lists every item in the game.",
@@ -150,6 +153,11 @@ namespace CompanionsExpanded
             {
                 Game.Current.GameStateManager.PushState(Game.Current.GameStateManager.CreateState<CompanionLooksState>(heroes[0]));
             });
+        }
+
+        private static void EditAemon()
+        {
+            Game.Current.GameStateManager.PushState(Game.Current.GameStateManager.CreateState<CompanionLooksState>(QuestPeople.Find(QuestPeople.Aemon)));
         }
 
         private static void PickReset()
@@ -251,7 +259,7 @@ namespace CompanionsExpanded
         {
             Settlement camp = QuestCamps.FindNearest(hunt, MobileParty.MainParty.GetPosition2D);
             if (hunt.Quest?.IsProving == false)
-                Say(new TextObject("{=ce_tool_camp_busy2}You have already been told where that camp is. Load a save from before that to move it."), false);
+                Say(new TextObject("{=ce_tool_camp_busy3}You have already been told where that camp is. Reset that quest first, then move it."), false);
             else if (camp == null)
                 Say(new TextObject("{=ce_tool_camp_none}There is no place for that quest on this map."), false);
             else if (QuestCamps.Choose(hunt.Key, camp))
@@ -278,7 +286,71 @@ namespace CompanionsExpanded
             if (options.Count == 0)
                 Say(new TextObject("{=ce_tool_trust_none4}No quest has a first part left to skip. Start a quest first, or hire a companion who has one."), false);
             else
-                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text4}Jack, Takeshi and Willim speak to you as soon as you are back on the map. John Silver, the Ashen Ghost and Daryl wait for you to talk to them. For Bulma and Flokmar, you get the materials they need.", options, 1, picked => ((Action)picked[0].Identifier)());
+                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text8}Jack, Takeshi and Willim speak to you as soon as you are back on the map. John Silver, the Ashen Ghost and Daryl wait for you to talk to them. For Bulma's training area and Flokmar's boat you get the materials, Flokmar's battles count as won, and so do Kozharo's and the Black Swordsman's enemies. For the starred orbs you get the first six, and the last one if you pick it again.", options, 1, picked => ((Action)picked[0].Identifier)());
+        }
+
+        // Picks whose quests start over. Companions who have died cannot give theirs again.
+        private static void PickQuestsToReset()
+        {
+            if (!QuestMap.IsFree())
+            {
+                Say(new TextObject("{=ce_tool_leave}Leave this settlement first, then try again."), false);
+                return;
+            }
+            List<IGrouping<string, QuestReplay>> lines = QuestReplay.FindAll();
+            List<InquiryElement> options = new List<InquiryElement>
+            {
+                Option(() => ResetAllQuests(lines), "{=ce_tool_replay_all}Every companion, from their first quest")
+            };
+            foreach (IGrouping<string, QuestReplay> line in lines)
+            {
+                Hero hero = CompanionLoadouts.FindHero(line.Key);
+                options.Add(new InquiryElement((Action)(() => PickQuestToReplay(line)), QuestReplay.NameOf(line.Key).ToString(),
+                    hero == null ? null : new CharacterImageIdentifier(CharacterCode.CreateFrom(hero.CharacterObject)), hero != null,
+                    hero != null ? null : new TextObject("{=ce_tool_replay_dead}They have died or left for good. Load an earlier save to play their quests again.").ToString()));
+            }
+            Ask("{=ce_tool_replay_title}Whose quests should start over?", "{=ce_tool_replay_text}Progress in their running quest is lost. You keep every reward you already have, and you can earn them again.",
+                options, 1, picked => ((Action)picked[0].Identifier)());
+        }
+
+        // Asks which quest to go back to when a companion has more than one.
+        private static void PickQuestToReplay(IGrouping<string, QuestReplay> line)
+        {
+            List<InquiryElement> options = line.Select(r => new InquiryElement((Action)(() => ResetQuest(r)), r.Title.ToString(), null)).ToList();
+            if (options.Count == 1)
+                ResetQuest(line.First());
+            else
+                Ask("{=ce_tool_replay_from}Start again from which quest?", "{=ce_tool_replay_from_text}The quests before it count as done, and the ones after it can be played again too.",
+                    options, 1, picked => ((Action)picked[0].Identifier)());
+        }
+
+        private static void ResetQuest(QuestReplay quest)
+        {
+            quest.Restart();
+            bool isHere = CompanionLoadouts.FindHero(quest.CompanionId) is Hero hero && QuestDialogue.IsHere(hero, quest.CompanionId);
+            Say(new TextObject(isHere ? "{=ce_tool_replayed}{QUEST} can be played again." : "{=ce_tool_replayed_away}{QUEST} can be played again once {NAME} is in your party.")
+                .SetTextVariable("QUEST", quest.Title).SetTextVariable("NAME", QuestReplay.NameOf(quest.CompanionId)), true);
+        }
+
+        private static void ResetAllQuests(List<IGrouping<string, QuestReplay>> lines)
+        {
+            int done = 0, failed = 0;
+            foreach (IGrouping<string, QuestReplay> line in lines.Where(l => CompanionLoadouts.FindHero(l.Key) != null))
+            {
+                try
+                {
+                    line.First().Restart();
+                    done++;
+                }
+                catch (Exception e)
+                {
+                    failed++;
+                    SubModule.Log("could not reset the quests of " + line.Key + ": " + e);
+                }
+            }
+            Say(new TextObject("{=ce_tool_replayed_all}The quests of {COUNT} companions can be played again.").SetTextVariable("COUNT", done), true);
+            if (failed > 0)
+                Say(new TextObject("{=ce_tool_replay_failed}{COUNT} companions' quests could not be reset. The details are in the game's log file.").SetTextVariable("COUNT", failed), false);
         }
 
         // Copies one of the player's own ships, upgrades included.

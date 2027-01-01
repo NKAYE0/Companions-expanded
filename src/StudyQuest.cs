@@ -19,7 +19,7 @@ namespace CompanionsExpanded
         [SaveableField(1)]
         private Settlement _town;
 
-        public StudyQuest(Hero edric, Settlement town) : base("ce_edric_studies_" + (int)CampaignTime.Now.ToHours, edric, 0)
+        public StudyQuest(Hero edric, Settlement town) : base(Dated("ce_edric_studies"), edric, 0)
         {
             _town = town;
         }
@@ -39,7 +39,7 @@ namespace CompanionsExpanded
         {
             StartQuest();
             AddTrackedObject(_town);
-            AddLog(Text("log_start").SetTextVariable("TOWN", _town.EncyclopediaLinkWithName).SetTextVariable("COST", Cost.ToString("N0")));
+            AddQuietLog(Text("log_start").SetTextVariable("TOWN", _town.EncyclopediaLinkWithName).SetTextVariable("COST", Cost.ToString("N0")));
         }
 
         // Pays for the books and teaches Edric what is in them.
@@ -47,7 +47,7 @@ namespace CompanionsExpanded
         {
             Hero edric = QuestGiver;
             GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, null, Cost);
-            AddLog(Text("log_done"));
+            AddQuietLog(Text("log_done"));
             CompleteQuestWithSuccess();
 
             foreach (KeyValuePair<SkillObject, int> lesson in Lessons)

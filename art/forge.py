@@ -368,7 +368,7 @@ class Atlas:
         hx, hy = np.gradient(h, axis=1), (down - up) / 2
         n = np.stack([-hx, hy, np.ones_like(h)], 2)
         if getattr(c, "lean", None) is not None:
-            n = c.lean.copy()   # directions read from a sculpted shape
+            n = c.lean + np.stack([-hx, hy, np.zeros_like(h)], 2)   # directions read from a sculpted shape
         n /= np.linalg.norm(n, axis=2, keepdims=True)
         self.colour[box], self.normal[box] = c.colour[:, a:b], n[:, a:b]
         self.surface[box] = np.stack([c.metal, 1 - c.rough, c.shade], 2)[:, a:b]

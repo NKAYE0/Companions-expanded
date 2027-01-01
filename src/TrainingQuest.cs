@@ -18,7 +18,7 @@ namespace CompanionsExpanded
         [SaveableField(1)]
         private bool _isBuilt;
 
-        public TrainingQuest(Hero bulma) : base("ce_training_area_" + (int)CampaignTime.Now.ToHours, bulma, 0)
+        public TrainingQuest(Hero bulma) : base(Dated("ce_training_area"), bulma, 0)
         {
         }
 
@@ -34,7 +34,7 @@ namespace CompanionsExpanded
         public void Begin()
         {
             StartQuest();
-            AddLog(Text("train_log_start").SetTextVariable("MATERIALS", Materials.FullList));
+            AddQuietLog(Text("train_log_start").SetTextVariable("MATERIALS", Materials.FullList));
             TrackMaterials(Materials, "train_log_item");
         }
 
@@ -71,7 +71,7 @@ namespace CompanionsExpanded
         // Ends the quest before the skill goes up, so it can only happen once.
         public void Train(SkillObject skill)
         {
-            AddLog(Text("train_log_done").SetTextVariable("SKILL", skill.Name).SetTextVariable("BOOST", Boost));
+            AddQuietLog(Text("train_log_done").SetTextVariable("SKILL", skill.Name).SetTextVariable("BOOST", Boost));
             CompleteQuestWithSuccess();
             Hero.MainHero.HeroDeveloper.ChangeSkillLevel(skill, Boost, true);
             ChangeRelationAction.ApplyPlayerRelation(QuestGiver, 10);

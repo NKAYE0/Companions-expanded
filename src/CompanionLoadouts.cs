@@ -15,6 +15,8 @@ namespace CompanionsExpanded
     {
         public string Id;
         public int Price;
+        // The level the player needs before this companion appears. 0 for everyone else.
+        public int MinLevel;
         public string RotCulture;
         public string PartnerId;
         public bool IsEnabled;
@@ -23,6 +25,9 @@ namespace CompanionsExpanded
         public uint? HairColor;
         public readonly Dictionary<EquipmentIndex, string> RotBattle = new Dictionary<EquipmentIndex, string>();
         public readonly Dictionary<EquipmentIndex, string> RotCivilian = new Dictionary<EquipmentIndex, string>();
+
+        // True while the player is not strong enough for this companion.
+        public bool IsHeldBack => ModSettings.LimitStrongCompanions && Hero.MainHero.Level < MinLevel;
 
         public CharacterObject Template => MBObjectManager.Instance.GetObject<CharacterObject>(Id);
     }
@@ -64,6 +69,7 @@ namespace CompanionsExpanded
                         JoinsWithPartner = node.GetAttribute("joins_with_partner") == "true",
                         HairColor = ReadColor(node.GetAttribute("hair_color"))
                     };
+                    int.TryParse(node.GetAttribute("min_level"), out loadout.MinLevel);
                     // Realm of Thrones companions cost far more, so prices are raised to match.
                     if (IsRotActive && int.TryParse(node.GetAttribute("rot_price"), out int rotPrice))
                         loadout.Price = rotPrice;

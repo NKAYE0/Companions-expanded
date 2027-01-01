@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -23,6 +24,10 @@ namespace CompanionsExpanded
 
         [SaveableField(3)]
         private bool _isFriend;
+
+        // True once the player has the ship, so she is only given once.
+        [SaveableField(4)]
+        private bool _hasShip;
 
         public ManOWarQuest(Hero silver, Settlement camp) : base("ce_man_o_war", silver, camp, 0)
         {
@@ -68,7 +73,7 @@ namespace CompanionsExpanded
             else if (HasProven && !_isFriend)
             {
                 _isFriend = true;
-                AddLog(Text("log_proven"));
+                AddQuietLog(Text("log_proven"));
                 Announce("respected");
             }
         }
@@ -78,9 +83,23 @@ namespace CompanionsExpanded
             MBInformationManager.AddQuickInformation(Text(id), 0, QuestGiver.CharacterObject);
         }
 
-        // The player sails off in the ship. If Silver is gone, she waits in a harbour instead.
+        // The player sails off in the ship straight after the fight.
+        public override void Return()
+        {
+            TakeShip();
+        }
+
         protected override void GiveReward()
         {
+            TakeShip();
+        }
+
+        // If Silver is gone, the ship waits in a harbour instead.
+        private void TakeShip()
+        {
+            if (_hasShip)
+                return;
+            _hasShip = true;
             PrizeShip.Give(PrizeShip.Warship, Text("ship"), HasCompanion);
         }
     }
@@ -90,6 +109,18 @@ namespace CompanionsExpanded
     {
         public const string Imperial = "ce_ship_captain";
         public const string Velaryon = "ce_ship_captain_rot";
+        public const string Guard = "ce_ship_guard";
+
+        private const string VelaryonClan = "clan_empire_west_6";
+        private const string ImperialCulture = "empire";
+
+        // The banner of House Velaryon, or of the empire without Realm of Thrones.
+        public static Banner FindBanner()
+        {
+            return CompanionLoadouts.IsRotActive
+                ? Clan.All.FirstOrDefault(c => c.StringId == VelaryonClan)?.Banner
+                : Kingdom.All.FirstOrDefault(k => k.Culture?.StringId == ImperialCulture)?.Banner;
+        }
 
         public static void Dress()
         {

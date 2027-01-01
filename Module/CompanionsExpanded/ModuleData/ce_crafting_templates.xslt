@@ -42,6 +42,10 @@
 			<UsablePiece piece_id="ce_afrar_tachi_handle" />
 			<UsablePiece piece_id="ce_red_death_blade" />
 			<UsablePiece piece_id="ce_red_death_handle" />
+			<UsablePiece piece_id="ce_moon_tide_blade" />
+			<UsablePiece piece_id="ce_moon_tide_handle" />
+			<UsablePiece piece_id="ce_sultans_wrath_blade" />
+			<UsablePiece piece_id="ce_sultans_wrath_handle" />
 			<UsablePiece piece_id="ce_trunks_sword_blade" />
 			<UsablePiece piece_id="ce_trunks_sword_handle" />
 			<UsablePiece piece_id="ce_sword_of_kings_blade" />
@@ -70,6 +74,22 @@
 			<xsl:apply-templates select="@*|node()" />
 			<UsablePiece piece_id="ce_ashen_axe_head" />
 			<UsablePiece piece_id="ce_ashen_axe_handle" />
+		</xsl:copy>
+	</xsl:template>
+	<!-- Adds the parts to the spear design. -->
+	<xsl:template match="CraftingTemplate[@id='TwoHandedPolearm']/UsablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<UsablePiece piece_id="ce_trident_head" />
+			<UsablePiece piece_id="ce_trident_handle" />
+		</xsl:copy>
+	</xsl:template>
+	<!-- Adds the parts to the mace design. -->
+	<xsl:template match="CraftingTemplate[@id='Mace']/UsablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<UsablePiece piece_id="ce_mjolnir_head" />
+			<UsablePiece piece_id="ce_mjolnir_handle" />
 		</xsl:copy>
 	</xsl:template>
 </xsl:stylesheet>

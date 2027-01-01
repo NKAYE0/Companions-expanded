@@ -9,7 +9,7 @@ using TaleWorlds.Localization;
 namespace CompanionsExpanded
 {
     // Runs one companion's line of quests, one after the other.
-    internal abstract class StagedQuestBehavior : CampaignBehaviorBase
+    internal abstract class StagedQuestBehavior : CampaignBehaviorBase, IReplayable
     {
         // How often the map is checked, in seconds.
         private const float CheckEvery = 0.2f;
@@ -66,7 +66,29 @@ namespace CompanionsExpanded
             _hours = Next?.Wait ?? _hours;
         }
 
-        private Hero Companion => CompanionLoadouts.FindHero(_companionId);
+        // Every quest that is offered on its own. One that follows another is played by going back to the one before it.
+        public virtual IEnumerable<QuestReplay> Replays => Enumerable.Range(0, _steps.Length).Where(i => !_steps[i].FollowsOn)
+            .Select(i => new QuestReplay(_companionId, QuestText.Find(_textGroup, _steps[i].Prefix + "title"), () => GoTo(i)));
+
+        // Makes one quest the next to be offered, without the wait. Those before it count as done.
+        protected void GoTo(int step)
+        {
+            Quest?.Abandon();
+            _done = string.Join(",", _steps.Take(step).Select(s => s.Key));
+            _offered = "";
+            _hours = step < _steps.Length ? _steps[step].Wait : 0;
+            HasTalked = false;
+            _isSpeaking = false;
+            _hasFailed = false;
+        }
+
+        // Counts the whole line as done.
+        protected void GoToEnd()
+        {
+            GoTo(_steps.Length);
+        }
+
+        protected Hero Companion => CompanionLoadouts.FindHero(_companionId);
 
         protected bool IsHere => Companion is Hero hero && QuestDialogue.IsHere(hero, _companionId);
 
@@ -101,7 +123,7 @@ namespace CompanionsExpanded
             }
         }
 
-        private bool IsDone(string key)
+        protected bool IsDone(string key)
         {
             return _done.Split(',').Contains(key);
         }
@@ -155,11 +177,18 @@ namespace CompanionsExpanded
 
         private void OnBattleEnded(MapEvent battle)
         {
-            if (!(Quest is ArmyQuest quest) || !quest.IsHunting || !battle.IsPlayerMapEvent || !battle.HasWinner
-                || battle.WinningSide != battle.PlayerSide || !battle.InvolvedParties.Contains(quest.Army.Party))
+            if (!battle.IsPlayerMapEvent || !battle.HasWinner || battle.WinningSide != battle.PlayerSide)
+                return;
+            OnWin(battle);
+            if (!(Quest is ArmyQuest quest) || !quest.IsHunting || !battle.InvolvedParties.Contains(quest.Army.Party))
                 return;
             HasTalked = false;
             quest.OnVictory();
+        }
+
+        // The player has won a battle of any kind.
+        protected virtual void OnWin(MapEvent battle)
+        {
         }
 
         // Getting away is not a defeat.
@@ -243,8 +272,9 @@ namespace CompanionsExpanded
             });
             foreach (QuestStep step in _steps)
             {
-                if (!step.FollowsOn)
-                    lines.AddOffer(() => Offered == step, () => step.Create(Hero.OneToOneConversationHero).Begin(), step.Prefix);
+                if (!step.FollowsOn && step.IsOffered)
+                    lines.AddOffer(() => Offered == step, () => step.Create(Hero.OneToOneConversationHero).Begin(), step.Prefix,
+                        () => Offered == step && (!step.IsVolunteered || _offered == step.Key));
                 if (step.IsVolunteered)
                     lines.Npc(step.Prefix + "speak", QuestDialogue.Start, "ce_" + step.Prefix + "story", () => lines.IsTalking && _isSpeaking && Offered == step, () => _isSpeaking = false);
                 lines.AddReminder(() => Quest?.Key == step.Key ? Quest.Reminder : null, step.Prefix, step.Reminders);

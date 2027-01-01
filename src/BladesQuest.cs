@@ -67,7 +67,7 @@ namespace CompanionsExpanded
             if (!HasProven || _isRespected)
                 return;
             _isRespected = true;
-            AddLog(Text("log_proven"));
+            AddQuietLog(Text("log_proven"));
             ChangeRelationAction.ApplyPlayerRelation(QuestGiver, Respect);
             MBInformationManager.AddQuickInformation(Text("respected"), 0, QuestGiver.CharacterObject);
         }
@@ -137,6 +137,13 @@ namespace CompanionsExpanded
         public const string Rider = "ce_white_walker_rider";
 
         private const string Race = "whitewalker";
+        public const string Culture = "whitewalker";
+
+        // The banner of the Others.
+        public static Banner FindBanner()
+        {
+            return Clan.All.FirstOrDefault(c => c.Culture?.StringId == Culture && c.Banner != null)?.Banner;
+        }
 
         public static void Dress()
         {

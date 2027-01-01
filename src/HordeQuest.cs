@@ -1,3 +1,4 @@
+using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.GameMenus;
@@ -14,6 +15,7 @@ namespace CompanionsExpanded
     {
         private const int Asking = 0;
         private const int Told = 1;
+        private const int Gratitude = 50;
 
         public HordeQuest(Hero daryl) : base("daryl_horde", daryl, 0)
         {
@@ -61,7 +63,18 @@ namespace CompanionsExpanded
             Muster();
             AddLog(Line("log_told"));
             if (IsDeadly)
-                AddLog(Line("log_deadly"));
+                AddQuietLog(Line("log_deadly"));
+        }
+
+        // The lords whose lands the horde would have reached first are grateful.
+        public override void OnVictory()
+        {
+            base.OnVictory();
+            foreach (Hero lord in new[] { Home, Wall }.Select(s => s.OwnerClan?.Leader).Distinct().ToList())
+            {
+                if (lord != null && lord.IsAlive && lord.Clan != Clan.PlayerClan && lord.Culture?.StringId != WhiteWalkers.Culture)
+                    ChangeRelationAction.ApplyPlayerRelation(lord, Gratitude);
+            }
         }
 
         // The player falls in the battle, and the game goes on with an heir if there is one.
@@ -82,8 +95,6 @@ namespace CompanionsExpanded
     internal class HordeQuestBehavior : StagedQuestBehavior
     {
         private const string TextGroup = "ce_dead";
-        private const string Maester = "ce_aemon";
-        private const string DeadCulture = "whitewalker";
 
         // Two weeks.
         private const int DaysBeforeAsking = 14;
@@ -112,9 +123,10 @@ namespace CompanionsExpanded
         protected override void AddLines(CampaignGameStarter starter, QuestDialogue lines)
         {
             WhiteWalkers.Dress();
+            QuestPeople.ShapeFaces();
             AddLeader(lines, "");
 
-            lines.Npc("aemon", QuestDialogue.Start, "ce_asking", () => CharacterObject.OneToOneConversationCharacter?.StringId == Maester);
+            lines.Npc("aemon", QuestDialogue.Start, "ce_asking", () => CharacterObject.OneToOneConversationCharacter?.StringId == QuestPeople.Aemon);
             lines.Player("asking", "ce_asking", "ce_truth");
             lines.Npc("truth", "ce_truth", "ce_gather");
             lines.Npc("gather", "ce_gather", "ce_promise");
@@ -122,7 +134,7 @@ namespace CompanionsExpanded
             lines.Npc("warn_deadly", "ce_warn", QuestDialogue.Close, () => HordeQuest.IsDeadly, () => Later.Run(() => Running?.Learn()));
             lines.Npc("warn", "ce_warn", QuestDialogue.Close, () => !HordeQuest.IsDeadly, () => Later.Run(() => Running?.Learn()));
 
-            starter.AddGameMenuOption("town", "ce_dead_visit", "{=!}{CE_DEAD_VISIT}", CanVisit, _ => QuestMap.Talk(MBObjectManager.Instance.GetObject<CharacterObject>(Maester)), false, 5);
+            starter.AddGameMenuOption("town", "ce_dead_visit", "{=!}{CE_DEAD_VISIT}", CanVisit, _ => QuestMap.Talk(MBObjectManager.Instance.GetObject<CharacterObject>(QuestPeople.Aemon)), false, 5);
         }
 
         // Nobody is left to ask while the dead hold the castle.
@@ -132,7 +144,7 @@ namespace CompanionsExpanded
                 return false;
             args.optionLeaveType = GameMenuOption.LeaveType.Conversation;
             MBTextManager.SetTextVariable("CE_DEAD_VISIT", QuestText.Find(TextGroup, "visit"));
-            if (HordeQuest.Wall.MapFaction?.Culture?.StringId == DeadCulture)
+            if (HordeQuest.Wall.MapFaction?.Culture?.StringId == WhiteWalkers.Culture)
             {
                 args.IsEnabled = false;
                 args.Tooltip = QuestText.Find(TextGroup, "visit_closed");

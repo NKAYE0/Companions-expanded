@@ -5,6 +5,7 @@ using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
+using TaleWorlds.Localization;
 using TaleWorlds.ObjectSystem;
 using TaleWorlds.SaveSystem;
 
@@ -34,7 +35,7 @@ namespace CompanionsExpanded
         [SaveableField(4)]
         private JournalLog _trustLog;
 
-        protected CampQuest(string id, Hero companion, Settlement camp, int gold) : base(id, companion, gold)
+        protected CampQuest(string id, Hero companion, Settlement camp, int gold) : base(Dated(id), companion, gold)
         {
             _camp = camp;
             _started = CampaignTime.Now;
@@ -88,7 +89,7 @@ namespace CompanionsExpanded
         // Starts a progress bar in the journal for what the companion wants first.
         protected void TrackTrust(string logId, string taskId)
         {
-            _trustLog = AddDiscreteLog(Text(logId), Text(taskId), TrustShown, TrustGoal);
+            _trustLog = AddQuietCount(Text(logId), Text(taskId), TrustShown, TrustGoal);
         }
 
         // Uses another camp, as long as the player has not been told about this one.
@@ -136,7 +137,12 @@ namespace CompanionsExpanded
         {
             _stage = Found;
             AddTrackedObject(_camp);
-            AddLog(Text("log_found").SetTextVariable("REGION", QuestText.Region(TextGroup, _camp)));
+            TextObject found = Text("log_found").SetTextVariable("REGION", QuestText.Region(TextGroup, _camp));
+            // The companion calls out when a camp is found by searching.
+            if (IsPlaceKnown)
+                AddLog(found);
+            else
+                AddQuietLog(found);
         }
 
         public void Win()
@@ -158,11 +164,16 @@ namespace CompanionsExpanded
 
         protected abstract void GiveReward();
 
+        // Runs once the player is back on the map after the fight, before anyone speaks up.
+        public virtual void Return()
+        {
+        }
+
         // Ends the quest before paying out, so the reward can only be given once. Runs after the conversation has closed.
         public virtual void Finish()
         {
             Hero companion = QuestGiver;
-            AddLog(Text("log_done"));
+            AddQuietLog(Text("log_done"));
             CompleteQuestWithSuccess();
             GiveReward();
             ChangeRelationAction.ApplyPlayerRelation(companion, 20);
@@ -176,7 +187,7 @@ namespace CompanionsExpanded
                 CompleteQuestWithFail(Text("log_lost"));
                 return;
             }
-            AddLog(Text("log_alone"));
+            AddQuietLog(Text("log_alone"));
             CompleteQuestWithSuccess();
             GiveReward();
         }

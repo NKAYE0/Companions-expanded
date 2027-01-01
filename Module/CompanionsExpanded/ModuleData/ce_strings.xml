@@ -151,15 +151,15 @@
 	<string id="backstory_d.ce_heahmund" text="{=ce_heahmund_d}I ask forgiveness every night. I have not yet been told to stop." />
 	<string id="ce_bio.ce_heahmund" text="{=ce_heahmund_bio}A bishop as devout as he is deadly. Heahmund prays before every battle and is first into it." />
 	<!-- Black Swordsman -->
-	<string id="prebackstory.ce_black_swordsman" text="{=ce_black_swordsman_pre}If you are here to stare at the sword, pay for my drink first." />
-	<string id="backstory_a.ce_black_swordsman" text="{=ce_black_swordsman_a}They call me the Black Swordsman. I killed a dragon with this, in the far east. Believe it or do not." />
+	<string id="prebackstory.ce_black_swordsman" text="{=ce_black_swordsman_pre}If you are here to stare, pay for my drink first." />
+	<string id="backstory_a.ce_black_swordsman" text="{=ce_black_swordsman_a}They call me the Black Swordsman. I killed a dragon once, in the far east. The sword that did it is gone. Believe it or do not." />
 	<string id="backstory_b.ce_black_swordsman" text="" />
 	<string id="backstory_c.ce_black_swordsman" text="" />
 	<string id="response_1.ce_black_swordsman" text="{=ce_black_swordsman_r1}Then you will do very well against men." />
 	<string id="response_2.ce_black_swordsman" text="{=ce_black_swordsman_r2}There are no dragons in the far east." />
 	<string id="ce_answer_1.ce_black_swordsman" text="{=ce_black_swordsman_d1}Men are easier. They break sooner. Pay me and stay out of my swing." />
 	<string id="backstory_d.ce_black_swordsman" text="{=ce_black_swordsman_d}Not any more." />
-	<string id="ce_bio.ce_black_swordsman" text="{=ce_black_swordsman_bio}A grim wanderer with a blade most men could not lift. He says he killed a dragon in the far east, and nobody has dared to call him a liar." />
+	<string id="ce_bio.ce_black_swordsman" text="{=ce_black_swordsman_bio}A grim wanderer with a brand on his neck that he will not explain. He says he killed a dragon in the far east with a sword he has since lost, and nobody has dared to call him a liar." />
 	<!-- Kozharo the Red Stallion -->
 	<string id="prebackstory.ce_kozharo" text="{=ce_kozharo_pre}You walked here? On your feet? Hm. I will hear you anyway." />
 	<string id="backstory_a.ce_kozharo" text="{=ce_kozharo_a}I am Kozharo, the Red Stallion. I have never cut my braid, for I have never lost. Now I sell my blade to those who are worth following." />
@@ -550,6 +550,8 @@
 	<string id="ce_quest.missing" text="{=ce_quest_missing}{HERO} must be in your party and fit to fight." />
 	<string id="ce_quest.too_few" text="{=ce_quest_too_few}You need at least {COUNT} healthy troops to attack." />
 	<string id="ce_quest.camp_empty" text="{=ce_quest_camp_empty}The camp is empty. There is nothing left to do here." />
+	<string id="ce_quest.invite_title" text="{=ce_quest_invite_title}Speak to {NAME}" />
+	<string id="ce_quest.invite_log" text="{=ce_quest_invite_log}{NAME} has something to tell me. I should speak to {NAME} in my party to begin &quot;{QUEST}&quot;." />
 	<string id="ce_blades.title" text="{=ce_blades_title}The Discarded Blades" />
 	<string id="ce_blades.respected" text="{=ce_blades_respected}The Ashen Ghost has something to tell you." />
 	<string id="ce_blades.ask" text="{=ce_blades2_ask}Thirty battles now, and you have barely said a word. What is on your mind?" />
@@ -567,6 +569,9 @@
 	<string id="ce_blades.thanks" text="{=ce_blades_thanks}I will use them better than you did." />
 	<string id="ce_blades.farewell" text="{=ce_blades_farewell}See that you do. If you ever start to enjoy it, put them down." />
 	<string id="ce_blades.region" text="{=ce_blades_region}in the frozen land beyond the Wall, {DIRECTION} of {TOWN}" />
+	<string id="ce_blades.people" text="{=ce_blades_people}Others" />
+	<string id="ce_blades.culture" text="{=ce_blades_culture}Others" />
+	<string id="ce_blades.camp_name" text="{=ce_blades_camp_name}Camp of the Dead" />
 	<string id="ce_blades.camp" text="{=ce_blades2_camp}Broken chains hang from a dead tree, and beneath it two blades still glow dully in the ice. They are not alone. The dead stand around them in rows, quite still, with frost on their eyes, and tall pale figures walk slowly between them." />
 	<string id="ce_blades.camp_alert" text="{=ce_blades2_camp_alert}The dead are awake now and moving through the trees, as many as there were before. It would be wise to come back in a few days." />
 	<string id="ce_blades.attack" text="{=ce_blades_attack}Attack the dead" />
@@ -605,8 +610,11 @@
 	<string id="ce_exile.won" text="{=ce_exile_won}It is over. I thought I would feel more than this. Mostly I feel that I can stop walking. His armour and his sword are yours. I want nothing that belonged to him." />
 	<string id="ce_exile.thanks" text="{=ce_exile_thanks}You have your name back, Takeshi." />
 	<string id="ce_exile.farewell" text="{=ce_exile_farewell}Yes. Takeshi Arakawa. It sounds different now. I would like to carry it at your side, if you will let me." />
+	<string id="ce_exile.people" text="{=ce_exile_people}Crimson Shogunate" />
+	<string id="ce_exile.culture" text="{=ce_exile_culture}YiTish" />
+	<string id="ce_exile.camp_name" text="{=ce_exile_camp_name}Camp of the Crimson Shogun" />
 	<string id="ce_exile.region" text="{=ce_exile_region}{LANDMARK_DIRECTION} of {LANDMARK}" />
-	<string id="ce_exile.camp" text="{=ce_exile_camp}Dark banners stand around a ring of tents, and nobody speaks above a whisper. Samurai in fine armour watch every path. In the largest tent a man in a golden mask sits with a red sword across his knees." />
+	<string id="ce_exile.camp" text="{=ce_exile2_camp}Red banners with a golden dragon stand around a ring of tents, and nobody speaks above a whisper. Samurai in fine armour watch every path. In the largest tent a man in a golden mask sits with a red sword across his knees." />
 	<string id="ce_exile.camp_alert" text="{=ce_exile_camp_alert}The shogun's guard has been doubled since the last attack, and new swordsmen have taken the places of the fallen. You will have to come back in a few days." />
 	<string id="ce_exile.attack" text="{=ce_exile_attack}Attack the shogun's camp" />
 	<string id="ce_exile.task" text="{=ce_exile_task}Enemies defeated in close combat" />
@@ -641,7 +649,7 @@
 	<string id="ce_orb.gold" text="{=ce_orb2_gold}Ok, I see. I will return shortly." />
 	<string id="ce_orb.wish_weapon" text="{=ce_orb2_wish_weapon}A weapon of legend that could cut down any foe." />
 	<string id="ce_orb.no_weapon" text="{=ce_orb2_no_weapon}Put the weapon you want to improve in your first weapon slot, then talk to Bulma again." />
-	<string id="ce_orb.already_legendary" text="{=ce_orb2_already_legendary}The weapon in your first slot is already legendary. Put a different one there, then talk to Bulma again." />
+	<string id="ce_orb.already_blessed" text="{=ce_orb2_already_blessed}The weapon in your first slot already holds the power of Shenron. Put a different one there, then talk to Bulma again." />
 	<string id="ce_orb.weapon" text="{=ce_orb2_weapon}Good answer. Give me your {WEAPON}, then." />
 	<string id="ce_orb.hand_over" text="{=ce_orb2_hand_over}Here. Be careful with it." />
 	<string id="ce_orb.keep" text="{=ce_orb2_keep}Wait, not that one." />
@@ -655,6 +663,186 @@
 	<string id="ce_orb.log_gold" text="{=ce_orb2_log_gold}I gave Bulma the seven orbs and wished for a mountain of gold. I got it." />
 	<string id="ce_orb.log_weapon" text="{=ce_orb2_log_weapon}I gave Bulma the seven orbs and wished for a weapon of legend. She brought mine back with the power of Shenron in it." />
 	<string id="ce_orb.log_lost" text="{=ce_orb2_log_lost}Bulma is no longer with me, so the hunt for the orbs is over." />
+	<string id="ce_orb.found_convoy" text="{=ce_orb2_found_convoy}You took the {ORB} from Vasaro the Gilded! That is all seven. Talk to Bulma." />
+	<string id="ce_orb.reminded_convoy" text="{=ce_orb2_reminded_convoy}Vasaro the Gilded has the last one, and he is still showing it off around {PLACE}. Two hundred men, remember? Bring everybody. And do not scratch the orb!" />
+	<string id="ce_orb.six_news" text="{=ce_orb2_six_news}There you are! I have good news and bad news." />
+	<string id="ce_orb.six_first" text="{=ce_orb2_six_first}Start with the good news." />
+	<string id="ce_orb.six_good" text="{=ce_orb2_six_good}We have six of them, and I know where the last one is! I asked around, I did the maths twice, and I am never wrong. Hardly ever." />
+	<string id="ce_orb.six_then" text="{=ce_orb2_six_then}And the bad news?" />
+	<string id="ce_orb.six_bad" text="{=ce_orb2_six_bad}No bandit has it this time. It belongs to a warlord called Vasaro the Gilded. He has more money than sense, and he is on a grand tour of the lands so that everybody can see it. The orb is his most prized possession. He shows it to people over dinner!" />
+	<string id="ce_orb.six_guards" text="{=ce_orb2_six_guards}He travels in a great caravan with all his goods and supplies. Two hundred men guard it, the best mercenaries gold can buy, and fifty of them are on horseback. Right now he is going around {PLACE}. He will not sell, I asked. So we have to hit him on the road." />
+	<string id="ce_orb.six_accept" text="{=ce_orb2_six_accept}Then we will take it from him." />
+	<string id="ce_orb.six_accepted" text="{=ce_orb2_six_accepted}That is what I hoped you would say! I marked him on your map. Get everyone you can, because this will not be like some smelly hideout." />
+	<string id="ce_orb.warlord" text="{=ce_orb2_warlord}Halt! You stand before Vasaro the Gilded. You have come to see it, yes? Everybody does. (He holds up an orb the color of amber, and the red stars inside catch the light.) Kings have offered me castles for this. You may look. You may not touch." />
+	<string id="ce_orb.warlord_take" text="{=ce_orb2_warlord_take}I did not come to look. Hand over the orb." />
+	<string id="ce_orb.warlord_angry" text="{=ce_orb2_warlord_angry}Hand it over? To you? (He laughs, and two hundred men laugh with him.) I pay these people more in a week than your whole company is worth. Let us see if they have earned it!" />
+	<string id="ce_orb.warlord_leave" text="{=ce_orb2_warlord_leave}It is a fine orb. Safe travels." />
+	<string id="ce_orb.warlord_left" text="{=ce_orb2_warlord_left}The finest! Tell everyone you meet that you have seen it." />
+	<string id="ce_orb.convoy" text="{=ce_orb2_convoy}Vasaro's Grand Convoy" />
+	<string id="ce_orb.place_near" text="{=ce_orb2_place_near}{HOME}, not far from {TOWN}" />
+	<string id="ce_orb.log_convoy" text="{=ce_orb2_log_convoy}We have six orbs, and Bulma knows who has the last one: a wealthy warlord called Vasaro the Gilded, who shows it off on a grand tour of the lands. He travels around {PLACE} in a caravan full of goods, with 200 hired soldiers, 50 of them on horseback. I have to beat his convoy to get the orb. He replaces his losses every day, so it must be done in one battle." />
+	<string id="ce_khal.title" text="{=ce_khal_title}Never on Foot" />
+	<string id="ce_khal.ask" text="{=ce_khal_ask}You watch me when I ride, Kozharo. Why?" />
+	<string id="ce_khal.story" text="{=ce_khal_story}Because I am still deciding. My people do not follow those who walk. A man who walks is no man. He is baggage, and baggage is left behind." />
+	<string id="ce_khal.place" text="{=ce_khal_place}I have seen you sit on a horse. So can a sack of grain. I have not yet seen you fight like someone who was born on one." />
+	<string id="ce_khal.offer" text="{=ce_khal_offer}Show me. {KILLS} enemies, beaten from the saddle, while I ride beside you. Bow, blade or hooves, it is all the same to me. Then I will know what you are." />
+	<string id="ce_khal.accept" text="{=ce_khal_accept}Then keep your eyes open and count." />
+	<string id="ce_khal.refuse" text="{=ce_khal_refuse}I fight the way I like. On foot too." />
+	<string id="ce_khal.accepted" text="{=ce_khal_accepted}I will count. I will be honest as well, and you may like that less." />
+	<string id="ce_khal.refused" text="{=ce_khal_refused}Then walk. I will tell my horse not to laugh." />
+	<string id="ce_khal.remind" text="{=ce_khal_remind}How does your count stand, Kozharo?" />
+	<string id="ce_khal.reminded" text="{=ce_khal_reminded}{KILLS_LEFT} more. From the saddle, and with me there to see it. What you do on your own two feet is your own business." />
+	<string id="ce_khal.kills" text="{=ce_khal_kills}Enemies beaten from horseback" />
+	<string id="ce_khal.log_start" text="{=ce_khal_log_start}Kozharo does not follow people who walk. He wants to see me beat {KILLS} enemies from horseback while he rides with me. Any weapon will do." />
+	<string id="ce_khal.log_kills" text="{=ce_khal_log_kills}I must beat enemies from horseback with Kozharo in my party." />
+	<string id="ce_khal.log_won" text="{=ce_khal_log_won}I have beaten {KILLS} enemies from the saddle, and Kozharo saw it." />
+	<string id="ce_khal.log_done" text="{=ce_khal_log_done}Kozharo has seen enough. He says I ride like one of his own people." />
+	<string id="ce_khal.log_lost" text="{=ce_khal_log_lost}Kozharo is no longer with me, so nobody is counting any more." />
+	<string id="ce_khal.khal_title" text="{=ce_khal_khal_title}The Great Stallion" />
+	<string id="ce_khal.khal_speak" text="{=ce_khal_khal_speak}{KILLS}. I stopped counting out loud a while ago, but I did not stop. You ride like one of the blood. I do not say that to people born under a roof." />
+	<string id="ce_khal.khal_ask" text="{=ce_khal_khal_ask}You said I should be fighting someone better, Kozharo." />
+	<string id="ce_khal.khal_story" text="{=ce_khal_khal_story}It is the others who make me sad. These enemies of yours! They stand in a field, they hide behind wood, and then they run. I have hunted rabbits with more heart." />
+	<string id="ce_khal.khal_place" text="{=ce_khal_khal_place}Come to the Grass Sea with me. Khal Vharo rides there with three hundred at his back, and not one of them walks. His braid has never been cut, because he has never lost. And under him, or beside him, goes the Great Stallion. No horse alive is its equal." />
+	<string id="ce_khal.khal_offer" text="{=ce_khal_khal_offer}A khalasar does not run, and it does not take turns. It comes all at once. Beat him, and by our law his horse is yours. Will you ride east?" />
+	<string id="ce_khal.khal_accept" text="{=ce_khal_khal_accept}We ride east. Let us cut his braid." />
+	<string id="ce_khal.khal_refuse" text="{=ce_khal_khal_refuse}Three hundred riders? Not yet." />
+	<string id="ce_khal.khal_accepted" text="{=ce_khal_khal_accepted}Ha! Now my blood is awake. Look for him anywhere between Vaes Khadokh and Vaes Efe. Or do not look, and he will find you." />
+	<string id="ce_khal.khal_refused" text="{=ce_khal_khal_refused}The grass will still be there. So will he. Tell me when you are hungry for it." />
+	<string id="ce_khal.khal_remind" text="{=ce_khal_khal_remind}Where is Khal Vharo?" />
+	<string id="ce_khal.khal_reminded" text="{=ce_khal_khal_reminded}Where the grass is. He rides all over our lands and never stays anywhere long, so follow the mark on your map. When he sees you he will come, and nobody in that khalasar will turn back. Bring spears, and bring horses." />
+	<string id="ce_khal.khal_army" text="{=ce_khal_khal_army}Khal Vharo's Khalasar" />
+	<string id="ce_khal.khal_leader" text="{=ce_khal_khal_leader}(The khal looks you over from the saddle. His braid hangs to his waist, heavy with bells.) You have come a long way to bring me a horse. I will give your skull to the children. They like to play." />
+	<string id="ce_khal.khal_fight" text="{=ce_khal_khal_fight}I hear bells. Let us see if they still ring tonight." />
+	<string id="ce_khal.khal_won" text="{=ce_khal_khal_won}It is done. I cut his braid myself. It took a while, there was a lot of it." />
+	<string id="ce_khal.khal_thanks" text="{=ce_khal_khal_thanks}And the horse?" />
+	<string id="ce_khal.khal_farewell" text="{=ce_khal_khal_farewell}He let nobody near him until the khal fell. Now he is standing over there, waiting for you. Not for me. I asked him. Take him, he is yours by our law, and do not ever let me see you walk again." />
+	<string id="ce_khal.khal_log_start" text="{=ce_khal_khal_log_start}Kozharo wants an enemy worth fighting: Khal Vharo, who has never lost and who owns the Great Stallion, the finest horse alive. His khalasar of 300 riders roams all the Dothraki lands, and is marked on my map. They will attack me on sight whatever the odds, and they never retreat. Their losses are replaced every day, so I have to beat them in one battle." />
+	<string id="ce_khal.khal_log_won" text="{=ce_khal_khal_log_won}Khal Vharo and his khalasar are beaten. Kozharo wants a word." />
+	<string id="ce_khal.khal_log_done" text="{=ce_khal_khal_log_done}The Great Stallion is mine, and Kozharo says he will ride wherever I ride." />
+	<string id="ce_khal.khal_log_lost" text="{=ce_khal_khal_log_lost}Kozharo is no longer with me, and the khalasar has ridden off into the grass." />
+	<string id="ce_robin.title" text="{=ce_robin_title}Rich Pickings" />
+	<string id="ce_robin.ask" text="{=ce_robin_ask}You have that smile again, Robin. What is it?" />
+	<string id="ce_robin.story" text="{=ce_robin_story}Can a man not smile? All right. I know some people in the woods, and they hear things. There is a caravan on its way, and it is so fat with gold that the mules are complaining." />
+	<string id="ce_robin.place" text="{=ce_robin_place}It passes through the woods around {LANDMARK}, {DIRECTION} of {TOWN}. Jewelry, velvet and a strongbox, and every coin in it was squeezed out of somebody who could not spare it." />
+	<string id="ce_robin.offer" text="{=ce_robin_offer}Traders and hired guards, perhaps forty of them. They will be watching the road, and we will be in the trees. What do you say? We take from those who have too much. You know how the rest goes." />
+	<string id="ce_robin.accept" text="{=ce_robin_accept}We take it. Lead the way." />
+	<string id="ce_robin.refuse" text="{=ce_robin_refuse}I am no robber, Robin." />
+	<string id="ce_robin.accepted" text="{=ce_robin_accepted}I knew I liked you! Keep low, keep quiet, and try not to step on any twigs. It is always a twig." />
+	<string id="ce_robin.refused" text="{=ce_robin_refused}No, you are far too respectable. Think about it anyway. The mules would thank you." />
+	<string id="ce_robin.remind" text="{=ce_robin_remind}Where is that caravan of yours?" />
+	<string id="ce_robin.reminded" text="{=ce_robin_reminded}In the woods around {LANDMARK}, {DIRECTION} of {TOWN}. I have marked it for you. They go slowly, the poor things. It is all that gold." />
+	<string id="ce_robin.army" text="{=ce_robin_army}Rich Caravan" />
+	<string id="ce_robin.leader" text="{=ce_robin_leader}Good day, traveller! We have nothing to sell and nothing to give, and my guards get nervous when people stand in the road. Was there something?" />
+	<string id="ce_robin.fight" text="{=ce_robin_fight}A toll, for the poor. All of it, please." />
+	<string id="ce_robin.pass" text="{=ce_robin_pass}No, nothing. Mind the twigs." />
+	<string id="ce_robin.passed" text="{=ce_robin_passed}The twigs? What a strange person. Drive on!" />
+	<string id="ce_robin.won" text="{=ce_robin_won}Ha! Did you see their faces? There is twenty thousand in that strongbox. Ten for you and ten for me. Mine will be gone by supper, I am afraid. There are people around here with no roof and no bread, and I have promised them both." />
+	<string id="ce_robin.donate" text="{=ce_robin_donate}Give them my ten thousand too." />
+	<string id="ce_robin.hold" text="{=ce_robin_hold}Good for you. I will hold on to mine." />
+	<string id="ce_robin.donated" text="{=ce_robin_donated}All of it? (For once there is no joke. He pulls back his hood.) They will never know your name, and they will talk about you for years. I will not forget this. I mean that." />
+	<string id="ce_robin.held" text="{=ce_robin_held}And why not? You did the work. Nobody ever wrote a law against being paid. They wrote one against everything else we did today, but not that." />
+	<string id="ce_robin.log_start" text="{=ce_robin_log_start}Robin Hood has heard of a rich caravan in the woods around {LANDMARK}, {DIRECTION} of {TOWN}. He wants to rob it and share the gold. About 40 traders and guards travel with it." />
+	<string id="ce_robin.log_won" text="{=ce_robin_log_won}The caravan is ours. Robin Hood wants to divide the gold." />
+	<string id="ce_robin.log_done" text="{=ce_robin_log_done}We took 20,000 gold from the caravan, along with its jewelry and velvet. Robin gave his half to the needy. {SHARE}" />
+	<string id="ce_robin.share_given" text="{=ce_robin_share_given}I gave mine to them as well." />
+	<string id="ce_robin.share_kept" text="{=ce_robin_share_kept}I kept my 10,000." />
+	<string id="ce_robin.log_lost" text="{=ce_robin_log_lost}Robin Hood is no longer with me, and his friends in the woods do not know me." />
+	<string id="ce_robin.lord_title" text="{=ce_robin_lord_title}The Hart and the Lord" />
+	<string id="ce_robin.lord_speak" text="{=ce_robin_lord_speak}You will never guess who has been complaining about robbers in the woods." />
+	<string id="ce_robin.lord_ask" text="{=ce_robin_lord_ask}Who is complaining about us, Robin?" />
+	<string id="ce_robin.lord_story" text="{=ce_robin_lord_story}Lord Ambrose Fenwick. It was partly his gold, you see. So the next caravan is twice as rich, and this time he is riding with it himself, to show everybody how it is done." />
+	<string id="ce_robin.lord_place" text="{=ce_robin_lord_place}Same woods, same road, around {LANDMARK}. He brings fifty soldiers. Thirty-five of them are archers, and I have to be honest, they are very good. I have seen them shoot. I even clapped." />
+	<string id="ce_robin.lord_offer" text="{=ce_robin_lord_offer}There is one more thing. He carries a bow called Hartsong. He won it from an old forester in a wager, and he cheated. I have wanted to see it in better hands for years. Shall we go and relieve him of it?" />
+	<string id="ce_robin.lord_accept" text="{=ce_robin_lord_accept}Let us teach him about the woods." />
+	<string id="ce_robin.lord_refuse" text="{=ce_robin_lord_refuse}Fifty soldiers are too many today." />
+	<string id="ce_robin.lord_accepted" text="{=ce_robin_lord_accepted}Keep your shield up until you are close, and do not stand in the open. Trees are free. Use as many as you like." />
+	<string id="ce_robin.lord_refused" text="{=ce_robin_lord_refused}Wise, and dull. He rides up and down that road like a peacock, so there is no hurry." />
+	<string id="ce_robin.lord_remind" text="{=ce_robin_lord_remind}Where is Lord Fenwick?" />
+	<string id="ce_robin.lord_reminded" text="{=ce_robin_lord_reminded}Around {LANDMARK}, {DIRECTION} of {TOWN}, where we met the last caravan. Look for the peacock. Thirty-five archers, remember, so get in among them fast." />
+	<string id="ce_robin.lord_army" text="{=ce_robin_lord_army}Lord Fenwick's Caravan" />
+	<string id="ce_robin.lord_leader" text="{=ce_robin_lord_leader}Stop there. (He lays a hand on a pale bow.) I am Lord Ambrose Fenwick, and I am looking for a band of thieves. You would not happen to know any, would you?" />
+	<string id="ce_robin.lord_fight" text="{=ce_robin_lord_fight}You have found them. We would like the bow as well." />
+	<string id="ce_robin.lord_pass" text="{=ce_robin_lord_pass}Thieves? In these woods? Never." />
+	<string id="ce_robin.lord_passed" text="{=ce_robin_lord_passed}Hm. Move along, then, and keep off the road." />
+	<string id="ce_robin.lord_won" text="{=ce_robin_lord_won}Fifty soldiers and a lord! They will be singing about this one. I may have to help them with the words." />
+	<string id="ce_robin.lord_thanks" text="{=ce_robin_lord_thanks}Did you get the bow?" />
+	<string id="ce_robin.lord_farewell" text="{=ce_robin_lord_farewell}Hartsong. Feel how light it is. (He draws it once, smiles, and holds it out to you.) No, you take it. I would only show off. Shoot straight, and aim at people who deserve it." />
+	<string id="ce_robin.lord_log_start" text="{=ce_robin_lord_log_start}A lord called Ambrose Fenwick is guarding the next caravan himself, in the same woods around {LANDMARK}, {DIRECTION} of {TOWN}. He has 50 soldiers with him, 35 of them elite archers, besides the traders and guards. He carries Hartsong, a bow that Robin Hood would like to see in better hands. His losses are replaced every day, so I have to beat him in one battle." />
+	<string id="ce_robin.lord_log_won" text="{=ce_robin_lord_log_won}Lord Fenwick is beaten, and the caravan is ours. Robin Hood wants a word." />
+	<string id="ce_robin.lord_log_done" text="{=ce_robin_lord_log_done}Hartsong is mine, along with the best of what the caravan carried." />
+	<string id="ce_robin.lord_log_lost" text="{=ce_robin_lord_log_lost}Robin Hood is no longer with me, and Lord Fenwick still has his bow." />
+	<string id="ce_slayer.title" text="{=ce_slayer_title}The Weight of a Sword" />
+	<string id="ce_slayer.ask" text="{=ce_slayer_ask}You keep reaching over your shoulder for a sword that is not there." />
+	<string id="ce_slayer.story" text="{=ce_slayer_story}Habit. It was called the Dragon Slayer. As long as a man, as thick as a door, and too heavy for anybody with sense. People laughed at it. Then I swung it." />
+	<string id="ce_slayer.place" text="{=ce_slayer_place}My captain has it now. I fought for him for years, we all did. One night he sold every one of us to make himself a lord. I am the one who walked away, and he kept my sword to remember us by." />
+	<string id="ce_slayer.offer" text="{=ce_slayer_offer}I am going to get it back. If you want to stand next to me when I do, learn what a heavy weapon does to your arms. {KILLS} enemies, with both hands on it. Sword, axe or hammer, in any battle you like. Then we talk about him." />
+	<string id="ce_slayer.accept" text="{=ce_slayer_accept}Both hands. I will start with the next one." />
+	<string id="ce_slayer.refuse" text="{=ce_slayer_refuse}I like my shield too much." />
+	<string id="ce_slayer.accepted" text="{=ce_slayer_accepted}Swing from the hips. And do not stop halfway, that is how people die." />
+	<string id="ce_slayer.refused" text="{=ce_slayer_refused}Then keep your shield. I am still going after him." />
+	<string id="ce_slayer.remind" text="{=ce_slayer_remind}How many is that?" />
+	<string id="ce_slayer.reminded" text="{=ce_slayer_reminded}{KILLS_LEFT} to go. Both hands, and me there to see it. Spears do not count. Spears are for keeping away from people." />
+	<string id="ce_slayer.kills" text="{=ce_slayer_kills}Enemies beaten with two-handed weapons" />
+	<string id="ce_slayer.log_start" text="{=ce_slayer_log_start}The Black Swordsman's old captain betrayed his own men, and kept his sword, the Dragon Slayer. He wants it back. Before he lets me help, I have to beat {KILLS} enemies with two-handed swords, axes or maces while he rides with me. Any kind of battle counts." />
+	<string id="ce_slayer.log_kills" text="{=ce_slayer_log_kills}I must beat enemies with two-handed weapons, with the Black Swordsman in my party." />
+	<string id="ce_slayer.log_won" text="{=ce_slayer_log_won}I have beaten {KILLS} enemies with a weapon in both hands." />
+	<string id="ce_slayer.log_done" text="{=ce_slayer_log_done}The Black Swordsman says I have stopped swinging like a farmer. From him, that is praise." />
+	<string id="ce_slayer.log_lost" text="{=ce_slayer_log_lost}The Black Swordsman is no longer with me, so nobody is counting any more." />
+	<string id="ce_slayer.odds_title" text="{=ce_slayer_odds_title}A Hundred Men" />
+	<string id="ce_slayer.odds_speak" text="{=ce_slayer_odds_speak}That makes five hundred. Your arms hurt. Good. Mine always did." />
+	<string id="ce_slayer.odds_ask" text="{=ce_slayer_odds_ask}Tell me again about the hundred men." />
+	<string id="ce_slayer.odds_story" text="{=ce_slayer_odds_story}I was alone once, on a hill road, at night. They sent a hundred men for me. I had the Dragon Slayer, a wall behind me and nobody beside me. In the morning I counted them. A hundred." />
+	<string id="ce_slayer.odds_place" text="{=ce_slayer_odds_place}I was not better than all of them. But the sword was long, and only so many could reach me at a time. You learn things when nobody is coming to help you. My captain never learned them. He only ever fought when he had more men than the other side." />
+	<string id="ce_slayer.odds_offer" text="{=ce_slayer_odds_offer}So that is what you do next. {KILLS} enemies, by your own hand, and only in battles where they have more men than we do. Any weapon. Do that, and you are ready to stand in front of him." />
+	<string id="ce_slayer.odds_accept" text="{=ce_slayer_odds_accept}Then let us go and find a bigger army." />
+	<string id="ce_slayer.odds_refuse" text="{=ce_slayer_odds_refuse}Only a fool picks battles like that." />
+	<string id="ce_slayer.odds_accepted" text="{=ce_slayer_odds_accepted}Do not bring friends. They spoil the count." />
+	<string id="ce_slayer.odds_refused" text="{=ce_slayer_odds_refused}Yes. Tell me when you feel like being one." />
+	<string id="ce_slayer.odds_remind" text="{=ce_slayer_odds_remind}Is it enough yet?" />
+	<string id="ce_slayer.odds_reminded" text="{=ce_slayer_odds_reminded}{KILLS_LEFT} more. They must have more men than we do when the battle begins. Otherwise it is only work." />
+	<string id="ce_slayer.odds_counts" text="{=ce_slayer_odds_counts}They have more men than we do. This one counts." />
+	<string id="ce_slayer.odds_kills" text="{=ce_slayer_odds_kills}Enemies beaten while outnumbered" />
+	<string id="ce_slayer.odds_won" text="{=ce_slayer_odds_won}Two hundred, and there were always more of them than of us. I only know one other person who can say that, and I see him when I shave." />
+	<string id="ce_slayer.odds_thanks" text="{=ce_slayer_odds_thanks}So where is your captain?" />
+	<string id="ce_slayer.odds_farewell" text="{=ce_slayer_odds_farewell}Close. The brand on my neck has started to itch again. Give me time, and keep your blade sharp. When I know where he is, you will hear it first. Then I am taking the Dragon Slayer back." />
+	<string id="ce_slayer.odds_log_start" text="{=ce_slayer_odds_log_start}The Black Swordsman once beat a hundred men by himself with the Dragon Slayer. To show I am ready for his captain, I have to beat {KILLS} enemies myself, and only in battles where the enemy has more men than my side when it begins. He has to be with me, and any weapon will do. He tells me at the start of a battle if it counts." />
+	<string id="ce_slayer.odds_log_kills" text="{=ce_slayer_odds_log_kills}I must beat enemies in battles where we are outnumbered, with the Black Swordsman in my party." />
+	<string id="ce_slayer.odds_log_won" text="{=ce_slayer_odds_log_won}I have beaten {KILLS} enemies in battles where we were outnumbered. The Black Swordsman wants a word." />
+	<string id="ce_slayer.odds_log_done" text="{=ce_slayer_odds_log_done}The Black Swordsman says I am ready. He will tell me when he knows where his captain and the Dragon Slayer are." />
+	<string id="ce_slayer.odds_log_lost" text="{=ce_slayer_odds_log_lost}The Black Swordsman is no longer with me, and the Dragon Slayer is still with his captain." />
+	<string id="ce_slayer.tourney_title" text="{=ce_slayer_tourney_title}The Dragon Slayer" />
+	<string id="ce_slayer.tourney_speak" text="{=ce_slayer_tourney_speak}I found him. It was not hard. He is telling everybody where he is." />
+	<string id="ce_slayer.tourney_ask" text="{=ce_slayer_tourney_ask}Let us talk about your captain." />
+	<string id="ce_slayer.tourney_story" text="{=ce_slayer_tourney_story}Griffard. They call him the White Hawk now. He sits in every tavern between here and the sea and says that no man alive can touch him, or the warriors he has around him. And he tells them about the sword. My sword." />
+	<string id="ce_slayer.tourney_place" text="{=ce_slayer_tourney_place}He is holding a tourney in {TOWN} to show off. Anybody who wants to can walk onto the field and try. He carries the Dragon Slayer in front of the crowd as if he had earned it. He never did. He can barely lift his own conscience." />
+	<string id="ce_slayer.tourney_offer" text="{=ce_slayer_tourney_offer}You and me, on that field, with real steel. His warriors come three at a time, and there is no rest in between. When the last of them is down, he has to come himself, with a whole town watching. Two hundred men taught you enough. Are you coming?" />
+	<string id="ce_slayer.tourney_accept" text="{=ce_slayer_tourney_accept}Let us show him what untouchable looks like." />
+	<string id="ce_slayer.tourney_refuse" text="{=ce_slayer_tourney_refuse}Not yet. I want to be ready for this one." />
+	<string id="ce_slayer.tourney_accepted" text="{=ce_slayer_tourney_accepted}Good. Wear what you wear to war, and leave your horse outside. And stay out of reach of that sword. I know what it does to people." />
+	<string id="ce_slayer.tourney_refused" text="{=ce_slayer_tourney_refused}He will still be there. Men like him never get tired of being looked at." />
+	<string id="ce_slayer.tourney_remind" text="{=ce_slayer_tourney_remind}Where is your captain?" />
+	<string id="ce_slayer.tourney_reminded" text="{=ce_slayer_tourney_reminded}In {TOWN}, on the tourney field, waiting for somebody to clap. It is you and me, nobody else. Look at your wounds first." />
+	<string id="ce_slayer.tourney_enter" text="{=ce_slayer_tourney_enter}Walk onto the tourney field with the Black Swordsman" />
+	<string id="ce_slayer.tourney_closed" text="{=ce_slayer_tourney_closed}The White Hawk has seen enough of you for one day. Come back tomorrow." />
+	<string id="ce_slayer.tourney_wave_1" text="{=ce_slayer_tourney_wave_1}Two of them? I will be generous. Three of my men, and the crowd can count along." />
+	<string id="ce_slayer.tourney_wave_2" text="{=ce_slayer_tourney_wave_2}Lucky. Send in the next three, and somebody who knows how to finish it." />
+	<string id="ce_slayer.tourney_wave_3" text="{=ce_slayer_tourney_wave_3}Enough! My champions, all of you! I want them off my field!" />
+	<string id="ce_slayer.tourney_wave_4" text="{=ce_slayer_tourney_wave_4}I should have made sure of you that night. Come, then. You always wanted to see this sword again." />
+	<string id="ce_slayer.tourney_alone" text="{=ce_slayer_tourney_alone}Still breathing. Finish it. Do not wait for me." />
+	<string id="ce_slayer.tourney_watch" text="{=ce_slayer_tourney_watch}Stay down. I have done this alone before." />
+	<string id="ce_slayer.tourney_win" text="{=ce_slayer_tourney_win}A hundred men could not do it. You never had a chance, captain." />
+	<string id="ce_slayer.tourney_lose" text="{=ce_slayer_tourney_lose}Do you see, good people? Nobody can touch us! Carry them out!" />
+	<string id="ce_slayer.tourney_after_won" text="{=ce_slayer_tourney_after_won}The White Hawk lies in the dust of his own tourney, and for a long time nobody in the crowd makes a sound. Then somebody at the back starts to cheer. The Black Swordsman pulls the Dragon Slayer out from under his old captain, puts it on his shoulder and walks away without looking back." />
+	<string id="ce_slayer.tourney_after_lost" text="{=ce_slayer_tourney_after_lost}You wake up outside the field with your head ringing. Behind the fence the crowd is still cheering for the White Hawk. The Black Swordsman sits next to you and is already sharpening his blade. His captain will take a day to enjoy this, and then he will want to do it again." />
+	<string id="ce_slayer.tourney_after_left" text="{=ce_slayer_tourney_after_left}You walk off the field while the crowd laughs. The White Hawk bows to them, with the Dragon Slayer on his shoulder. He will not give you another fight before tomorrow." />
+	<string id="ce_slayer.tourney_go_on" text="{=ce_slayer_tourney_go_on}Continue" />
+	<string id="ce_slayer.tourney_won" text="{=ce_slayer_tourney_won}It is lighter than I remember. Or I am carrying less." />
+	<string id="ce_slayer.tourney_thanks" text="{=ce_slayer_tourney_thanks}He is dead. What will you do now?" />
+	<string id="ce_slayer.tourney_farewell" text="{=ce_slayer_tourney_farewell}Sleep, maybe. One night. And then I go on, the same as before, but with better company. Here, take the Dragon Slayer. You earned it on that field, he never did. Swing it yourself, or put it back in my hands when there is work for it. Either way it is with us now." />
+	<string id="ce_slayer.tourney_log_start" text="{=ce_slayer_tourney_log_start}The Black Swordsman has found his old captain. Griffard the White Hawk boasts that nobody can touch him or his warriors, and he is holding a tourney in {TOWN} to prove it, with the Dragon Slayer in his hands. I can walk onto the field there with the Black Swordsman, just the two of us, on foot and in our own gear. We have to beat three groups of three warriors, and then the captain himself. If we lose, we can try again a day later." />
+	<string id="ce_slayer.tourney_log_won" text="{=ce_slayer_tourney_log_won}Griffard the White Hawk is dead, beaten in front of the crowd he invited. The Black Swordsman has something to say to me." />
+	<string id="ce_slayer.tourney_log_done" text="{=ce_slayer_tourney_log_done}The Black Swordsman has his revenge, and he gave me the Dragon Slayer." />
+	<string id="ce_slayer.tourney_log_lost" text="{=ce_slayer_tourney_log_lost}The Black Swordsman is no longer with me, and the White Hawk still has the Dragon Slayer." />
 	<string id="ce_orb.train_title" text="{=ce_orb2_train_title}The Training Area" />
 	<string id="ce_orb.train_ask" text="{=ce_orb2_train_ask}You look annoyed, Bulma." />
 	<string id="ce_orb.train_story" text="{=ce_orb2_train_story}Of course I am annoyed! You and the others sit around camp all evening and call it training. I have seen people work up more of a sweat watering plants." />
@@ -688,7 +876,7 @@
 	<string id="ce_ship.accepted" text="{=ce_ship2_accepted}I hoped you would say that. Only about fifteen of us can get close unseen, and I will be one of them. Follow the shore and look for her masts." />
 	<string id="ce_ship.refused" text="{=ce_ship_refused}As you like. It will keep. I am very good at keeping things, when it suits me." />
 	<string id="ce_ship.place" text="{=ce_ship_place}A man o' war, no less. A tropical fever is eating its way through her crew, so they ran her onto a beach to wait it out. She lies somewhere {REGION}." />
-	<string id="ce_ship.offer" text="{=ce_ship_offer}At sea nobody could touch her. On that sand she is forty-five sick and frightened men. They will still fight like devils, but we will never get a better chance. What do you say, captain?" />
+	<string id="ce_ship.offer" text="{=ce_ship2_offer}At sea nobody could touch her. On that sand she is a crew of sick and frightened men. They will still fight like devils, but we will never get a better chance. What do you say, captain?" />
 	<string id="ce_ship.remind" text="{=ce_ship_remind}Tell me about the ship again." />
 	<string id="ce_ship.reminded" text="{=ce_ship_reminded}She is beached {REGION}. We will have to pass close by to see her. If I remember anything more, you will hear it, and it may even be true." />
 	<string id="ce_ship.reminded_clue" text="{=ce_ship_reminded_clue}I have been thinking. Her crew had to buy their medicine somewhere, and the nearest place was {LANDMARK}. Start there and work along the shore." />
@@ -697,7 +885,7 @@
 	<string id="ce_ship.leader" text="{=ce_ship2_leader}You came for our ship? You will never leave this beach with her. Not while one of us can still stand. All of you, at them!" />
 	<string id="ce_ship.won" text="{=ce_ship_won}Do you hear that? Nobody giving orders but us. She is yours, captain. A bucket of vinegar in every cabin and you would never know anyone had been ill." />
 	<string id="ce_ship.thanks" text="{=ce_ship_thanks}We took her together, John." />
-	<string id="ce_ship.farewell" text="{=ce_ship_farewell}So we did. I will see to the ropes and you see to the helm. Let us get her off this beach before anyone comes looking for her." />
+	<string id="ce_ship.farewell" text="{=ce_ship2_farewell}So we did, and we got her off that beach before anyone came looking for her. I will see to the ropes and you see to the helm." />
 	<string id="ce_ship.region" text="{=ce_ship_region}along the shore {DIRECTION} of {TOWN}" />
 	<string id="ce_ship.camp" text="{=ce_ship_camp}A great warship leans on the sand with her sails furled and her decks silent. Tents stand in rows beneath her hull, and between them pale men in good armour still keep their watch." />
 	<string id="ce_ship.camp_alert" text="{=ce_ship_camp_alert}The crew are on their guard after the last attack, and more men have come ashore to fill the gaps. You will have to come back in a few days." />
@@ -708,12 +896,18 @@
 	<string id="ce_ship.log_tested" text="{=ce_ship_log_tested}John Silver and I have won 10 battles together, and he is beginning to trust me. I think he is keeping a secret, but he will only share it with a friend. Every battle we win together brings us closer, and battles at sea count double." />
 	<string id="ce_ship.log_proven" text="{=ce_ship_log_proven}John Silver counts me as a friend now, and he still looks like a man with a secret. I should talk to him." />
 	<string id="ce_ship.log_start" text="{=ce_ship_log_start}John Silver trusts me at last. A man o' war lies beached {REGION}, and a tropical fever has struck her crew. Search the shore to find her. If I need to hear the way again, I can ask him." />
-	<string id="ce_ship.log_found" text="{=ce_ship_log_found}I have found the beached warship. About forty-five of her crew can still fight. I can bring about fifteen fighters, and John Silver must be one of them. If we are driven off, they will be back to full strength when we return." />
-	<string id="ce_ship.log_won" text="{=ce_ship_log_won}The crew are beaten and the warship is ours. John Silver wants a word." />
-	<string id="ce_ship.log_done" text="{=ce_ship_log_done}We put to sea in the Man O' War. John Silver looks more pleased with himself than ever." />
+	<string id="ce_ship.log_found" text="{=ce_ship2_log_found}I have found the beached warship. About fifty-five of her crew can still fight. I can bring about fifteen fighters, and John Silver must be one of them. If we are driven off, they will be back to full strength when we return." />
+	<string id="ce_ship.log_won" text="{=ce_ship2_log_won}The crew are beaten, and we have put to sea in their warship. John Silver wants a word." />
+	<string id="ce_ship.log_done" text="{=ce_ship2_log_done}The Man O' War is ours. John Silver looks more pleased with himself than ever." />
 	<string id="ce_ship.log_lost" text="{=ce_ship_log_lost}John Silver is no longer with me, and his secret is gone with him." />
 	<string id="ce_ship.log_alone" text="{=ce_ship_log_alone}John Silver is gone, but the warship is mine." />
 	<string id="ce_ship.ship" text="{=ce_ship_ship}Man O' War" />
+	<string id="ce_ship.people" text="{=ce_ship_people}Imperial Sailors" />
+	<string id="ce_ship.culture" text="{=ce_ship_culture}Empire" />
+	<string id="ce_ship.camp_name" text="{=ce_ship_camp_name}Imperial Sailors' Camp" />
+	<string id="ce_ship_rot.people" text="{=ce_ship_rot_people}Velaryon Sailors" />
+	<string id="ce_ship_rot.culture" text="{=ce_ship_rot_culture}Dragonstone" />
+	<string id="ce_ship_rot.camp_name" text="{=ce_ship_rot_camp_name}Velaryon Sailors' Camp" />
 	<string id="ce_lord.title" text="{=ce_lord_title}The Unwanted Bridegroom" />
 	<string id="ce_lord.ask" text="{=ce_lord_ask}You have been watching the road behind us all day, Elizabeth." />
 	<string id="ce_lord.story" text="{=ce_lord_story}It is him. Lord Gorse, the man I was promised to. He has not taken my leaving at all well. He tells everyone that I was stolen." />
@@ -805,20 +999,20 @@
 	<string id="ce_dead.aemon" text="{=ce_dead_aemon}Come closer, please. My eyes left me long ago. You have the step of somebody with a question, and nobody rides this far north for the food." />
 	<string id="ce_dead.asking" text="{=ce_dead_asking}Are the tales true, Maester? Do the dead walk?" />
 	<string id="ce_dead.truth" text="{=ce_dead_truth}They are true. I have heard it from men who stood and fought them, and from men who ran, and they all told me the same thing in the same voice. The threat is real." />
-	<string id="ce_dead.gather" text="{=ce_dead_gather}There is worse. Our rangers speak of a great horde of the dead massing at {PLACE}. Hundreds of them, with a white walker riding at their head." />
+	<string id="ce_dead.gather" text="{=ce_dead2_gather}There is worse. Our rangers speak of a great horde of the dead massing at {PLACE}, with a white walker riding at their head." />
 	<string id="ce_dead.promise" text="{=ce_dead_promise}Then we will stop them there." />
 	<string id="ce_dead.warn" text="{=ce_dead_warn}Take every soldier you can feed. The dead do not tire and they do not bargain, and they will never run from you. I will sit up tonight and listen for the horn." />
 	<string id="ce_dead.warn_deadly" text="{=ce_dead_warn_deadly}Take every soldier you can feed. The dead do not tire, they do not bargain, and they take no prisoners. If you fall out there, nobody will be able to ransom you. I will sit up tonight and listen for the horn." />
 	<string id="ce_dead.army" text="{=ce_dead_army}The Horde of the Dead" />
-	<string id="ce_dead.leader" text="{=ce_dead_leader}(The white walker looks down at you from its dead horse. It does not speak. Behind it, four hundred dead men turn their heads at the same time.)" />
+	<string id="ce_dead.leader" text="{=ce_dead2_leader}(The white walker looks down at you from its dead horse. It does not speak. Behind it, row after row of dead men turn their heads at the same time.)" />
 	<string id="ce_dead.fight" text="{=ce_dead_fight}Hold the line! Nobody runs!" />
 	<string id="ce_dead.won" text="{=ce_dead_won}So it was true. All of it. I kept looking at their faces, in case I knew one." />
 	<string id="ce_dead.thanks" text="{=ce_dead_thanks}You did not have to see that with me." />
 	<string id="ce_dead.farewell" text="{=ce_dead_farewell}Yeah, I did. You said we look after our own. Figured that was just something people say. Guess it ain't." />
 	<string id="ce_dead.log_start" text="{=ce_dead_log_start}Daryl wants to know whether the tales of white walkers are true. We should ask at {TOWN}." />
-	<string id="ce_dead.log_told" text="{=ce_dead_log_told}Maester Aemon says the threat is real. A white walker is gathering a horde of 400 dead around {PLACE}. They will attack me on sight whatever the odds, and they never retreat. Their losses are replaced every day, so I have to beat them in one battle." />
+	<string id="ce_dead.log_told" text="{=ce_dead2_log_told}Maester Aemon says the threat is real. A white walker is gathering a large horde of the dead around {PLACE}. They will attack me on sight whatever the odds, and they never retreat. Their losses are replaced every day, so I have to beat them in one battle." />
 	<string id="ce_dead.log_deadly" text="{=ce_dead_log_deadly}The dead take no prisoners. If they beat me, I will die there." />
-	<string id="ce_dead.log_won" text="{=ce_dead_log_won}The horde at {PLACE} is destroyed. Daryl wants a word." />
+	<string id="ce_dead.log_won" text="{=ce_dead2_log_won}The horde at {PLACE} is destroyed, and the lords of the far north know who to thank for it. Daryl wants a word." />
 	<string id="ce_dead.log_done" text="{=ce_dead_log_done}The tales were true, and the horde is gone. Daryl Dixon has learned a great deal from it, and he trusts me now." />
 	<string id="ce_dead.log_lost" text="{=ce_dead_log_lost}Daryl Dixon is no longer with me, so nobody is asking about the dead any more." />
 	<string id="ce_boat.title" text="{=ce_boat_title}The Boat" />
@@ -881,6 +1075,63 @@
 	<string id="ce_boat.isle_log_won" text="{=ce_boat_isle_log_won}I answered Bjarka the Seeress's three questions, and she gave me the Sword of Kings. Flokmar has not taken his eyes off it." />
 	<string id="ce_boat.isle_log_done" text="{=ce_boat_isle_log_done}The Sword of Kings once belonged to an old friend of Flokmar's. Now it is mine to carry." />
 	<string id="ce_boat.isle_log_lost" text="{=ce_boat_isle_log_lost}Flokmar is no longer with me, and I will not cross that sea without him." />
+	<string id="ce_boat.sea_title" text="{=ce_boat_sea_title}The Weapon of Kings: The Sea" />
+	<string id="ce_boat.sea_begun" text="{=ce_boat_sea_begun}Bjarka's words come back to you: a king's sword must be earned, and the sea asks first." />
+	<string id="ce_boat.sea_wins" text="{=ce_boat_sea_wins}Battles won at sea" />
+	<string id="ce_boat.sea_kills" text="{=ce_boat_sea_kills}Enemies beaten at sea with the Sword of Kings" />
+	<string id="ce_boat.sea_remind" text="{=ce_boat_sea_remind}How are we doing out at sea, Flokmar?" />
+	<string id="ce_boat.sea_reminded" text="{=ce_boat_sea_reminded}The boat is keeping count! Battles still to win out there: {WINS_LEFT}. Men still to knock into the water with his sword: {KILLS_LEFT}. Use the sword! She does not count the others." />
+	<string id="ce_boat.sea_reminded_ready" text="{=ce_boat_sea_reminded_ready}We have done it! Even the gulls have stopped laughing at us. Back to {TOWN} now, to the blind one. She will know already, but it is polite to go." />
+	<string id="ce_boat.sea_log_start" text="{=ce_boat_sea_log_start}Bjarka gave me the Sword of Kings, but a sword like this has to be earned. The sea asks first. I must win {WINS} battles at sea, and beat {KILLS} enemies in them with the Sword of Kings in my own hand." />
+	<string id="ce_boat.sea_log_wins" text="{=ce_boat_sea_log_wins}I must win battles at sea." />
+	<string id="ce_boat.sea_log_kills" text="{=ce_boat_sea_log_kills}I must beat enemies in battles at sea with the Sword of Kings." />
+	<string id="ce_boat.sea_proven" text="{=ce_boat_sea_proven}The sea knows your name now. Bjarka will want to hear of it." />
+	<string id="ce_boat.sea_log_proven" text="{=ce_boat_sea_log_proven}I have proven my strength at sea. I should go back to Bjarka the Seeress in {TOWN}, and Flokmar should come with me." />
+	<string id="ce_boat.sea_log_done" text="{=ce_boat_sea_log_done}Bjarka says that the sea knows my name." />
+	<string id="ce_boat.sea_log_lost" text="{=ce_boat_sea_log_lost}Flokmar is no longer with me, and the sword feels heavier without him." />
+	<string id="ce_boat.land_keeper" text="{=ce_boat_land_keeper}You smell of salt and other men's blood. (The bells in her hair stir.) Good. The drowned have been talking about you. They say the sword did not shake in your hand." />
+	<string id="ce_boat.land_ready" text="{=ce_boat_land_ready}I have proven my strength at sea. What now?" />
+	<string id="ce_boat.land_given" text="{=ce_boat_land_given}Now the earth wants to know you too. Twenty battles on land, traveller, and a hundred of your enemies beaten with that same sword. The sea forgets. The earth keeps everything that is laid in it. Come back to me when it has enough." />
+	<string id="ce_boat.land_title" text="{=ce_boat_land_title}The Weapon of Kings: The Land" />
+	<string id="ce_boat.land_wins" text="{=ce_boat_land_wins}Battles won on land" />
+	<string id="ce_boat.land_kills" text="{=ce_boat_land_kills}Enemies beaten on land with the Sword of Kings" />
+	<string id="ce_boat.land_remind" text="{=ce_boat_land_remind}What does the seeress still want from us?" />
+	<string id="ce_boat.land_reminded" text="{=ce_boat_land_reminded}Dry battles. Pah! Still to win: {WINS_LEFT}. Still to fall to his sword: {KILLS_LEFT}. I will be in the back, thinking about the boat." />
+	<string id="ce_boat.land_reminded_ready" text="{=ce_boat_land_reminded_ready}Nothing! That is all of it! Let us go back to {TOWN}. I had a dream about her last night. She was holding a storm in her lap, like a cat." />
+	<string id="ce_boat.land_log_start" text="{=ce_boat_land_log_start}Bjarka says that the earth wants to know me too. I must win {WINS} battles on land, and beat {KILLS} enemies in them with the Sword of Kings in my own hand." />
+	<string id="ce_boat.land_log_wins" text="{=ce_boat_land_log_wins}I must win battles on land." />
+	<string id="ce_boat.land_log_kills" text="{=ce_boat_land_log_kills}I must beat enemies in battles on land with the Sword of Kings." />
+	<string id="ce_boat.land_proven" text="{=ce_boat_land_proven}The earth has had enough. Bjarka is waiting for you." />
+	<string id="ce_boat.land_log_proven" text="{=ce_boat_land_log_proven}I have proven my strength on land as well. I should go back to Bjarka the Seeress in {TOWN}, and Flokmar should come with me." />
+	<string id="ce_boat.land_log_done" text="{=ce_boat_land_log_done}Bjarka says that I have mastered the weapon of kings." />
+	<string id="ce_boat.land_log_lost" text="{=ce_boat_land_log_lost}Flokmar is no longer with me, and the sword feels heavier without him." />
+	<string id="ce_boat.god_keeper" text="{=ce_boat_god_keeper}Stop there. Let me listen. (She tilts her head toward the sword and smiles.) It is quiet. It has stopped asking for its old master. You have mastered the weapon of kings, traveller." />
+	<string id="ce_boat.god_what" text="{=ce_boat_god_what}Then what is left for me to master?" />
+	<string id="ce_boat.god_hammer" text="{=ce_boat_god_hammer}Kings die. I have told many of them the day. It is time for a weapon worthy of a god. There is a hammer that fell out of a storm, and the man who picked it up never put it down. He has grown as wide as a door, and thunder follows him about like a dog." />
+	<string id="ce_boat.god_where" text="{=ce_boat_god_where}Where do I find this man?" />
+	<string id="ce_boat.god_given" text="{=ce_boat_god_given}Close. So close that I hear them singing. He and his warriors have been waiting a long time to be challenged, and nobody has ever come. Here, I will put my finger on your map. Do not be late, and do not expect him to be sorry for you." />
+	<string id="ce_thunder.title" text="{=ce_thunder_title}A Weapon Worthy of a God" />
+	<string id="ce_thunder.remind" text="{=ce_thunder_remind}Tell me again about the man with the hammer." />
+	<string id="ce_thunder.reminded_found" text="{=ce_thunder_reminded_found}He is {REGION}, and he is bigger than my boat! Well, not bigger. Wider. Bjarka says he has waited years for somebody to come. So we should bring our best fighters, and something heavy to hide behind." />
+	<string id="ce_thunder.region" text="{=ce_thunder_region}{DIRECTION} of {TOWN}" />
+	<string id="ce_thunder.leader" text="{=ce_thunder_leader}HA! At last! Do you know how long I have sat on this rock, waiting for somebody with the belly to walk up here? (He pats his own, and then lifts the hammer as if it weighs nothing.) You have beaten my lads, so you have earned a proper death. Come on, then. Just you and me? Or do you want to share it with your friends?" />
+	<string id="ce_thunder.duel" text="{=ce_thunder_duel}Just you and me, big man." />
+	<string id="ce_thunder.together" text="{=ce_thunder_together}There is enough of you for all of us. Take him!" />
+	<string id="ce_thunder.no_fighters" text="{=ce_thunder_no_fighters}There is nobody left to fight beside you." />
+	<string id="ce_thunder.won" text="{=ce_thunder_won}Did you see him fall? The whole island jumped! Hee hee hee! Now, pick it up. Go on, pick it up. Oh, look at that. It lets you. I tried while you were not looking. I think I have hurt my back." />
+	<string id="ce_thunder.thanks" text="{=ce_thunder_thanks}A weapon worthy of a god. She was right." />
+	<string id="ce_thunder.farewell" text="{=ce_thunder_farewell}She is always right. It is very annoying. But listen to me: no swinging that thing on my boat. Not ever! One sneeze and we are all fish." />
+	<string id="ce_thunder.people" text="{=ce_thunder_people}Northmen" />
+	<string id="ce_thunder.culture" text="{=ce_thunder_culture}Norse" />
+	<string id="ce_thunder.camp_name" text="{=ce_thunder_camp_name}Northmen Camp" />
+	<string id="ce_thunder.camp" text="{=ce_thunder_camp}Banners crack in the wind, and on every one of them is a hammer between two bolts of lightning. Big men in furs and good mail sit around the fires with axes across their knees, singing about the end of the world. Behind them somebody laughs, and it sounds like thunder." />
+	<string id="ce_thunder.camp_alert" text="{=ce_thunder_camp_alert}The singing has stopped, and there are axes on every path. They look pleased that you came, and they would like you to try again. It would be wise to rest for a few days first." />
+	<string id="ce_thunder.attack" text="{=ce_thunder_attack}Challenge the thunder-sworn" />
+	<string id="ce_thunder.log_found" text="{=ce_thunder_log_found}Bjarka the Seeress says that I have mastered the weapon of kings, and that it is time for a weapon worthy of a god. A giant of a man carries it, and his camp is {REGION}. He and his warriors have been waiting a long time to be challenged. There are about thirty of them, the best fighters in the north, and I can only bring about fifteen. If we are driven off, they will be back to full strength when we return." />
+	<string id="ce_thunder.log_won" text="{=ce_thunder_log_won}Thorgrim Thunder-Born is beaten. Flokmar wants a word." />
+	<string id="ce_thunder.log_done" text="{=ce_thunder_log_done}Mjolnir is mine. I have a weapon worthy of a god." />
+	<string id="ce_thunder.log_lost" text="{=ce_thunder_log_lost}Flokmar is no longer with me. The man with the hammer will have to wait a little longer." />
+	<string id="ce_thunder.log_alone" text="{=ce_thunder_log_alone}Flokmar is gone, but Thorgrim Thunder-Born is beaten and Mjolnir is mine." />
 	<string id="ce_doom.title" text="{=ce_doom_title}The Ruins of Old Valyria" />
 	<string id="ce_doom.ask" text="{=ce_doom_ask}What do you know about old Valyria, Dameon?" />
 	<string id="ce_doom.story" text="{=ce_doom_story}Everything that can be learned from songs and maps. I have never set foot there. Few have, and fewer came back. The Doom broke the mountains open and boiled the sea in a single day." />

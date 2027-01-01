@@ -19,7 +19,7 @@ namespace CompanionsExpanded
         [SaveableField(1)]
         private int _stage;
 
-        protected StagedQuest(string id, Hero companion, int gold) : base("ce_" + id + "_" + (int)CampaignTime.Now.ToHours, companion, gold)
+        protected StagedQuest(string id, Hero companion, int gold) : base(Dated("ce_" + id), companion, gold)
         {
         }
 
@@ -77,7 +77,7 @@ namespace CompanionsExpanded
         public virtual void Begin()
         {
             StartQuest();
-            AddLog(Line("log_start"));
+            AddQuietLog(Line("log_start"));
         }
 
         public void Win()
@@ -99,7 +99,7 @@ namespace CompanionsExpanded
         {
             Hero companion = QuestGiver;
             bool isHere = HasCompanion;
-            AddLog(Line(isHere ? "log_done" : "log_lost"));
+            AddQuietLog(Line(isHere ? "log_done" : "log_lost"));
             CompleteQuestWithSuccess();
             CleanUp();
             GiveReward();
@@ -111,6 +111,13 @@ namespace CompanionsExpanded
         public void LoseCompanion()
         {
             CompleteQuestWithCancel(Line("log_lost"));
+            CleanUp();
+        }
+
+        // Takes the quest away so it can be played again. Used by the cheat menu.
+        internal void Abandon()
+        {
+            CompleteQuestWithCancel();
             CleanUp();
         }
 
@@ -129,13 +136,13 @@ namespace CompanionsExpanded
         {
         }
 
-        protected static void GiveItem(string id)
+        protected static void GiveItem(string id, int count = 1)
         {
             ItemObject item = MBObjectManager.Instance.GetObject<ItemObject>(id);
             if (item == null)
                 SubModule.Log("quest reward not found: " + id);
             else
-                PartyBase.MainParty.ItemRoster.AddToCounts(item, 1);
+                PartyBase.MainParty.ItemRoster.AddToCounts(item, count);
         }
     }
 
@@ -189,7 +196,13 @@ namespace CompanionsExpanded
                 _army.Ai.SetDoNotAttackMainParty(RestHours);
             else if (PlayerEncounter.Current != null)
                 return;
+            Wander();
             Plan.Hunt(_army, Home);
+        }
+
+        // Picks a new home for an army that never stays in one place.
+        protected virtual void Wander()
+        {
         }
 
         // The player has beaten the army.
@@ -237,6 +250,9 @@ namespace CompanionsExpanded
 
         // True when it begins as soon as the quest before it ends.
         public bool FollowsOn { get; set; }
+
+        // False when the companion is not the one who offers it.
+        public bool IsOffered { get; set; } = true;
 
         // True when there is nothing left to say once it is done.
         public bool EndsAtOnce { get; set; }

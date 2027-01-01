@@ -41,8 +41,10 @@ namespace CompanionsExpanded
 
         // The companion tells their story and asks for help.
         // A companion with a second quest puts "name" in front of its lines.
-        public void AddOffer(Func<bool> canOffer, Action begin, string name = "")
+        // "isAnnounced" tells when the journal should send the player to the companion.
+        public void AddOffer(Func<bool> canOffer, Action begin, string name = "", Func<bool> isAnnounced = null)
         {
+            Announce(isAnnounced ?? canOffer, name);
             string step = "ce_" + name;
             Player(name + "ask", MainOptions, step + "story", () => IsTalking && canOffer());
             Npc(name + "story", step + "story", step + "place");
@@ -52,6 +54,12 @@ namespace CompanionsExpanded
             Player(name + "refuse", step + "answer", step + "refused");
             Npc(name + "accepted", step + "accepted", MainOptions, null, begin);
             Npc(name + "refused", step + "refused", MainOptions);
+        }
+
+        // Puts "Speak to" the companion in the journal while the quest can be started.
+        public void Announce(Func<bool> isOffered, string name = "")
+        {
+            InviteBehavior.Add(new QuestInvite(_group, name, _companionId, isOffered));
         }
 
         // The companion speaks once the fight is won, and the quest can end.

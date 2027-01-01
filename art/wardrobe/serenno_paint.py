@@ -1,7 +1,7 @@
 """Colours and patterns for Count Serenno's clothes."""
 from paint import TAU, line, np, rgb, run, smooth, tri
 
-BLACK, BROWN, BRONZE = rgb(15, 14, 15), rgb(50, 35, 28), rgb(112, 72, 40)
+BLACK, BROWN, BRONZE = rgb(15, 14, 15), rgb(66, 47, 37), rgb(112, 72, 40)
 
 
 def silk(a, tone=BLACK, sheen=.70):

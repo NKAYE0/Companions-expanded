@@ -1,3 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The warship won in John Silver's quest. upgrades="best" fits the finest part in every slot. Otherwise list each one: <Piece slot="sail" id="..." /> -->
-<PrizeShip hull="vlandia_heavy_ship" upgrades="best" />
+<PrizeShip hull="vlandia_heavy_ship">
+	<Piece slot="fore" id="fore_heavy_ballista_iron" />
+	<Piece slot="aft" id="aft_battlement_lvl3_wrudder" />
+	<Piece slot="hull" id="hull_copper_lvl3" />
+	<Piece slot="deck" id="deck_heavy_storm_cover_lvl3" />
+	<Piece slot="oars" id="oars_wide_lvl3" />
+	<Piece slot="sail" id="sails_lvl3" />
+</PrizeShip>

@@ -17,12 +17,24 @@ namespace CompanionsExpanded
         {
         }
 
+        // Counts the quests given since the game was started.
+        private static int _given;
+
+        // Makes an id that is never used twice, so a quest that is played again gets its own journal entry.
+        protected static string Dated(string id)
+        {
+            return id + "_" + (int)CampaignTime.Now.ToHours + "_" + ++_given;
+        }
+
         // Where this quest's words are kept in ce_strings.xml.
         public abstract string TextGroup { get; }
 
         public override TextObject Title => Text("title");
 
         public override bool IsRemainingTimeHidden => true;
+
+        // Without this the game cancels the quest when a save is loaded.
+        public override string SpecialQuestType => "CompanionsExpanded";
 
         // True while the companion is alive and in the player's clan.
         public bool HasCompanion => QuestGiver != null && QuestGiver.IsAlive && QuestGiver.CompanionOf == Clan.PlayerClan;
@@ -41,6 +53,18 @@ namespace CompanionsExpanded
             return QuestText.Find(TextGroup, id);
         }
 
+        // Writes in the journal without a notice. Used when the game or the companion already tells the player.
+        protected void AddQuietLog(TextObject text)
+        {
+            AddLog(text, true);
+        }
+
+        // Starts a count in the journal, also without a notice.
+        protected JournalLog AddQuietCount(TextObject text, TextObject task, int count, int needed)
+        {
+            return AddDiscreteLog(text, task, count, needed, null, true);
+        }
+
         protected static void LevelUp(Hero hero, int levels)
         {
             hero.HeroDeveloper.SetInitialLevel(hero.Level + levels);
@@ -52,7 +76,7 @@ namespace CompanionsExpanded
         internal void TrackMaterials(QuestMaterials materials, string logId)
         {
             for (int i = 0; i < materials.Count; i++)
-                AddDiscreteLog(Text(logId).SetTextVariable("ITEM", materials.Name(i)), materials.Name(i), materials.Shown(i), materials.Needed(i));
+                AddQuietCount(Text(logId).SetTextVariable("ITEM", materials.Name(i)), materials.Name(i), materials.Shown(i), materials.Needed(i));
         }
 
         internal void ShowMaterials(QuestMaterials materials)
@@ -109,6 +133,14 @@ namespace CompanionsExpanded
             AddClassDefinition(typeof(HideoutBountyQuest), 20);
             AddClassDefinition(typeof(VultureQuest), 21);
             AddClassDefinition(typeof(FeastQuest), 22);
+            AddClassDefinition(typeof(InviteQuest), 23);
+            AddClassDefinition(typeof(StrengthQuest), 24);
+            AddClassDefinition(typeof(ThunderQuest), 25);
+            AddClassDefinition(typeof(RiderQuest), 26);
+            AddClassDefinition(typeof(KhalasarQuest), 27);
+            AddClassDefinition(typeof(AmbushQuest), 28);
+            AddClassDefinition(typeof(SwordsmanQuest), 29);
+            AddClassDefinition(typeof(TourneyQuest), 30);
         }
     }
 

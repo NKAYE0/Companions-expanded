@@ -130,7 +130,7 @@ def blade(k):
 def collar(k):
     """The metal sleeve at the foot of the blade."""
     back, w = k.wide / 2 + .10, k.wide + .17
-    v = np.array([0, .10, .32, w * .36, w * .75, w - .10, w])
+    v = np.array([0, .10, .32, w * RIDGE, w * (RIDGE + (1 - RIDGE) * .61), w - .10, w])
     y = np.array([.16, .34, .42, k.thick + .11, .30, .17, .06])
     ring = np.concatenate([np.stack([back - v, y], 1), np.stack([back - v, -y], 1)[::-1]])
     ring = np.concatenate([ring, ring[:1]])

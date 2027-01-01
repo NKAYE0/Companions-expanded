@@ -108,7 +108,7 @@ namespace CompanionsExpanded
             PartyBase.MainParty.PrisonRoster.AddToCounts(Plan.Leader, 1);
             if (takesSword)
                 GiveItem(Despair);
-            AddLog(Line(takesSword ? "log_sword" : "log_no_sword"));
+            AddQuietLog(Line(takesSword ? "log_sword" : "log_no_sword"));
             Win();
         }
 

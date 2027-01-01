@@ -1909,4 +1909,164 @@
 		<Flags
 			ForceAttachOffHandPrimaryItemBone="true" />
 	</Item>
+	<!-- Moon Tide, the blue katana. -->
+	<CraftedItem
+		id="ce_moon_tide"
+		name="{=ce_moon_tide}Moon Tide"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="115000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_moon_tide_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_moon_tide_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_moon_tide_rot"
+		name="{=ce_moon_tide}Moon Tide"
+		crafting_template="OneHandedSword"
+		culture="Culture.khuzait"
+		value="275000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_moon_tide_blade" Type="Blade" scale_factor="100" />
+			<Piece id="ce_moon_tide_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- Tidebreaker, the trident. -->
+	<CraftedItem
+		id="ce_trident"
+		name="{=ce_trident}Tidebreaker"
+		crafting_template="TwoHandedPolearm"
+		culture="Culture.empire"
+		value="115000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_trident_head" Type="Blade" scale_factor="100" />
+			<Piece id="default_polearm_guard" Type="Guard" scale_factor="100" />
+			<Piece id="ce_trident_handle" Type="Handle" scale_factor="100" />
+			<Piece id="default_polearm_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_trident_rot"
+		name="{=ce_trident}Tidebreaker"
+		crafting_template="TwoHandedPolearm"
+		culture="Culture.empire"
+		value="275000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_trident_head" Type="Blade" scale_factor="100" />
+			<Piece id="default_polearm_guard" Type="Guard" scale_factor="100" />
+			<Piece id="ce_trident_handle" Type="Handle" scale_factor="100" />
+			<Piece id="default_polearm_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- Mjolnir. -->
+	<CraftedItem
+		id="ce_mjolnir"
+		name="{=ce_mjolnir}Mjolnir"
+		crafting_template="Mace"
+		culture="Culture.sturgia"
+		value="150000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_mjolnir_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_mjolnir_handle" Type="Handle" scale_factor="110" />
+			<Piece id="default_polearm_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_mjolnir_rot"
+		name="{=ce_mjolnir}Mjolnir"
+		crafting_template="Mace"
+		culture="Culture.sturgia"
+		value="350000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_mjolnir_head" Type="Blade" scale_factor="100" />
+			<Piece id="ce_mjolnir_handle" Type="Handle" scale_factor="110" />
+			<Piece id="default_polearm_pommel" Type="Pommel" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The Sultan's Wrath. -->
+	<CraftedItem
+		id="ce_sultans_wrath"
+		name="{=ce_sultans_wrath}The Sultan's Wrath"
+		crafting_template="OneHandedSword"
+		culture="Culture.aserai"
+		value="30000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_sultans_wrath_blade" Type="Blade" scale_factor="108" />
+			<Piece id="ce_sultans_wrath_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The same weapon, priced for Realm of Thrones. -->
+	<CraftedItem
+		id="ce_sultans_wrath_rot"
+		name="{=ce_sultans_wrath}The Sultan's Wrath"
+		crafting_template="OneHandedSword"
+		culture="Culture.aserai"
+		value="60000"
+		is_merchandise="false"
+		has_modifier="false">
+		<Pieces>
+			<Piece id="ce_sultans_wrath_blade" Type="Blade" scale_factor="108" />
+			<Piece id="ce_sultans_wrath_handle" Type="Handle" scale_factor="100" />
+		</Pieces>
+	</CraftedItem>
+	<!-- The Great Stallion, the horse from Kozharo's quest: black, with a dark red mane and tail. -->
+	<Item
+		id="ce_great_stallion"
+		name="{=ce_great_stallion}The Great Stallion"
+		mesh="horse_brown"
+		is_merchandise="false"
+		item_category="noble_horse"
+		value="150000"
+		subtype="horse"
+		culture="Culture.khuzait"
+		weight="500"
+		difficulty="230"
+		Type="Horse">
+		<ItemComponent>
+			<Horse
+				monster="Monster.horse"
+				maneuver="86"
+				speed="76"
+				charge_damage="55"
+				body_length="120"
+				is_mountable="true"
+				extra_health="250">
+				<AdditionalMeshes>
+					<Mesh
+						name="horse_mane"
+						affected_by_cover="true" />
+				</AdditionalMeshes>
+				<Materials>
+					<Material
+						name="horse_black_mat">
+						<MeshMultipliers>
+							<MeshMultiplier
+								mesh_multiplier="FF260704"
+								percentage="1.0" />
+						</MeshMultipliers>
+					</Material>
+				</Materials>
+			</Horse>
+		</ItemComponent>
+		<Flags
+			Civilian="true" />
+	</Item>
 </Items>

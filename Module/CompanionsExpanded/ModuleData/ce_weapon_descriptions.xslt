@@ -52,6 +52,10 @@
 			<AvailablePiece id="ce_afrar_tachi_handle" />
 			<AvailablePiece id="ce_red_death_blade" />
 			<AvailablePiece id="ce_red_death_handle" />
+			<AvailablePiece id="ce_moon_tide_blade" />
+			<AvailablePiece id="ce_moon_tide_handle" />
+			<AvailablePiece id="ce_sultans_wrath_blade" />
+			<AvailablePiece id="ce_sultans_wrath_handle" />
 			<AvailablePiece id="ce_trunks_sword_blade" />
 			<AvailablePiece id="ce_trunks_sword_handle" />
 			<AvailablePiece id="ce_sword_of_kings_blade" />
@@ -80,6 +84,22 @@
 			<xsl:apply-templates select="@*|node()" />
 			<AvailablePiece id="ce_ashen_axe_head" />
 			<AvailablePiece id="ce_ashen_axe_handle" />
+		</xsl:copy>
+	</xsl:template>
+	<!-- Lets the trident be used in one hand, in two hands, couched and braced. -->
+	<xsl:template match="WeaponDescription[@id='OneHandedPolearm' or @id='TwoHandedPolearm' or @id='TwoHandedPolearm_Couchable' or @id='TwoHandedPolearm_Bracing']/AvailablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<AvailablePiece id="ce_trident_head" />
+			<AvailablePiece id="ce_trident_handle" />
+		</xsl:copy>
+	</xsl:template>
+	<!-- Lets this hammer be used in one hand. -->
+	<xsl:template match="WeaponDescription[@id='Mace']/AvailablePieces">
+		<xsl:copy>
+			<xsl:apply-templates select="@*|node()" />
+			<AvailablePiece id="ce_mjolnir_head" />
+			<AvailablePiece id="ce_mjolnir_handle" />
 		</xsl:copy>
 	</xsl:template>
 </xsl:stylesheet>

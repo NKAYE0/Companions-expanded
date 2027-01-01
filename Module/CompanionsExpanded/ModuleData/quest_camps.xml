@@ -7,9 +7,18 @@
 	<Camp quest="silver" map="war_sails" hideout="hideout_seaside_19" />
 	<Camp quest="ashen_ghost" map="rot" hideout="wight_hideout_5" />
 	<Camp quest="takeshi" map="rot" hideout="hideout_yiti_2" />
+	<Camp quest="thunder" map="rot" hideout="skagosi_hideout_1" />
+	<Camp quest="thunder" map="war_sails" hideout="hideout_seaside_9" />
 	<Town quest="elizabeth" map="rot" town="town_EN2" />
 	<Town quest="elizabeth" map="war_sails" town="town_V3" />
 	<Town quest="elizabeth" map="vanilla" town="town_V3" />
+	<Town quest="orb" map="rot" town="ROT_town33" />
+	<Town quest="orb" map="war_sails" town="town_EN2" />
+	<Town quest="orb" map="vanilla" town="town_EW5" />
+	<Town quest="khalasar" map="rot" town="town_K3" />
+	<Town quest="robin" map="rot" town="ROT_castle61_village2" />
+	<Town quest="robin" map="war_sails" town="village_B1_4" />
+	<Town quest="robin" map="vanilla" town="village_V4_1" />
 	<Town quest="wexley" map="rot" town="town_V6" />
 	<Town quest="wexley" map="war_sails" town="town_EN1" />
 	<Town quest="wexley" map="vanilla" town="town_EN1" />
@@ -22,4 +31,7 @@
 	<Town quest="vulture" map="war_sails" town="town_A8" />
 	<Town quest="vulture" map="vanilla" town="town_A8" />
 	<Town quest="feast" map="rot" town="town_EW5" />
+	<Town quest="tourney" map="rot" town="ROT_town4" />
+	<Town quest="tourney" map="war_sails" town="town_V1" />
+	<Town quest="tourney" map="vanilla" town="town_V1" />
 </QuestCamps>

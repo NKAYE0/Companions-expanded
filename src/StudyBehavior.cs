@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.GameMenus;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -8,7 +9,7 @@ using TaleWorlds.Localization;
 namespace CompanionsExpanded
 {
     // Runs Edric Wexley's quest: his dialogue and the books for sale in the town.
-    internal class StudyBehavior : CampaignBehaviorBase
+    internal class StudyBehavior : CampaignBehaviorBase, IReplayable
     {
         public const string Quest = "wexley";
 
@@ -19,6 +20,21 @@ namespace CompanionsExpanded
         private bool _isDone;
 
         private static StudyQuest Running => CompanionQuest.Running<StudyQuest>();
+
+        public IEnumerable<QuestReplay> Replays
+        {
+            get
+            {
+                if (QuestCamps.FindTown(Quest) != null)
+                    yield return new QuestReplay(EdricId, QuestText.Find(TextGroup, "title"), Reset);
+            }
+        }
+
+        private void Reset()
+        {
+            Running?.CompleteQuestWithCancel();
+            _isDone = false;
+        }
 
         public override void RegisterEvents()
         {

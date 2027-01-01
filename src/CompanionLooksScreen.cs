@@ -13,7 +13,10 @@ namespace CompanionsExpanded
     // Tells the game which companion the face editor is open for.
     public class CompanionLooksState : GameState
     {
+        // Null when the face belongs to somebody from a quest.
         public Hero Companion { get; }
+
+        public CharacterObject Person { get; }
 
         public override bool IsMenuState => true;
 
@@ -25,6 +28,12 @@ namespace CompanionsExpanded
         public CompanionLooksState(Hero companion)
         {
             Companion = companion;
+            Person = companion.CharacterObject;
+        }
+
+        public CompanionLooksState(CharacterObject person)
+        {
+            Person = person;
         }
     }
 
@@ -33,12 +42,14 @@ namespace CompanionsExpanded
     public class CompanionLooksScreen : ScreenBase, IGameStateListener
     {
         private readonly Hero _companion;
+        private readonly CharacterObject _person;
         private readonly BodyGeneratorView _editor;
 
         public CompanionLooksScreen(CompanionLooksState state)
         {
             LoadingWindow.EnableGlobalLoadingWindow();
             _companion = state.Companion;
+            _person = state.Person;
             HairColorPatch.Edited = _companion;
             // The game hides the age, weight and build sliders in a campaign unless this is on while the editor is built.
             bool shown = FaceGen.ShowDebugValues;
@@ -46,7 +57,7 @@ namespace CompanionsExpanded
             try
             {
                 _editor = new BodyGeneratorView(SaveAndClose, GameTexts.FindText("str_done"), Close, GameTexts.FindText("str_cancel"),
-                    _companion.CharacterObject, false, null, null, null, null, null, null, null);
+                    _person, false, null, null, null, null, null, null, null);
                 _editor.DataSource.CanChangeGender = false;
             }
             finally
@@ -58,9 +69,14 @@ namespace CompanionsExpanded
         // Puts the edited face and body on the companion.
         private void SaveAndClose()
         {
-            if (_editor.BodyGen.IsFemale == _companion.IsFemale)
+            BodyProperties edited = _editor.BodyGen.CurrentBodyProperties;
+            if (_companion == null)
             {
-                BodyProperties edited = _editor.BodyGen.CurrentBodyProperties;
+                if (!QuestPeople.Save(_person, edited))
+                    InformationManager.DisplayMessage(new InformationMessage(new TextObject("{=ce_tool_not_saved}The file could not be saved.").ToString(), Colors.Red));
+            }
+            else if (_editor.BodyGen.IsFemale == _companion.IsFemale)
+            {
                 _companion.StaticBodyProperties = edited.StaticProperties;
                 _companion.Weight = edited.Weight;
                 _companion.Build = edited.Build;

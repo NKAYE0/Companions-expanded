@@ -3,6 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using SandBox.Conversation.MissionLogics;
 using SandBox.Missions.MissionLogics.Hideout;
+using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 
 namespace CompanionsExpanded
@@ -28,6 +29,7 @@ namespace CompanionsExpanded
             try
             {
                 HideoutMissionController.StartBossFightBattleMode();
+                GiveBackControl(agent.Mission);
                 return false;
             }
             catch (Exception e)
@@ -35,6 +37,14 @@ namespace CompanionsExpanded
                 SubModule.Log("the last fight could not start by itself: " + e);
                 return true;
             }
+        }
+
+        // The game moves the player's character by itself in the scene before the fight, and normally only stops once the talk is over.
+        private static void GiveBackControl(Mission mission)
+        {
+            Agent player = mission.MainAgentServer ?? Agent.Main;
+            if (player != null && player.IsActive())
+                player.Controller = AgentControllerType.Player;
         }
     }
 }

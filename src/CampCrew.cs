@@ -7,6 +7,8 @@ using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Party.PartyComponents;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.Core;
+using TaleWorlds.Localization;
 using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
@@ -24,6 +26,17 @@ namespace CompanionsExpanded
 
         // True when none of the quest's own fighters can be kept as prisoners.
         public bool LeavesNoPrisoners { get; set; }
+
+        // Gives the crew's own banner, or null to use the bandits' banner.
+        public Func<Banner> Banner { get; set; }
+
+        // The kind of banner the crew plants around the camp, or null for none.
+        public string Pole { get; set; }
+
+        // Where the names of the crew's people are kept, or null to use the bandits' names.
+        public string PeopleText { get; set; }
+
+        public bool HasOwnPeople => PeopleText != null;
 
         private readonly string _partyId;
         private readonly Dictionary<string, int> _troops;
@@ -50,6 +63,7 @@ namespace CompanionsExpanded
 
             foreach (MobileParty party in crew)
                 party.MemberRoster.Clear();
+            ClaimCamp(camp);
             MobileParty first = crew.FirstOrDefault(p => p.IsBanditBossParty) ?? crew[0];
             first.MemberRoster.AddToCounts(Find(LeaderId), 1);
 
@@ -60,6 +74,33 @@ namespace CompanionsExpanded
                 for (int i = 0; i < troop.Value; i++)
                     crew[next++ % crew.Count].MemberRoster.AddToCounts(Find(troop.Key), 1);
             }
+        }
+
+        // Gives the camp and the crew their own banner and name.
+        public void ClaimCamp(Settlement camp)
+        {
+            List<PartyBase> crew = camp.Parties.Where(IsCrew).Select(p => p.Party).ToList();
+            Banner banner = Banner?.Invoke();
+            if (banner != null)
+            {
+                foreach (PartyBase party in crew.Append(camp.Party).Where(p => p.CustomBanner == null))
+                    party.SetCustomBanner(new Banner(banner));
+            }
+            if (!HasOwnPeople)
+                return;
+            foreach (PartyBase party in crew.Where(p => TextObject.IsNullOrEmpty(p.CustomName)))
+                party.SetCustomName(QuestText.Find(PeopleText, "people"));
+            if (TextObject.IsNullOrEmpty(camp.Party.CustomName))
+                camp.Party.SetCustomName(QuestText.Find(PeopleText, "camp_name"));
+        }
+
+        // Gives the camp its ordinary look and name back.
+        public void LeaveCamp(Settlement camp)
+        {
+            if (Banner != null && camp.Party.CustomBanner != null)
+                camp.Party.SetCustomBanner(null);
+            if (HasOwnPeople && !TextObject.IsNullOrEmpty(camp.Party.CustomName))
+                camp.Party.SetCustomName(TextObject.GetEmpty());
         }
 
         // True when the whole crew is in the camp.
@@ -84,6 +125,12 @@ namespace CompanionsExpanded
             RemovePrisoners(LeaderId);
             if (LeavesNoPrisoners)
                 _troops.Keys.ToList().ForEach(RemovePrisoners);
+        }
+
+        // True for the quest's leader, and for everyone made for a quest that leaves no prisoners.
+        public bool IsNeverPrisoner(string id)
+        {
+            return id.StartsWith("ce_", StringComparison.Ordinal) && (id == LeaderId || LeavesNoPrisoners && _troops.ContainsKey(id));
         }
 
         private static void RemovePrisoners(string id)
@@ -111,6 +158,12 @@ namespace CompanionsExpanded
                     party.BanditPartyComponent.SetHomeHideout(other);
                 LeaveSettlementAction.ApplyForParty(party);
             }
+        }
+
+        // True for the fighters of any quest's camp.
+        public static bool IsAnyCrew(MobileParty party)
+        {
+            return party != null && party.StringId.StartsWith(PartyId, StringComparison.Ordinal);
         }
 
         private bool IsCrew(MobileParty party)
