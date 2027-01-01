@@ -1187,7 +1187,6 @@
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.crossbow_e" />
 				<equipment slot="Item1" id="Item.bolt_d" />
-				<equipment slot="Item2" id="Item.bolt_d" />
 				<equipment slot="Body" id="Item.studded_leather_coat" />
 				<equipment slot="Leg" id="Item.eastern_leather_boots" />
 			</EquipmentRoster>
@@ -1673,7 +1672,7 @@
 		id="ce_trunks"
 		name="{=ce_name_trunks}Trunks"
 		voice="softspoken"
-		age="23"
+		age="19"
 		level="27"
 		default_group="Infantry"
 		is_template="false"
@@ -1681,8 +1680,8 @@
 		culture="Culture.empire"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="23" weight="0.2" build="0.62" key="0000180F00B4100B779474A4ADB36789B56A79376BB49848833939687A669346009A50030978994C0000037F0000000F0000003704914001000000004F307042" />
-			<BodyPropertiesMax version="4" age="23" weight="0.2" build="0.62" key="0000180F00B4100B779474A4ADB36789B56A79376BB49848833939687A669346009A50030978994C0000037F0000000F0000003704914001000000004F307042" />
+			<BodyProperties version="4" age="19" weight="0" build="0.1219" key="0000180F00B40005779474A4ADB36789B55A79376BB4F848833930687F000300009200030970900F0000037F0000000F0000003704914001000000004F307002" />
+			<BodyPropertiesMax version="4" age="19" weight="0" build="0.1219" key="0000180F00B40005779474A4ADB36789B55A79376BB4F848833930687F000300009200030970900F0000037F0000000F0000003704914001000000004F307002" />
 		</face>
 		<Traits>
 			<Trait id="Honor" value="1" />
@@ -1721,7 +1720,7 @@
 		id="ce_dameon"
 		name="{=ce_name_dameon}Dameon Dragonblood"
 		voice="ironic"
-		age="31"
+		age="24"
 		level="24"
 		default_group="Infantry"
 		is_template="false"
@@ -1729,8 +1728,8 @@
 		culture="Culture.empire"
 		occupation="Wanderer">
 		<face>
-			<BodyProperties version="4" age="31" weight="0.35" build="0.6" key="00020400000020048B7437778888888A878E8769A6A68615AF57123985F025380C8B66C20A66F91600000000000000000000000000000000000000003B643102" />
-			<BodyPropertiesMax version="4" age="31" weight="0.35" build="0.6" key="00020400000020048B7437778888888A878E8769A6A68615AF57123985F025380C8B66C20A66F91600000000000000000000000000000000000000003B643102" />
+			<BodyProperties version="4" age="24" weight="0.35" build="0.6" key="00000400000020038B7437778888888A878E8769A6A68615AF57123985F0253801A956140A66F91600000000000000000000000000000000000000003B643102" />
+			<BodyPropertiesMax version="4" age="24" weight="0.35" build="0.6" key="00000400000020038B7437778888888A878E8769A6A68615AF57123985F0253801A956140A66F91600000000000000000000000000000000000000003B643102" />
 		</face>
 		<Traits>
 			<Trait id="Valor" value="1" />
@@ -1751,7 +1750,6 @@
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.empire_noble_sword_2_t5" />
-				<equipment slot="Item1" id="Item.fortified_kite_shield" />
 				<equipment slot="Body" id="Item.imperial_mail_over_leather" />
 				<equipment slot="Gloves" id="Item.plated_strip_gauntlets" />
 				<equipment slot="Leg" id="Item.plated_strip_boots" />

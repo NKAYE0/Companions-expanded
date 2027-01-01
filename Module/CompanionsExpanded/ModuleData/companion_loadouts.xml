@@ -129,9 +129,7 @@
 		<Civilian slot="Item0" item="stark_dagger" />
 	</Companion>
 	<Companion id="ce_willim" price="5000" rot_price="16000" rot_culture="reach" />
-	<Companion id="ce_django" price="7000" rot_price="11000" rot_culture="summer">
-		<Battle slot="Item2" item="none" />
-	</Companion>
+	<Companion id="ce_django" price="7000" rot_price="11000" rot_culture="summer" />
 	<Companion id="ce_serenno" price="107000" rot_price="242000" rot_culture="crownlands">
 		<Battle slot="Item0" item="ce_serenno_blade_rot" />
 		<Battle slot="Gloves" item="unsullied_gloves" />
@@ -191,9 +189,7 @@
 	</Companion>
 	<Companion id="ce_trunks" price="14000" rot_price="45000" rot_culture="myrish" hair_color="#4F9BE8" />
 	<Companion id="ce_dameon" price="12000" rot_price="19500" rot_culture="valyrian" rot_only="true">
-		<Battle slot="Item1" item="targaryen_shield2" />
-		<Battle slot="Body" item="targ_armor" />
-		<Battle slot="Cape" item="targ_pauldrons" />
+		<Battle slot="Body" item="valyrian_surcoat" />
 		<Battle slot="Gloves" item="targ_bracers" />
 		<Battle slot="Leg" item="targ_boots" />
 		<Civilian slot="Body" item="valyrian_surcoat" />
