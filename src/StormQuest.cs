@@ -78,6 +78,7 @@ namespace CompanionsExpanded
 
         public override void Begin()
         {
+            HandOver();
             _answer = CampaignTime.DaysFromNow(CallDays);
             base.Begin();
         }
@@ -97,7 +98,7 @@ namespace CompanionsExpanded
         }
 
         // The player goes to war as well, unless somebody else decides that for them.
-        private static bool GoToWar(Clan clan)
+        internal static bool GoToWar(Clan clan)
         {
             Kingdom aegon = Aegon;
             if (aegon == null || aegon.IsEliminated)
@@ -111,12 +112,23 @@ namespace CompanionsExpanded
             return true;
         }
 
+        internal static bool IsAtWar => Aegon is Kingdom aegon && Clan.PlayerClan.MapFaction.IsAtWarWith(aegon);
+
+        // Gives Storm's End to Aegon when the quest is played from the cheat menu without his invasion.
+        internal static void HandOver()
+        {
+            if (Aegon is Kingdom aegon && !aegon.IsEliminated && aegon.Leader != null && Seat.MapFaction != aegon)
+                ChangeOwnerOfSettlementAction.ApplyByDefault(aegon.Leader, Seat);
+        }
+
         // Both sides are at full strength again.
         public override void Muster()
         {
             base.Muster();
-            if (StormClan.Find() is Clan clan)
-                StormClan.Rally(clan);
+            if (Hero.MainHero.IsPrisoner || !(StormClan.Find() is Clan clan))
+                return;
+            StormClan.Call(clan, StormClan.SmallHost);
+            StormClan.Follow(clan);
         }
 
         public void KeepTogether()
@@ -152,7 +164,7 @@ namespace CompanionsExpanded
         }
     }
 
-    // Waits for Aegon to take Storm's End, then runs Rodrick Storm's quest.
+    // Waits for Aegon to take Storm's End, then runs Rodrick Storm's quests.
     internal class StormQuestBehavior : StagedQuestBehavior
     {
         // How long Rodrick broods before he speaks up, in days.
@@ -172,6 +184,8 @@ namespace CompanionsExpanded
 
         private StormQuest Running => Quest as StormQuest;
 
+        private StormSiegeQuest Siege => Quest as StormSiegeQuest;
+
         private bool IsReady => _isForced || StormQuest.HasFallen && _fallenOn >= 0f && Today >= _fallenOn + DaysAfterFall;
 
         private static float Today => (float)CampaignTime.Now.ToDays;
@@ -182,21 +196,38 @@ namespace CompanionsExpanded
                 return new QuestStep[0];
             return new[]
             {
-                new QuestStep("storm", "", hero => new StormQuest(hero)) { IsVolunteered = true, IsPossible = () => IsReady, Reminders = new[] { "reminded", "reminded_host" } }
+                new QuestStep("storm", "", hero => new StormQuest(hero)) { IsVolunteered = true, IsPossible = () => IsReady, Reminders = new[] { "reminded", "reminded_host" } },
+                // The leader of the Stormborn brings this one up as soon as the first is over.
+                new QuestStep(StormSiegeQuest.QuestKey, "siege_", hero => new StormSiegeQuest(hero)) { IsOffered = false, IsPossible = () => StormQuest.HasFallen && StormClan.Find() != null,
+                    Reminders = new[] { "reminded", "reminded_ready", "reminded_march" } }
             };
         }
 
-        // Played again from the cheat menu, the quest does not wait for the invasion.
-        public override IEnumerable<QuestReplay> Replays => base.Replays.Select(r => new QuestReplay(r.CompanionId, r.Title, () =>
+        // Played again from the cheat menu, the quests do not wait for the invasion.
+        public override IEnumerable<QuestReplay> Replays => base.Replays.Select((r, i) => new QuestReplay(r.CompanionId, r.Title, () =>
         {
             r.Restart();
-            _isForced = true;
+            if (i == 0)
+            {
+                _isForced = true;
+                return;
+            }
+            if (StormClan.Find() == null)
+                StormClan.Found(StormQuest.Seat);
+            StormQuest.HandOver();
         }));
 
         public override void RegisterEvents()
         {
             base.RegisterEvents();
-            CampaignEvents.MapEventStarted.AddNonSerializedListener(this, (battle, attacker, defender) => Try(() => Running?.OnBattleStarted(battle)));
+            CampaignEvents.MapEventStarted.AddNonSerializedListener(this, (battle, attacker, defender) => Try(() =>
+            {
+                Running?.OnBattleStarted(battle);
+                Siege?.OnBattleStarted(battle);
+            }));
+            CampaignEvents.OnPlayerSiegeStartedEvent.AddNonSerializedListener(this, () => Try(() => Siege?.OnSiegeStarted()));
+            CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, () => Try(() => Siege?.Refill()));
+            CampaignEvents.OnSettlementOwnerChangedEvent.AddNonSerializedListener(this, (town, openToClaim, owner, oldOwner, capturer, detail) => Try(() => OnNewOwner(town, owner, capturer)));
         }
 
         public override void SyncData(IDataStore dataStore)
@@ -211,6 +242,21 @@ namespace CompanionsExpanded
             text.SetTextVariable("TOWN", StormQuest.Seat?.Name).SetTextVariable("LEADER", StormClan.LeaderName).SetTextVariable("NAME", Hero.OneToOneConversationHero?.Name);
         }
 
+        // Storm's End has left Aegon's hands.
+        private void OnNewOwner(Settlement town, Hero owner, Hero capturer)
+        {
+            if (town != StormQuest.Seat || Siege?.IsOpen != true || owner?.MapFaction == StormQuest.Aegon)
+                return;
+            if (!Siege.IsNew && StormSiegeQuest.IsTakenByPlayer(capturer))
+            {
+                HasTalked = false;
+                Siege.Win();
+                return;
+            }
+            Siege.OnFreedByOthers();
+            GoToEnd();
+        }
+
         protected override void OnHour()
         {
             if (!StormQuest.HasFallen)
@@ -219,10 +265,27 @@ namespace CompanionsExpanded
                 _fallenOn = Today;
             base.OnHour();
             Running?.KeepTogether();
+            Siege?.Tick();
+            if (Quest == null && IsHere && QuestMap.IsFree() && Offered?.Key == StormSiegeQuest.QuestKey)
+                new StormSiegeQuest(Companion).Begin();
         }
+
+        // The leader of the Stormborn names the day, and later waits at the meeting place.
+        private void MeetLeader(StormSiegeQuest siege)
+        {
+            siege.OnMap();
+            if (siege.IsWaiting && !siege.IsAtMeeting)
+                HasTalked = false;
+            else if (!HasTalked && (siege.IsNew || siege.IsWaiting) && StormClan.Find()?.Leader is Hero leader)
+                Speak(leader.CharacterObject);
+        }
+
+        private static bool IsLeader => StormClan.Find()?.Leader is Hero leader && leader == Hero.OneToOneConversationHero;
 
         protected override void OnMap(StagedQuest quest)
         {
+            if (quest is StormSiegeQuest siege)
+                MeetLeader(siege);
             if (!(quest is StormQuest storm) || !storm.IsAnswered || !IsHere || StormQuest.IsPlayerWithAegon)
                 return;
             storm.Raise();
@@ -243,6 +306,20 @@ namespace CompanionsExpanded
             lines.Player("raised_ask", "ce_raised", "ce_host");
             lines.Npc("raised_host", "ce_host", "ce_raised_end");
             lines.Player("raised_ride", "ce_raised_end", QuestDialogue.Close, null, () => _isRaising = false);
+
+            lines.Npc("siege_news", QuestDialogue.Start, "ce_siege_news", () => IsLeader && Siege?.IsNew == true);
+            lines.Player("siege_ask", "ce_siege_news", "ce_siege_plan");
+            lines.Npc("siege_plan", "ce_siege_plan", "ce_siege_date");
+            lines.Player("siege_soon", "ce_siege_date", "ce_siege_agreed", null, () => Siege?.Agree(StormSiegeQuest.SoonDays));
+            lines.Player("siege_later", "ce_siege_date", "ce_siege_agreed", null, () => Siege?.Agree(StormSiegeQuest.LateDays));
+            lines.Npc("siege_agreed", "ce_siege_agreed", QuestDialogue.Close);
+
+            lines.Npc("siege_meet", QuestDialogue.Start, "ce_siege_met", () => IsLeader && Siege?.IsWaiting == true && !Siege.HasLost);
+            lines.Npc("siege_meet_again", QuestDialogue.Start, "ce_siege_met", () => IsLeader && Siege?.IsWaiting == true && Siege.HasLost);
+            lines.Player("siege_march", "ce_siege_met", "ce_siege_marching");
+            lines.Player("siege_wait", "ce_siege_met", "ce_siege_waiting");
+            lines.Npc("siege_marching", "ce_siege_marching", QuestDialogue.Close, null, () => Later.Run(() => Siege?.March()));
+            lines.Npc("siege_waiting", "ce_siege_waiting", QuestDialogue.Close);
 
             lines.Player("join", QuestDialogue.MainOptions, "ce_joining", CanAskToJoin, null, () => StormClan.CanJoin(Clan.PlayerClan.Kingdom) && Clan.PlayerClan.Kingdom != null ? null : "join_no_kingdom");
             lines.Npc("joined", "ce_joining", "ce_joined");
@@ -265,7 +342,7 @@ namespace CompanionsExpanded
         {
             Hero leader = Hero.OneToOneConversationHero;
             return leader != null && StormClan.IsIt(leader.Clan) && leader.Clan.Leader == leader && !StormClan.IsWithPlayer(leader.Clan) && !leader.IsPrisoner
-                && (IsDone("storm") || Running?.IsWon == true);
+                && (IsDone("storm") && Siege == null || Siege?.IsWon == true);
         }
 
         private static void Join()

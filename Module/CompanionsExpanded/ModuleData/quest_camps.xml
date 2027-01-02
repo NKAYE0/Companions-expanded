@@ -17,10 +17,8 @@
 	<Town quest="orb" map="vanilla" town="town_EW5" />
 	<Town quest="khalasar" map="rot" town="town_K3" />
 	<Town quest="jin_host" map="rot" town="ROT_town26" />
-	<Town quest="hit" map="rot" town="town_K1" />
-	<Town quest="hit" map="war_sails" town="town_A1" />
-	<Town quest="hit" map="vanilla" town="town_A1" />
 	<Town quest="storm" map="rot" town="town_EW3" />
+	<Town quest="storm_meet" map="rot" town="village_EW3_4" />
 	<Town quest="jin_host" map="war_sails" town="town_K4" />
 	<Town quest="jin_host" map="vanilla" town="town_K4" />
 	<Town quest="robin" map="rot" town="ROT_castle61_village2" />
@@ -41,4 +39,21 @@
 	<Town quest="tourney" map="rot" town="ROT_town4" />
 	<Town quest="tourney" map="war_sails" town="town_V1" />
 	<Town quest="tourney" map="vanilla" town="town_V1" />
+	<Town quest="bastian_stop_1" map="rot" town="town_A1" />
+	<Town quest="bastian_stop_2" map="rot" town="town_A6" />
+	<Town quest="bastian_stop_3" map="rot" town="ROT_town30" />
+	<Town quest="bastian_stop_4" map="rot" town="ROT_town9" />
+	<Town quest="bastian_ship" map="rot" town="town_A1" />
+	<Town quest="bastian_store" map="rot" town="town_A7" />
+	<Town quest="bastian_stop_1" map="war_sails" town="town_A1" />
+	<Town quest="bastian_stop_2" map="war_sails" town="town_A6" />
+	<Town quest="bastian_stop_3" map="war_sails" town="town_A7" />
+	<Town quest="bastian_stop_4" map="war_sails" town="town_A8" />
+	<Town quest="bastian_ship" map="war_sails" town="town_A1" />
+	<Town quest="bastian_store" map="war_sails" town="town_A7" />
+	<Town quest="bastian_stop_1" map="vanilla" town="town_A1" />
+	<Town quest="bastian_stop_2" map="vanilla" town="town_A6" />
+	<Town quest="bastian_stop_3" map="vanilla" town="town_A7" />
+	<Town quest="bastian_stop_4" map="vanilla" town="town_A8" />
+	<Town quest="bastian_store" map="vanilla" town="town_A7" />
 </QuestCamps>

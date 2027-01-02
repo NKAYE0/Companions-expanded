@@ -1461,136 +1461,10 @@
 		</Equipments>
 	</NPCCharacter>
 	<NPCCharacter
-		id="ce_pit_hermit"
-		name="{=ce_pit_hermit}Old Kamesh"
-		age="72"
-		level="34"
-		default_group="Infantry"
-		is_hidden_encyclopedia="true"
-		culture="Culture.khuzait"
-		occupation="Soldier">
-		<face>
-			<face_key_template value="BodyProperty.fighter_khuzait" />
-		</face>
-		<skills>
-			<skill id="Athletics" value="260" />
-			<skill id="Riding" value="60" />
-			<skill id="OneHanded" value="120" />
-			<skill id="TwoHanded" value="200" />
-			<skill id="Polearm" value="300" />
-			<skill id="Bow" value="20" />
-			<skill id="Crossbow" value="20" />
-			<skill id="Throwing" value="60" />
-		</skills>
-		<Equipments>
-			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.bo_staff" />
-				<equipment slot="Body" id="Item.monk_robe" />
-				<equipment slot="Leg" id="Item.wrapped_shoes" />
-			</EquipmentRoster>
-		</Equipments>
-	</NPCCharacter>
-	<NPCCharacter
-		id="ce_pit_three_eyes"
-		name="{=ce_pit_three_eyes}Tenshar Three-Eyes"
-		age="34"
-		level="38"
-		default_group="Infantry"
-		is_hidden_encyclopedia="true"
-		culture="Culture.khuzait"
-		occupation="Soldier">
-		<face>
-			<face_key_template value="BodyProperty.fighter_khuzait" />
-		</face>
-		<skills>
-			<skill id="Athletics" value="270" />
-			<skill id="Riding" value="60" />
-			<skill id="OneHanded" value="200" />
-			<skill id="TwoHanded" value="220" />
-			<skill id="Polearm" value="290" />
-			<skill id="Bow" value="20" />
-			<skill id="Crossbow" value="20" />
-			<skill id="Throwing" value="60" />
-		</skills>
-		<Equipments>
-			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.khuzait_polearm_1_t4" />
-				<equipment slot="Body" id="Item.studded_fur_armor" />
-				<equipment slot="Gloves" id="Item.rough_tied_bracers" />
-				<equipment slot="Leg" id="Item.khuzait_curved_boots" />
-			</EquipmentRoster>
-		</Equipments>
-	</NPCCharacter>
-	<NPCCharacter
-		id="ce_pit_giant"
-		name="{=ce_pit_giant}Brolgar the Mad"
-		age="31"
-		level="40"
-		default_group="Infantry"
-		is_hidden_encyclopedia="true"
-		culture="Culture.battania"
-		occupation="Soldier">
-		<face>
-			<face_key_template value="BodyProperty.fighter_battania" />
-		</face>
-		<skills>
-			<skill id="Athletics" value="240" />
-			<skill id="Riding" value="60" />
-			<skill id="OneHanded" value="200" />
-			<skill id="TwoHanded" value="300" />
-			<skill id="Polearm" value="200" />
-			<skill id="Bow" value="20" />
-			<skill id="Crossbow" value="20" />
-			<skill id="Throwing" value="60" />
-		</skills>
-		<Equipments>
-			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.sturgia_2haxe_2_t5" />
-				<equipment slot="Body" id="Item.fur_armor" />
-				<equipment slot="Cape" id="Item.fur_cloak_a" />
-				<equipment slot="Gloves" id="Item.northern_brass_bracers" />
-				<equipment slot="Leg" id="Item.battania_fur_boots" />
-			</EquipmentRoster>
-		</Equipments>
-	</NPCCharacter>
-	<NPCCharacter
-		id="ce_pit_prince"
-		name="{=ce_pit_prince}Prince Vezhan"
-		age="33"
-		level="42"
-		default_group="Infantry"
-		is_hidden_encyclopedia="true"
-		culture="Culture.empire"
-		occupation="Soldier">
-		<face>
-			<face_key_template value="BodyProperty.fighter_empire" />
-		</face>
-		<skills>
-			<skill id="Athletics" value="290" />
-			<skill id="Riding" value="60" />
-			<skill id="OneHanded" value="300" />
-			<skill id="TwoHanded" value="220" />
-			<skill id="Polearm" value="220" />
-			<skill id="Bow" value="20" />
-			<skill id="Crossbow" value="20" />
-			<skill id="Throwing" value="260" />
-		</skills>
-		<Equipments>
-			<EquipmentRoster>
-				<equipment slot="Item0" id="Item.battania_sword_5_t5" />
-				<equipment slot="Item1" id="Item.leafblade_throwing_knife" />
-				<equipment slot="Body" id="Item.empire_warrior_padded_armor_c" />
-				<equipment slot="Cape" id="Item.empire_warrior_padded_armor_shoulder" />
-				<equipment slot="Gloves" id="Item.lordly_mail_mitten" />
-				<equipment slot="Leg" id="Item.empire_horseman_boots" />
-			</EquipmentRoster>
-		</Equipments>
-	</NPCCharacter>
-	<NPCCharacter
-		id="ce_pit_sultan"
-		name="{=ce_pit_sultan}Sultan Frezhad"
-		age="45"
-		level="45"
+		id="ce_sultan_trader"
+		name="{=ce_sultan_trader}Caravan Master"
+		age="48"
+		level="26"
 		default_group="Infantry"
 		is_hidden_encyclopedia="true"
 		culture="Culture.aserai"
@@ -1599,23 +1473,99 @@
 			<face_key_template value="BodyProperty.fighter_aserai" />
 		</face>
 		<skills>
-			<skill id="Athletics" value="300" />
-			<skill id="Riding" value="60" />
-			<skill id="OneHanded" value="330" />
-			<skill id="TwoHanded" value="250" />
-			<skill id="Polearm" value="250" />
-			<skill id="Bow" value="20" />
-			<skill id="Crossbow" value="20" />
-			<skill id="Throwing" value="60" />
+			<skill id="Athletics" value="120" />
+			<skill id="Riding" value="80" />
+			<skill id="OneHanded" value="130" />
+			<skill id="TwoHanded" value="60" />
+			<skill id="Polearm" value="90" />
+			<skill id="Bow" value="60" />
+			<skill id="Crossbow" value="40" />
+			<skill id="Throwing" value="40" />
+			<skill id="Tactics" value="60" />
+			<skill id="Leadership" value="80" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.aserai_sword_3_t3" />
+				<equipment slot="Item1" id="Item.bound_desert_round_shield" />
+				<equipment slot="Head" id="Item.aserai_civil_e_hscarf" />
+				<equipment slot="Body" id="Item.aserai_robe_c_chain" />
+				<equipment slot="Gloves" id="Item.guarded_padded_vambrace" />
+				<equipment slot="Leg" id="Item.wrapped_shoes" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_sultan_captain"
+		name="{=ce_sultan_captain}Captain Rashaud"
+		age="42"
+		level="31"
+		default_group="Infantry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.aserai"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_aserai" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="180" />
+			<skill id="Riding" value="40" />
+			<skill id="OneHanded" value="200" />
+			<skill id="TwoHanded" value="120" />
+			<skill id="Polearm" value="120" />
+			<skill id="Bow" value="60" />
+			<skill id="Crossbow" value="60" />
+			<skill id="Throwing" value="140" />
+			<skill id="Tactics" value="140" />
+			<skill id="Leadership" value="150" />
+		</skills>
+		<Equipments>
+			<EquipmentRoster>
+				<equipment slot="Item0" id="Item.aserai_sword_5_t4" />
+				<equipment slot="Item1" id="Item.ornate_adarga" />
+				<equipment slot="Head" id="Item.desert_mail_coif" />
+				<equipment slot="Body" id="Item.aserai_brass_plate_a" />
+				<equipment slot="Cape" id="Item.aserai_horseman_shoulder" />
+				<equipment slot="Gloves" id="Item.mail_mitten_e" />
+				<equipment slot="Leg" id="Item.strapped_mail_chausses" />
+			</EquipmentRoster>
+		</Equipments>
+	</NPCCharacter>
+	<NPCCharacter
+		id="ce_sultan"
+		name="{=ce_sultan}Sultan Frezhad"
+		age="45"
+		level="42"
+		default_group="Cavalry"
+		is_hidden_encyclopedia="true"
+		culture="Culture.aserai"
+		occupation="Soldier">
+		<face>
+			<face_key_template value="BodyProperty.fighter_aserai" />
+		</face>
+		<skills>
+			<skill id="Athletics" value="260" />
+			<skill id="Riding" value="240" />
+			<skill id="OneHanded" value="260" />
+			<skill id="TwoHanded" value="180" />
+			<skill id="Polearm" value="200" />
+			<skill id="Bow" value="60" />
+			<skill id="Crossbow" value="40" />
+			<skill id="Throwing" value="100" />
+			<skill id="Tactics" value="220" />
+			<skill id="Leadership" value="250" />
 		</skills>
 		<Equipments>
 			<EquipmentRoster>
 				<equipment slot="Item0" id="Item.ce_sultans_wrath" />
-				<equipment slot="Head" id="Item.aserai_battle_crown" />
+				<equipment slot="Item1" id="Item.ornate_adarga" />
+				<equipment slot="Head" id="Item.aserai_crown" />
 				<equipment slot="Body" id="Item.aserai_full_scale_armor_on_chain" />
-				<equipment slot="Cape" id="Item.brass_lamellar_shoulder" />
-				<equipment slot="Gloves" id="Item.northern_brass_bracers" />
+				<equipment slot="Cape" id="Item.aserai_scale_shoulder_e" />
+				<equipment slot="Gloves" id="Item.mail_mitten_e" />
 				<equipment slot="Leg" id="Item.strapped_mail_chausses" />
+				<equipment slot="Horse" id="Item.noble_horse_southern" />
+				<equipment slot="HorseHarness" id="Item.mail_and_plate_barding" />
 			</EquipmentRoster>
 		</Equipments>
 	</NPCCharacter>

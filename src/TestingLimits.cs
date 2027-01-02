@@ -100,6 +100,9 @@ namespace CompanionsExpanded
             ExplainedNumber limit = BaseModel.GetPartyMemberSizeLimit(party, isCurrentlyAtSea, includeDescriptions);
             if (TestingLimits.IsActive && party != null && party == PartyBase.MainParty)
                 limit.Add(TestingLimits.ExtraTroops, new TextObject("{=ce_tool_limit_reason}Companion testing"));
+            int room = StormClan.FindExtraRoom(party);
+            if (room > 0)
+                limit.Add(room, StormClan.Name);
             return limit;
         }
 

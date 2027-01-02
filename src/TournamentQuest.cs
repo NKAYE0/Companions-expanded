@@ -64,7 +64,7 @@ namespace CompanionsExpanded
         }
     }
 
-    // The game only lets good swordsmen into a tournament, so Willim is given a place while his quest is running.
+    // The game decides by itself who enters a tournament, so Willim and Hit are given a place while their quests are running.
     internal static class TournamentPlacePatch
     {
         public static void Apply(Harmony harmony)
@@ -73,26 +73,34 @@ namespace CompanionsExpanded
             if (target == null)
                 SubModule.Log("tournament patch target not found");
             else
-                harmony.Patch(target, postfix: new HarmonyMethod(typeof(TournamentPlacePatch), nameof(AddWillim)));
+                harmony.Patch(target, postfix: new HarmonyMethod(typeof(TournamentPlacePatch), nameof(AddFighters)));
         }
 
-        private static void AddWillim(FightTournamentGame __instance, Settlement settlement, MBList<CharacterObject> __result)
+        private static void AddFighters(FightTournamentGame __instance, Settlement settlement, MBList<CharacterObject> __result)
         {
-            Hero willim = CompanionQuest.Running<TournamentQuest>()?.QuestGiver;
-            if (__result == null || willim == null || willim.IsWounded || willim.PartyBelongedTo != MobileParty.MainParty
-                || settlement != MobileParty.MainParty.CurrentSettlement || __result.Contains(willim.CharacterObject))
+            if (__result == null || settlement != MobileParty.MainParty?.CurrentSettlement)
                 return;
-            if (__result.Count < __instance.MaximumParticipantCount)
+            Hero willim = CompanionQuest.Running<TournamentQuest>()?.QuestGiver;
+            Hero hit = CompanionQuest.Running<CrownQuest>()?.QuestGiver;
+            Add(willim, hit, __instance.MaximumParticipantCount, __result);
+            Add(hit, willim, __instance.MaximumParticipantCount, __result);
+        }
+
+        private static void Add(Hero fighter, Hero other, int most, MBList<CharacterObject> fighters)
+        {
+            if (fighter == null || fighter.IsWounded || fighter.PartyBelongedTo != MobileParty.MainParty || fighters.Contains(fighter.CharacterObject))
+                return;
+            if (fighters.Count < most)
             {
-                __result.Add(willim.CharacterObject);
+                fighters.Add(fighter.CharacterObject);
                 return;
             }
             // Takes the place of an ordinary soldier if there is one.
-            int place = __result.FindLastIndex(c => !c.IsHero);
+            int place = fighters.FindLastIndex(c => !c.IsHero);
             if (place < 0)
-                place = __result.FindLastIndex(c => !c.IsPlayerCharacter);
+                place = fighters.FindLastIndex(c => !c.IsPlayerCharacter && c != other?.CharacterObject);
             if (place >= 0)
-                __result[place] = willim.CharacterObject;
+                fighters[place] = fighter.CharacterObject;
         }
     }
 }

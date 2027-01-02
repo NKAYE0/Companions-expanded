@@ -12,6 +12,7 @@ using TaleWorlds.CampaignSystem.GameComponents;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.CampaignSystem.Siege;
 using TaleWorlds.Core;
 using TaleWorlds.Localization;
 using TaleWorlds.ObjectSystem;
@@ -29,9 +30,6 @@ namespace CompanionsExpanded
         private const int Renown = 2500;
         private const int Gold = 400000;
 
-        // Days of food each party sets out with.
-        private const int Food = 40;
-
         // The clan whose stag they carry, and the colors they give it: a black stag on gold.
         private const string StagClan = "clan_empire_west_2";
         private const string GoldColor = "171";
@@ -41,12 +39,22 @@ namespace CompanionsExpanded
         // The first one leads the clan.
         private static readonly string[] Lords = { "ce_storm_orryn", "ce_storm_ysolde", "ce_storm_harlan" };
 
-        // What each of them brings to the battle.
-        private static readonly Dictionary<string, int> Troops = new Dictionary<string, int>
+        // What each of the three brings to the first battle.
+        public static readonly Dictionary<string, int> SmallHost = new Dictionary<string, int>
         {
             { "stormlands_houseguard", 20 }, { "stormlands_master_archer", 20 }, { "stormlands_crusher", 12 },
             { "stormlands_fell_knight", 10 }, { "stormlands_thunderknight", 8 }
         };
+
+        // What each of them brings to the siege. Together they are six hundred.
+        public static readonly Dictionary<string, int> GreatHost = new Dictionary<string, int>
+        {
+            { "stormlands_houseguard", 60 }, { "stormlands_master_archer", 55 }, { "stormlands_crusher", 34 },
+            { "stormlands_fell_knight", 28 }, { "stormlands_thunderknight", 22 }
+        };
+
+        // How many more men their parties can hold while they ride with the player.
+        private const int ExtraRoom = 600;
 
         private static readonly Dictionary<string, Dictionary<EquipmentIndex, string>> Gear = new Dictionary<string, Dictionary<EquipmentIndex, string>>
         {
@@ -79,6 +87,8 @@ namespace CompanionsExpanded
                 QuestTroops.Equip(lord.Key, null, lord.Value);
         }
 
+        public static TextObject Name => QuestText.Find(TextGroup, "clan");
+
         public static bool IsIt(Clan clan)
         {
             return clan?.StringId != null && clan.StringId.StartsWith(Id, StringComparison.Ordinal);
@@ -105,9 +115,8 @@ namespace CompanionsExpanded
 
         public static Clan Found(Settlement home)
         {
-            TextObject name = QuestText.Find(TextGroup, "clan");
             Clan clan = Clan.CreateClan(Id);
-            clan.ChangeClanName(name, name);
+            clan.ChangeClanName(Name, Name);
             clan.Culture = MBObjectManager.Instance.GetObject<CultureObject>(Culture) ?? home.Culture;
             clan.Banner = CreateBanner();
             clan.SetInitialHomeSettlement(home);
@@ -164,14 +173,14 @@ namespace CompanionsExpanded
             return string.Join(".", parts);
         }
 
-        // Calls the clan to the player's side, each party at full strength.
-        public static void Rally(Clan clan)
+        // Gives every lord of the clan a party at full strength. If one of them has died, the others bring more.
+        public static void Call(Clan clan, Dictionary<string, int> host)
         {
-            if (Hero.MainHero.IsPrisoner)
-                return;
-            foreach (Hero lord in clan.AliveLords.ToList())
+            List<Hero> lords = clan.AliveLords.Where(l => !l.IsChild).ToList();
+            float share = (float)Lords.Length / Math.Max(1, Math.Min(lords.Count, Lords.Length));
+            foreach (Hero lord in lords)
             {
-                if (lord.IsChild || lord.PartyBelongedTo?.MapEvent != null)
+                if (lord.PartyBelongedTo?.MapEvent != null)
                     continue;
                 if (lord.IsPrisoner)
                     EndCaptivityAction.ApplyByEscape(lord);
@@ -186,9 +195,14 @@ namespace CompanionsExpanded
                         LeaveSettlementAction.ApplyForCharacterOnly(lord);
                     party = MobilePartyHelper.SpawnLordParty(lord, Beside(MobileParty.MainParty), 0.5f);
                 }
-                Fill(party, lord);
+                Fill(party, lord, host, share);
             }
-            Follow(clan);
+        }
+
+        // Keeps their men from leaving parties that are larger than a lord's party normally is.
+        public static int FindExtraRoom(PartyBase party)
+        {
+            return party?.MobileParty is MobileParty lords && lords.IsCurrentlyUsedByAQuest && IsIt(lords.ActualClan) ? ExtraRoom : 0;
         }
 
         private static CampaignVec2 Beside(MobileParty party)
@@ -197,20 +211,21 @@ namespace CompanionsExpanded
             return NavigationHelper.FindReachablePointAroundPosition(near, MobileParty.NavigationType.Default, 3f, 1f, false);
         }
 
-        private static void Fill(MobileParty party, Hero lord)
+        private static void Fill(MobileParty party, Hero lord, Dictionary<string, int> host, float share)
         {
             party.MemberRoster.RemoveIf(t => t.Character != lord.CharacterObject);
-            foreach (KeyValuePair<string, int> troop in Troops)
+            foreach (KeyValuePair<string, int> troop in host)
             {
                 CharacterObject fighter = MBObjectManager.Instance.GetObject<CharacterObject>(troop.Key);
                 if (fighter == null)
                     SubModule.Log("quest troop not found: " + troop.Key);
                 else
-                    party.MemberRoster.AddToCounts(fighter, troop.Value);
+                    party.MemberRoster.AddToCounts(fighter, (int)Math.Round(troop.Value * share));
             }
             if (lord.IsWounded)
                 lord.HitPoints = lord.MaxHitPoints;
-            int missing = Food - party.ItemRoster.GetItemNumber(DefaultItems.Grain);
+            // Food for about two weeks.
+            int missing = party.MemberRoster.TotalManCount * 3 / 4 - party.ItemRoster.GetItemNumber(DefaultItems.Grain);
             if (missing > 0)
                 party.ItemRoster.AddToCounts(DefaultItems.Grain, missing);
         }
@@ -220,17 +235,64 @@ namespace CompanionsExpanded
             return clan.WarPartyComponents.Select(p => p.MobileParty).Where(p => p != null && p.IsActive && p.LeaderHero != null).ToList();
         }
 
-        // The clan rides with the player and leaves every other fight alone.
+        // They leave every fight alone that is not the player's.
+        private static void Command(MobileParty party)
+        {
+            if (!party.IsCurrentlyUsedByAQuest)
+                party.SetPartyUsedByQuest(true);
+            party.IgnoreByOtherPartiesTill(CampaignTime.Never);
+            party.ShouldJoinPlayerBattles = true;
+            party.Ai.SetDoNotMakeNewDecisions(true);
+            party.Ai.SetInitiative(0f, 0f, CampaignTime.HoursInDay * 1000f);
+        }
+
+        // The clan rides to a place and waits there.
+        public static void Gather(Clan clan, Settlement place)
+        {
+            foreach (MobileParty party in Parties(clan).Where(p => p.MapEvent == null))
+            {
+                Command(party);
+                LeaveCamp(party);
+                if (party.DefaultBehavior != AiBehavior.GoToPoint)
+                    party.SetMoveGoToPoint(NavigationHelper.FindReachablePointAroundPosition(place.GatePosition, MobileParty.NavigationType.Default, 2f, 0.5f, false), MobileParty.NavigationType.Default);
+            }
+        }
+
+        // The clan joins the siege the player is laying.
+        public static void Encamp(Clan clan)
+        {
+            BesiegerCamp camp = MobileParty.MainParty.BesiegerCamp;
+            Settlement town = MobileParty.MainParty.BesiegedSettlement;
+            if (camp == null || town == null)
+                return;
+            foreach (MobileParty party in Parties(clan).Where(p => p.MapEvent == null && p.BesiegerCamp != camp))
+            {
+                Command(party);
+                if (party.CurrentSettlement != null)
+                    LeaveSettlementAction.ApplyForParty(party);
+                party.SetMoveBesiegeSettlement(town, MobileParty.NavigationType.Default);
+                party.BesiegerCamp = camp;
+            }
+        }
+
+        public static bool IsEncamped(Clan clan)
+        {
+            return Parties(clan).Any(p => p.BesiegerCamp != null && p.MapEvent == null);
+        }
+
+        private static void LeaveCamp(MobileParty party)
+        {
+            if (party.BesiegerCamp != null)
+                party.BesiegerCamp = null;
+        }
+
+        // The clan rides with the player.
         public static void Follow(Clan clan)
         {
             foreach (MobileParty party in Parties(clan).Where(p => p.MapEvent == null))
             {
-                if (!party.IsCurrentlyUsedByAQuest)
-                    party.SetPartyUsedByQuest(true);
-                party.IgnoreByOtherPartiesTill(CampaignTime.Never);
-                party.ShouldJoinPlayerBattles = true;
-                party.Ai.SetDoNotMakeNewDecisions(true);
-                party.Ai.SetInitiative(0f, 0f, CampaignTime.HoursInDay * 1000f);
+                Command(party);
+                LeaveCamp(party);
                 if (party.DefaultBehavior != AiBehavior.EscortParty || party.TargetParty != MobileParty.MainParty)
                     party.SetMoveEscortParty(MobileParty.MainParty, MobileParty.NavigationType.Default, false);
             }
@@ -247,8 +309,10 @@ namespace CompanionsExpanded
                 party.ShouldJoinPlayerBattles = false;
                 party.Ai.SetDoNotMakeNewDecisions(false);
                 party.Ai.SetInitiative(1f, 1f, 0f);
-                if (party.MapEvent == null)
-                    party.SetMoveModeHold();
+                if (party.MapEvent != null)
+                    continue;
+                LeaveCamp(party);
+                party.SetMoveModeHold();
             }
         }
 
@@ -277,6 +341,7 @@ namespace CompanionsExpanded
             Patch(harmony, AccessTools.Method(typeof(DiplomaticBartersBehavior), "DailyTickClan"), nameof(SkipOffers), null);
             Patch(harmony, AccessTools.Method(typeof(FactionDiscontinuationCampaignBehavior), "CanClanBeDiscontinued"), null, nameof(StayTogether));
             Patch(harmony, AccessTools.Method(typeof(DefaultDefectionModel), nameof(DefaultDefectionModel.CanHeroDefectToFaction)), null, nameof(RefuseBargain));
+            Patch(harmony, AccessTools.Method(typeof(DefaultEncounterModel), "GetLeaderOfEventInternal"), null, nameof(LetPlayerLead));
         }
 
         private static void Patch(Harmony harmony, MethodInfo target, string prefix, string postfix)
@@ -304,6 +369,13 @@ namespace CompanionsExpanded
         {
             if (__result && StormClan.IsIt(clan))
                 __result = false;
+        }
+
+        // In a battle or a siege they fight together, the player is in command.
+        private static void LetPlayerLead(IEnumerable<PartyBase> __0, ref Hero __result)
+        {
+            if (StormClan.IsIt(__result?.Clan) && __0.Contains(PartyBase.MainParty))
+                __result = Hero.MainHero;
         }
 
         // They cannot be talked into a kingdom the usual way. Their leader is asked directly.

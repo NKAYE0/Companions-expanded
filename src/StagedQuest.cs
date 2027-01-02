@@ -150,7 +150,7 @@ namespace CompanionsExpanded
     public abstract class ArmyQuest : StagedQuest
     {
         // How long the army leaves the player alone after a defeat, in hours.
-        private const int RestHours = 48;
+        protected const int RestHours = 48;
 
         [SaveableField(1)]
         private MobileParty _army;

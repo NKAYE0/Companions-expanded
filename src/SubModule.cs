@@ -99,6 +99,7 @@ namespace CompanionsExpanded
             starter.AddBehavior(new JinQuestBehavior());
             starter.AddBehavior(new HitQuestBehavior());
             starter.AddBehavior(new StormQuestBehavior());
+            starter.AddBehavior(new BastianQuestBehavior());
             starter.AddBehavior(new InviteBehavior());
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
             starter.AddModel<BanditDensityModel>(new CampCrewModel());
@@ -123,6 +124,7 @@ namespace CompanionsExpanded
                 CampBanners.AddTo(mission);
                 NoRetreat.AddTo(mission);
                 FeastFight.AddTo(mission);
+                SultanHealth.AddTo(mission);
             }
         }
 

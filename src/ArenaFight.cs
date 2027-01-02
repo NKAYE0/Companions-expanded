@@ -18,12 +18,16 @@ using TaleWorlds.ObjectSystem;
 
 namespace CompanionsExpanded
 {
-    // A quest with a fight in an arena that can be tried again.
-    internal interface IArenaQuest
+    // A quest with a fight in a scene of its own.
+    internal interface IFightQuest
     {
         // How the last attempt ended.
         int Outcome { get; set; }
+    }
 
+    // A fight that is entered from a town and can be tried again.
+    internal interface IArenaQuest : IFightQuest
+    {
         // False while the player has to rest after a defeat.
         bool CanTry { get; }
 
@@ -148,7 +152,6 @@ namespace CompanionsExpanded
         // This name gives the fight the crowd and the screens of an arena duel.
         private const string MissionName = "ArenaDuelMission";
 
-        private const float FirstPause = 3f;
         private const float WavePause = 5f;
         private const float EndPause = 6f;
         private const float Gap = 1.6f;
@@ -157,6 +160,7 @@ namespace CompanionsExpanded
         // Everybody who is still on their feet.
         protected readonly List<Agent> Friends = new List<Agent>();
         protected readonly List<Agent> Enemies = new List<Agent>();
+        // The places people come in from. The player's side takes the first.
         private List<MatrixFrame> _gates = new List<MatrixFrame>();
         private int _wave;
         private float _nextWave = -1f;
@@ -168,8 +172,11 @@ namespace CompanionsExpanded
             Quest = quest;
         }
 
-        // The arena the fight is held in.
+        // The scene the fight is held in.
         protected abstract string Field { get; }
+
+        // How long it takes until the first enemies arrive, in seconds.
+        protected virtual float FirstPause => 3f;
 
         protected abstract CharacterObject[] Team { get; }
 
@@ -181,6 +188,25 @@ namespace CompanionsExpanded
         protected abstract uint EnemyColor { get; }
 
         protected abstract uint EnemyColor2 { get; }
+
+        // Finds the gates, and clears away the archery targets and the practice ring.
+        protected virtual List<MatrixFrame> FindGates()
+        {
+            TournamentBehavior.DeleteTournamentSetsExcept(Mission.Scene.FindEntityWithTag("tournament_fight"));
+            return Mission.Scene.FindEntitiesWithTag("sp_arena").Select(e => e.GetGlobalFrame()).ToList();
+        }
+
+        protected virtual MatrixFrame FriendPlace(int index, int count)
+        {
+            return Place(_gates[0], index, count);
+        }
+
+        // Enemies come in through the gate furthest from the player's side.
+        protected virtual MatrixFrame EnemyPlace(int index, int count)
+        {
+            Vec3 middle = Friends[0].Position;
+            return Place(_gates.OrderByDescending(g => g.origin.DistanceSquared(middle)).First(), index, count);
+        }
 
         // The health somebody on the player's side begins with.
         protected virtual float StartHealth(Agent friend)
@@ -227,12 +253,10 @@ namespace CompanionsExpanded
         public override void AfterStart()
         {
             base.AfterStart();
-            // Clears away the archery targets and the practice ring.
-            TournamentBehavior.DeleteTournamentSetsExcept(Mission.Scene.FindEntityWithTag("tournament_fight"));
-            _gates = Mission.Scene.FindEntitiesWithTag("sp_arena").Select(e => e.GetGlobalFrame()).ToList();
+            _gates = FindGates();
             if (_gates.Count == 0)
             {
-                SubModule.Log("the arena has no gates: " + Field);
+                SubModule.Log("nowhere to fight in " + Field);
                 Mission.EndMission();
                 return;
             }
@@ -246,7 +270,7 @@ namespace CompanionsExpanded
             CharacterObject[] team = Team;
             for (int i = 0; i < team.Length; i++)
             {
-                Agent friend = Spawn(team[i], team[i].FirstBattleEquipment, Mission.Teams.Defender, Place(_gates[0], i, team.Length));
+                Agent friend = Spawn(team[i], team[i].FirstBattleEquipment, Mission.Teams.Defender, FriendPlace(i, team.Length));
                 friend.Health = StartHealth(friend);
                 Friends.Add(friend);
             }
@@ -291,17 +315,14 @@ namespace CompanionsExpanded
                 _nextWave = now + WavePause;
         }
 
-        // The next fighters come in through the gate furthest from the player's side.
         private void SendWave()
         {
             _nextWave = -1f;
             CharacterObject[] wave = Waves[_wave++];
-            Vec3 middle = Friends[0].Position;
-            MatrixFrame gate = _gates.OrderByDescending(g => g.origin.DistanceSquared(middle)).First();
             for (int i = 0; i < wave.Length; i++)
             {
                 List<Equipment> gear = wave[i].BattleEquipments.ToList();
-                Enemies.Add(Spawn(wave[i], gear[i % gear.Count], Mission.Teams.Attacker, Place(gate, i, wave.Length)));
+                Enemies.Add(Spawn(wave[i], gear[i % gear.Count], Mission.Teams.Attacker, EnemyPlace(i, wave.Length)));
             }
             OnWave(_wave);
         }
@@ -337,9 +358,9 @@ namespace CompanionsExpanded
             return agent;
         }
 
-        private void End(bool isWon)
+        protected void End(bool isWon)
         {
-            ((IArenaQuest)Quest).Outcome = isWon ? Victory : Beaten;
+            ((IFightQuest)Quest).Outcome = isWon ? Victory : Beaten;
             _end = Mission.CurrentTime + EndPause;
             OnEnd(isWon);
         }
@@ -357,8 +378,8 @@ namespace CompanionsExpanded
         // Walking away in the middle of the fight counts as giving up.
         protected override void OnEndMission()
         {
-            IArenaQuest quest = (IArenaQuest)Quest;
-            if (quest.Outcome == NotFought)
+            IFightQuest quest = (IFightQuest)Quest;
+            if (_hasBegun && quest.Outcome == NotFought)
                 quest.Outcome = Left;
         }
 

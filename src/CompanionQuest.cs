@@ -142,8 +142,13 @@ namespace CompanionsExpanded
             AddClassDefinition(typeof(SwordsmanQuest), 29);
             AddClassDefinition(typeof(TourneyQuest), 30);
             AddClassDefinition(typeof(MoonHostQuest), 31);
-            AddClassDefinition(typeof(DuelQuest), 32);
             AddClassDefinition(typeof(StormQuest), 33);
+            AddClassDefinition(typeof(StormSiegeQuest), 34);
+            AddClassDefinition(typeof(CrownQuest), 35);
+            AddClassDefinition(typeof(SultanCaravanQuest), 36);
+            AddClassDefinition(typeof(TreasureShipQuest), 37);
+            AddClassDefinition(typeof(StorehouseQuest), 38);
+            AddClassDefinition(typeof(SultanQuest), 39);
         }
     }
 

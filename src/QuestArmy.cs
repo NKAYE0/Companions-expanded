@@ -5,6 +5,7 @@ using Helpers;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.MapEvents;
+using TaleWorlds.CampaignSystem.Naval;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Party.PartyComponents;
 using TaleWorlds.CampaignSystem.Roster;
@@ -101,6 +102,41 @@ namespace CompanionsExpanded
             PeopleText = "ce_storm"
         };
 
+        // One of the sultan's caravans, on the road between two desert towns.
+        public static readonly QuestArmy SultansCaravan = new QuestArmy("ce_sultans_caravan", "ce_riches", "army", "ce_sultan_trader",
+            () => CompanionLoadouts.IsRotActive ? EssosiTraders : DesertTraders)
+        {
+            IsPeaceful = true,
+            NearHome = 3f,
+            Goods = new Dictionary<string, int>
+            {
+                { "jewelry", 6 }, { "velvet", 8 }, { "spice", 12 }, { "silver", 8 }, { "date_fruit", 15 }, { "mule", 15 }
+            }
+        };
+
+        // The sultan's treasure ship, and the ship that guards it.
+        public static readonly QuestArmy TreasureShip = new QuestArmy("ce_treasure_ship", "ce_riches", "ship_army", "ce_sultan_captain",
+            () => CompanionLoadouts.IsRotActive ? EssosiCrew : DesertCrew)
+        {
+            IsPeaceful = true,
+            Hulls = new[] { "aserai_heavy_ship", "eastern_medium_ship" },
+            Goods = new Dictionary<string, int>
+            {
+                { "jewelry", 12 }, { "velvet", 15 }, { "spice", 20 }, { "silver", 15 }, { "wine", 20 }, { "oil", 15 }
+            }
+        };
+
+        // The sultan himself, with 220 riders. He follows the player wherever they go.
+        public static readonly QuestArmy SultansRiders = new QuestArmy(SultanQuest.PartyId, "ce_riches", "sultan_army", SultanQuest.Sultan,
+            () => CompanionLoadouts.IsRotActive ? DornishAndEssosiRiders : DesertRiders)
+        {
+            Sight = 5000f,
+            LostSight = 5000f,
+            FirstDistance = 30f,
+            Banner = () => new Banner(SultanQuest.Banner),
+            PeopleText = "ce_riches"
+        };
+
         private static readonly Dictionary<string, int> Nobody = new Dictionary<string, int>();
 
         private static readonly Dictionary<string, int> ValeTroops = new Dictionary<string, int>
@@ -171,6 +207,38 @@ namespace CompanionsExpanded
             { "battanian_fian", 35 }, { "western_mercenary_t5", 8 }, { "eastern_mercenary_t5", 7 }
         };
 
+        private static readonly Dictionary<string, int> EssosiTraders = new Dictionary<string, int>
+        {
+            { "armed_trader_ghiscari", 14 }, { "caravan_guard_ghiscari", 22 }, { "qartheen_cameleer", 12 }, { "veteran_caravan_guard_ghiscari", 11 }
+        };
+
+        private static readonly Dictionary<string, int> DesertTraders = new Dictionary<string, int>
+        {
+            { "armed_trader_aserai", 14 }, { "caravan_guard_aserai", 34 }, { "veteran_caravan_guard_aserai", 11 }
+        };
+
+        private static readonly Dictionary<string, int> EssosiCrew = new Dictionary<string, int>
+        {
+            { "qartheen_hoplite", 45 }, { "ghiscari_soldier", 40 }, { "qartheen_elite_archer", 35 }, { "qartheen_elite_hoplite", 29 }
+        };
+
+        private static readonly Dictionary<string, int> DesertCrew = new Dictionary<string, int>
+        {
+            { "aserai_infantry", 50 }, { "aserai_mameluke_guard", 35 }, { "aserai_archer", 40 }, { "aserai_veteran_infantry", 24 }
+        };
+
+        // Both are 220 riders, without the sultan.
+        private static readonly Dictionary<string, int> DornishAndEssosiRiders = new Dictionary<string, int>
+        {
+            { "garden_sentinel", 25 }, { "boneway_guardian", 25 }, { "dayne_starfall_knights", 25 }, { "martell_horseman", 25 }, { "yronwood_knight", 20 },
+            { "qartheen_master_cameleer", 35 }, { "ghiscari_queens_guard", 25 }, { "magister_guard", 20 }, { "pentoshi_mounted_archer", 20 }
+        };
+
+        private static readonly Dictionary<string, int> DesertRiders = new Dictionary<string, int>
+        {
+            { "aserai_vanguard_faris", 80 }, { "aserai_veteran_faris", 70 }, { "aserai_mameluke_heavy_cavalry", 70 }
+        };
+
         private static readonly Dictionary<string, int> Dead = new Dictionary<string, int>
         {
             { "wight_recruit", 500 }
@@ -216,6 +284,14 @@ namespace CompanionsExpanded
 
         private float NearHome { get; set; } = 7f;
 
+        // How far away the army first appears.
+        private float FirstDistance { get; set; } = 9f;
+
+        // The ships of an army that sails, or null for one on land.
+        private string[] Hulls { get; set; }
+
+        private MobileParty.NavigationType Way => Hulls == null ? MobileParty.NavigationType.Default : MobileParty.NavigationType.Naval;
+
         // True when the army only defends itself.
         private bool IsPeaceful { get; set; }
 
@@ -233,9 +309,9 @@ namespace CompanionsExpanded
         // Places the army a short ride away from a spot.
         public MobileParty Create(Settlement home, CampaignVec2 near)
         {
-            MobileParty army = Spawn(_partyId, QuestText.Find(_textGroup, _nameId), home, NavigationHelper.FindReachablePointAroundPosition(near, MobileParty.NavigationType.Default, 9f, 5f, false));
+            MobileParty army = Spawn(_partyId, QuestText.Find(_textGroup, _nameId), home, NavigationHelper.FindReachablePointAroundPosition(near, Way, FirstDistance, FirstDistance * 0.55f, false));
             Fill(army);
-            Patrol(army, home);
+            Circle(army, home);
             return army;
         }
 
@@ -254,6 +330,12 @@ namespace CompanionsExpanded
             return army;
         }
 
+        // The spot the army keeps to: the gate of its home, or the harbour.
+        private CampaignVec2 Center(Settlement home)
+        {
+            return Hulls == null ? home.GatePosition : home.PortPosition;
+        }
+
         // The army circles its home and attacks the player on sight, whatever the odds. It leaves everyone else alone.
         public void Hunt(MobileParty army, Settlement home)
         {
@@ -269,25 +351,42 @@ namespace CompanionsExpanded
                 return;
             }
 
-            float distance = army.GetPosition2D.Distance(home.GatePosition.ToVec2());
+            float distance = army.GetPosition2D.Distance(Center(home).ToVec2());
             bool isReturning = army.DefaultBehavior == AiBehavior.GoToPoint;
             if (distance > FarFromHome)
             {
                 if (!isReturning)
-                    army.SetMoveGoToPoint(home.GatePosition, MobileParty.NavigationType.Default);
+                    army.SetMoveGoToPoint(Center(home), Way);
             }
             else if (army.DefaultBehavior != AiBehavior.PatrolAroundPoint && (!isReturning || distance < NearHome))
             {
-                Patrol(army, home);
+                Circle(army, home);
             }
         }
 
         public static void Patrol(MobileParty army, Settlement home)
         {
+            TakeOrders(army);
+            army.SetMovePatrolAroundSettlement(home, MobileParty.NavigationType.Default, false);
+        }
+
+        private void Circle(MobileParty army, Settlement home)
+        {
+            if (Hulls == null)
+            {
+                Patrol(army, home);
+                return;
+            }
+            TakeOrders(army);
+            army.SetMovePatrolAroundPoint(Center(home), Way);
+        }
+
+        // Stops the army from making its own plans.
+        private static void TakeOrders(MobileParty army)
+        {
             army.Ai.EnableAi();
             army.Ai.SetDoNotMakeNewDecisions(true);
             army.Ai.SetInitiative(0f, 0f, CampaignTime.HoursInDay * 1000f);
-            army.SetMovePatrolAroundSettlement(home, MobileParty.NavigationType.Default, false);
         }
 
         // Brings the army back to full strength.
@@ -299,6 +398,8 @@ namespace CompanionsExpanded
                 Add(army, troop.Key, troop.Value);
             if (Goods != null)
                 Load(army);
+            if (Hulls != null)
+                Launch(army);
             Banner banner = army.Party.CustomBanner == null ? Banner?.Invoke() : null;
             if (banner != null)
                 army.Party.SetCustomBanner(new Banner(banner));
@@ -318,22 +419,37 @@ namespace CompanionsExpanded
             }
         }
 
+        // Gives the army new ships.
+        private void Launch(MobileParty army)
+        {
+            foreach (Ship ship in army.Ships.ToList())
+                DestroyShipAction.ApplyByDiscard(ship);
+            foreach (string id in Hulls)
+            {
+                ShipHull hull = MBObjectManager.Instance.GetObject<ShipHull>(id);
+                if (hull == null)
+                    SubModule.Log("quest ship not found: " + id);
+                else
+                    ChangeShipOwnerAction.ApplyByMobilePartyCreation(army.Party, new Ship(hull));
+            }
+        }
+
         // True for a party of one of the armies that travel with goods.
         public static bool HasMules(MobileParty party)
         {
-            return party != null && (Convoy.IsParty(party) || RichCaravan.IsParty(party) || LordsCaravan.IsParty(party));
+            return party != null && (Convoy.IsParty(party) || RichCaravan.IsParty(party) || LordsCaravan.IsParty(party) || SultansCaravan.IsParty(party));
         }
 
         // Gives the army that has its own people and banner, if this party is one.
         public static QuestArmy FindOwnPeople(MobileParty party)
         {
-            return party == null ? null : new[] { Horde, MoonHost, StormHost }.FirstOrDefault(a => a.IsParty(party));
+            return party == null ? null : new[] { Horde, MoonHost, StormHost, SultansRiders }.FirstOrDefault(a => a.IsParty(party));
         }
 
         // True for a leader who is never taken prisoner.
         public static bool IsNeverPrisoner(string troopId)
         {
-            return MoonHost.LeaderId == troopId;
+            return MoonHost.LeaderId == troopId || SultansRiders.LeaderId == troopId;
         }
 
         private bool IsParty(MobileParty party)
