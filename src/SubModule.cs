@@ -72,6 +72,7 @@ namespace CompanionsExpanded
                 TryPatch("snowy talk", () => SnowyTalkPatch.Apply(GameHarmony));
                 TryPatch("pack mule", () => PackMulePatch.Apply(GameHarmony));
                 TryPatch("feast hall", () => FeastHall.Apply(GameHarmony));
+                TryPatch("storm clan", () => StormClanPatch.Apply(GameHarmony));
             }
 
             CompanionLoadouts.Load();
@@ -95,6 +96,9 @@ namespace CompanionsExpanded
             starter.AddBehavior(new KozharoQuestBehavior());
             starter.AddBehavior(new RobinQuestBehavior());
             starter.AddBehavior(new SwordsmanQuestBehavior());
+            starter.AddBehavior(new JinQuestBehavior());
+            starter.AddBehavior(new HitQuestBehavior());
+            starter.AddBehavior(new StormQuestBehavior());
             starter.AddBehavior(new InviteBehavior());
             starter.AddModel<CompanionHiringPriceCalculationModel>(new CompanionPriceModel());
             starter.AddModel<BanditDensityModel>(new CampCrewModel());

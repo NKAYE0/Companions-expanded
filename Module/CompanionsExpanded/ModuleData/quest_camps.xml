@@ -16,6 +16,13 @@
 	<Town quest="orb" map="war_sails" town="town_EN2" />
 	<Town quest="orb" map="vanilla" town="town_EW5" />
 	<Town quest="khalasar" map="rot" town="town_K3" />
+	<Town quest="jin_host" map="rot" town="ROT_town26" />
+	<Town quest="hit" map="rot" town="town_K1" />
+	<Town quest="hit" map="war_sails" town="town_A1" />
+	<Town quest="hit" map="vanilla" town="town_A1" />
+	<Town quest="storm" map="rot" town="town_EW3" />
+	<Town quest="jin_host" map="war_sails" town="town_K4" />
+	<Town quest="jin_host" map="vanilla" town="town_K4" />
 	<Town quest="robin" map="rot" town="ROT_castle61_village2" />
 	<Town quest="robin" map="war_sails" town="village_B1_4" />
 	<Town quest="robin" map="vanilla" town="village_V4_1" />

@@ -171,7 +171,7 @@ namespace CompanionsExpanded
 
         protected override void AddLines(CampaignGameStarter starter, QuestDialogue lines)
         {
-            TourneyGate.AddMenus(starter);
+            new ArenaGate("ce_tourney", () => CompanionQuest.Running<TourneyQuest>()).AddMenus(starter);
         }
 
         protected override void OnMap(StagedQuest quest)

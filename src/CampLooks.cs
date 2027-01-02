@@ -83,7 +83,7 @@ namespace CompanionsExpanded
         }
     }
 
-    // The leader of a quest camp is never taken prisoner. His men can be.
+    // The leaders of quest camps and of some quest armies are never taken prisoner. Their men can be.
     internal static class LeaderPrisonerPatch
     {
         public static void Apply(Harmony harmony)
@@ -97,7 +97,7 @@ namespace CompanionsExpanded
 
         private static void LetGo(CharacterObject troop, ref bool __result)
         {
-            if (__result && troop != null && CampHunt.All.Any(h => h.Crew.IsNeverPrisoner(troop.StringId)))
+            if (__result && troop != null && (QuestArmy.IsNeverPrisoner(troop.StringId) || CampHunt.All.Any(h => h.Crew.IsNeverPrisoner(troop.StringId))))
                 __result = false;
         }
     }

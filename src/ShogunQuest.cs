@@ -56,11 +56,14 @@ namespace CompanionsExpanded
         }
     }
 
-    // What the shogun and his samurai wear and carry. These items only exist with Realm of Thrones.
+    // What the samurai and their lords wear and carry. These items only exist with Realm of Thrones.
     internal static class Shogun
     {
         // A golden dragon in a black and gold ring, on red.
         public const string Banner = "11.142.142.1528.1528.764.764.1.0.0.503.116.116.700.700.764.764.0.0.0.500.171.116.690.690.764.764.0.0.0.154.171.116.520.520.764.764.0.0.0";
+
+        // A white moon around a blossom, on dark blue.
+        public const string MoonBanner = "11.205.205.1528.1528.764.764.1.0.0.500.35.116.690.690.764.764.0.0.0.428.35.116.520.520.764.764.0.0.90.220.75.116.230.230.800.764.0.0.0";
 
         private const string Culture = "yiti";
 
@@ -71,7 +74,9 @@ namespace CompanionsExpanded
             { "ce_shogun", Gear },
             { "ce_samurai", Samurai("samurai_helmet", "samurai_shoulders2", "katana") },
             { "ce_samurai_archer", Samurai("samurai_helmet", "samurai_shoulders2", "katana", "steppe_war_bow", "steppe_arrows", "steppe_arrows") },
-            { "ce_samurai_master", Samurai("samurai_helmet2", "samurai_shoulders", "katana") }
+            { "ce_samurai_master", Samurai("samurai_helmet2", "samurai_shoulders", "katana") },
+            { "ce_samurai_rider", Mounted(Samurai("samurai_helmet2", "samurai_shoulders2", "steppe_war_bow", "steppe_arrows", "steppe_arrows", "katana")) },
+            { "ce_moon_lord", Samurai("samurai_helmet3", "samurai_shoulders2", "ce_moon_tide_rot") }
         };
 
         private static Dictionary<EquipmentIndex, string> Samurai(string helmet, string shoulders, params string[] weapons)
@@ -86,6 +91,13 @@ namespace CompanionsExpanded
             };
             for (int i = 0; i < weapons.Length; i++)
                 gear[EquipmentIndex.Weapon0 + i] = weapons[i];
+            return gear;
+        }
+
+        private static Dictionary<EquipmentIndex, string> Mounted(Dictionary<EquipmentIndex, string> gear)
+        {
+            gear[EquipmentIndex.Horse] = "t3_khuzait_horse";
+            gear[EquipmentIndex.HorseHarness] = "volantene_horse_armor";
             return gear;
         }
 

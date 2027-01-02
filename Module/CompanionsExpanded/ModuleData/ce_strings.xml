@@ -546,6 +546,7 @@
 	<string id="ce_quest.west" text="{=ce_quest_west}west" />
 	<string id="ce_quest.north_west" text="{=ce_quest_north_west}north-west" />
 	<string id="ce_quest.leave" text="{=ce_quest_leave}Leave" />
+	<string id="ce_quest.go_on" text="{=ce_quest_go_on}Continue" />
 	<string id="ce_quest.wounded" text="{=ce_quest_wounded}You are too badly wounded to lead the attack." />
 	<string id="ce_quest.missing" text="{=ce_quest_missing}{HERO} must be in your party and fit to fight." />
 	<string id="ce_quest.too_few" text="{=ce_quest_too_few}You need at least {COUNT} healthy troops to attack." />
@@ -720,6 +721,28 @@
 	<string id="ce_khal.khal_log_won" text="{=ce_khal_khal_log_won}Khal Vharo and his khalasar are beaten. Kozharo wants a word." />
 	<string id="ce_khal.khal_log_done" text="{=ce_khal_khal_log_done}The Great Stallion is mine, and Kozharo says he will ride wherever I ride." />
 	<string id="ce_khal.khal_log_lost" text="{=ce_khal_khal_log_lost}Kozharo is no longer with me, and the khalasar has ridden off into the grass." />
+	<string id="ce_host.title" text="{=ce_host_title}Moon Tide" />
+	<string id="ce_host.ask" text="{=ce_host_ask}You have been quiet all week, Jin. What is it?" />
+	<string id="ce_host.story" text="{=ce_host_story}Forgive me. I did not wish to trouble you with it. Travellers from the east speak of a great army around {TOWN}. They burn the villages, and they cut down those who kneel." />
+	<string id="ce_host.place" text="{=ce_host_place}They wear the armour of samurai. Their lord is called Tsukihara, and he carries Moon Tide, a sword made to guard people like the ones he kills. I have seen one shore burn. I hear this one in my sleep." />
+	<string id="ce_host.offer" text="{=ce_host_offer}It is not my place to ask this of you. You have your own road, and I gave you my sword without conditions. But if you were willing to go east and face them in battle, I would be in your debt." />
+	<string id="ce_host.accept" text="{=ce_host_accept}You did not need to ask. We ride east." />
+	<string id="ce_host.refuse" text="{=ce_host_refuse}I am sorry, Jin. Not now." />
+	<string id="ce_host.accepted" text="{=ce_host_accepted}(He bows, lower than he needs to.) Thank you. They are three hundred, and every one of them is trained as I was. Do not expect them to be careless." />
+	<string id="ce_host.refused" text="{=ce_host_refused}I understand. I should not have put it on your shoulders. If the road ever takes us east, I will be ready." />
+	<string id="ce_host.remind" text="{=ce_host_remind}Where is this army, Jin?" />
+	<string id="ce_host.reminded" text="{=ce_host_reminded}Around {TOWN}, in the east. A third of them ride, a third carry bows, and the rest will come at us on foot. Keep your people close together, and do not chase the riders." />
+	<string id="ce_host.army" text="{=ce_host_army}The Moonlit Host" />
+	<string id="ce_host.people" text="{=ce_host_people}Tsukihara Clan" />
+	<string id="ce_host.leader" text="{=ce_host_leader}(The warlord rests one hand on a long blue sword and looks past you, at Jin.) A samurai without a house, and the stranger he follows. The villagers begged as well, you know. It took no longer." />
+	<string id="ce_host.fight" text="{=ce_host_fight}They were not armed. We are." />
+	<string id="ce_host.won" text="{=ce_host_won}It is over. I walked the field afterwards. I knew the crests on some of those helmets." />
+	<string id="ce_host.thanks" text="{=ce_host_thanks}You did right by those villages." />
+	<string id="ce_host.farewell" text="{=ce_host_farewell}We did. (He holds out the blue sword in both hands.) Moon Tide was made to protect people who cannot protect themselves. I thought of keeping it. Then I thought of who rode east because I asked. It is yours." />
+	<string id="ce_host.log_start" text="{=ce_host_log_start}Jin Sakai has heard of an army of 300 samurai burning villages around {TOWN}, in the east. Their lord, Tsukihara, carries a sword called Moon Tide. They will attack me on sight whatever the odds. Their losses are replaced every day, so I have to beat them in one battle." />
+	<string id="ce_host.log_won" text="{=ce_host_log_won}Lord Tsukihara and his army are beaten. Jin Sakai wants a word." />
+	<string id="ce_host.log_done" text="{=ce_host_log_done}The villages in the east are safe, and Moon Tide is mine. Jin Sakai will not forget that I went when he asked." />
+	<string id="ce_host.log_lost" text="{=ce_host_log_lost}Jin Sakai is no longer with me, and the army in the east is somebody else's to fight." />
 	<string id="ce_robin.title" text="{=ce_robin_title}Rich Pickings" />
 	<string id="ce_robin.ask" text="{=ce_robin_ask}You have that smile again, Robin. What is it?" />
 	<string id="ce_robin.story" text="{=ce_robin_story}Can a man not smile? All right. I know some people in the woods, and they hear things. There is a caravan on its way, and it is so fat with gold that the mules are complaining." />
@@ -835,7 +858,6 @@
 	<string id="ce_slayer.tourney_after_won" text="{=ce_slayer_tourney_after_won}The White Hawk lies in the dust of his own tourney, and for a long time nobody in the crowd makes a sound. Then somebody at the back starts to cheer. The Black Swordsman pulls the Dragon Slayer out from under his old captain, puts it on his shoulder and walks away without looking back." />
 	<string id="ce_slayer.tourney_after_lost" text="{=ce_slayer_tourney_after_lost}You wake up outside the field with your head ringing. Behind the fence the crowd is still cheering for the White Hawk. The Black Swordsman sits next to you and is already sharpening his blade. His captain will take a day to enjoy this, and then he will want to do it again." />
 	<string id="ce_slayer.tourney_after_left" text="{=ce_slayer_tourney_after_left}You walk off the field while the crowd laughs. The White Hawk bows to them, with the Dragon Slayer on his shoulder. He will not give you another fight before tomorrow." />
-	<string id="ce_slayer.tourney_go_on" text="{=ce_slayer_tourney_go_on}Continue" />
 	<string id="ce_slayer.tourney_won" text="{=ce_slayer_tourney_won}It is lighter than I remember. Or I am carrying less." />
 	<string id="ce_slayer.tourney_thanks" text="{=ce_slayer_tourney_thanks}He is dead. What will you do now?" />
 	<string id="ce_slayer.tourney_farewell" text="{=ce_slayer_tourney_farewell}Sleep, maybe. One night. And then I go on, the same as before, but with better company. Here, take the Dragon Slayer. You earned it on that field, he never did. Swing it yourself, or put it back in my hands when there is work for it. Either way it is with us now." />
@@ -1263,4 +1285,133 @@
 	<string id="ce_bounty.feast_log_won" text="{=ce_bounty_feast_log_won}Lord Vael and everybody at his feast are dead, and nobody saw us. We should leave the town. Django will see to the bounty." />
 	<string id="ce_bounty.feast_log_done" text="{=ce_bounty_feast_log_done}Django collected the last bounty. My cut was 200,000 gold. There are no more names on his list." />
 	<string id="ce_bounty.feast_log_lost" text="{=ce_bounty_feast_log_lost}Django is no longer with me, and his letters go with him." />
+	<!-- Hit's duels -->
+	<string id="ce_duel.title" text="{=ce_duel_title}One Strike" />
+	<string id="ce_duel.ask" text="{=ce_duel_ask}They say you never needed a second attempt. Is that true?" />
+	<string id="ce_duel.story" text="{=ce_duel_story}No. There was one man. I was paid once, and I struck once, as I always do. It was a clean strike. He fell. Then he got back up." />
+	<string id="ce_duel.place" text="{=ce_duel_place}I do not strike twice for the same coin. So he is alive, and my work is unfinished. I have thought about that more often than I like. Somebody else has to finish it, in front of him, one against one." />
+	<string id="ce_duel.offer" text="{=ce_duel_offer}I do not know yet whether that is you. Find a town, and we will use its arena. You and I, nobody else. If you can put me on the ground, I will tell you his name." />
+	<string id="ce_duel.accept" text="{=ce_duel_accept}Then I will put you on the ground." />
+	<string id="ce_duel.refuse" text="{=ce_duel_refuse}I would rather keep you on my side." />
+	<string id="ce_duel.accepted" text="{=ce_duel_accepted}We will see. Bring the weapons you trust. I will not hold back, but nobody dies. You are my employer." />
+	<string id="ce_duel.refused" text="{=ce_duel_refused}A careful answer. Ask me again when you are curious." />
+	<string id="ce_duel.remind" text="{=ce_duel_remind}Where do we settle this, Hit?" />
+	<string id="ce_duel.reminded" text="{=ce_duel_reminded}In the arena of any town. One against one, on foot. I am ready when you are." />
+	<string id="ce_duel.enter" text="{=ce_duel_enter}Face Hit in the arena" />
+	<string id="ce_duel.closed" text="{=ce_duel_closed}You need a day of rest before you fight Hit again." />
+	<string id="ce_duel.foe_1" text="{=ce_duel_foe_1}Watch my hands. It will not help." />
+	<string id="ce_duel.win" text="{=ce_duel_win}I see. So that is what it feels like." />
+	<string id="ce_duel.lose" text="{=ce_duel_lose}Eleven openings. I needed one." />
+	<string id="ce_duel.after_won" text="{=ce_duel_after_won}Hit lies on his back in the sand and looks at the sky, as if he were reading something there. Then he gets up, brushes the dust from his coat and nods to you. The few people on the benches have no idea what they just saw." />
+	<string id="ce_duel.after_lost" text="{=ce_duel_after_lost}You do not remember falling. You are lying in the sand, and Hit is sitting next to you, perfectly clean. &quot;You move before you decide,&quot; he says. &quot;Rest a day. Then decide first.&quot;" />
+	<string id="ce_duel.after_left" text="{=ce_duel_after_left}You walk out of the arena. Hit does not follow you with his eyes. He only says &quot;tomorrow&quot;, as if it were already arranged." />
+	<string id="ce_duel.won" text="{=ce_duel_won}You put me on the ground. That has not happened in a long time." />
+	<string id="ce_duel.thanks" text="{=ce_duel_thanks}You promised me a name." />
+	<string id="ce_duel.farewell" text="{=ce_duel_farewell}You will have it. But he does not fight strangers. You have to earn the right to stand in front of him, and I have to see where he is now. Give me a day." />
+	<string id="ce_duel.log_start" text="{=ce_duel_log_start}Hit once struck a man who got back up, and he never strikes twice. He wants to know whether I could finish the work. I have to beat Hit alone, one against one, in the arena of any town. If I lose, I can try again after a day." />
+	<string id="ce_duel.log_won" text="{=ce_duel_log_won}I have beaten Hit in a fair duel. He has something to say to me." />
+	<string id="ce_duel.log_done" text="{=ce_duel_log_done}Hit admits that I am good enough. He will tell me soon about the man who got back up." />
+	<string id="ce_duel.log_lost" text="{=ce_duel_log_lost}Hit is no longer with me, and his unfinished work is his own business again." />
+	<string id="ce_duel.pits_title" text="{=ce_duel_pits_title}The Strongest Under the Sun" />
+	<string id="ce_duel.pits_speak" text="{=ce_duel_pits_speak}I know where he is now." />
+	<string id="ce_duel.pits_ask" text="{=ce_duel_pits_ask}Tell me about the man who got back up." />
+	<string id="ce_duel.pits_story" text="{=ce_duel_pits_story}He calls himself Sultan Frezhad. Nobody gave him that title. Nobody has ever beaten him, so nobody has corrected him." />
+	<string id="ce_duel.pits_place" text="{=ce_duel_pits_place}He sits above the fighting pits of {TOWN} and waits for somebody strong enough to interest him. Four champions stand between him and everybody else. An old master, a man who claims to have three eyes, a madman with an axe, and a prince without a country." />
+	<string id="ce_duel.pits_offer" text="{=ce_duel_pits_offer}You fight them alone, one after the other, on the same day. I cannot help you, and I would not. There is a purse of {PURSE} gold for whoever beats all four. It is the smallest part of it." />
+	<string id="ce_duel.pits_accept" text="{=ce_duel_pits_accept}Four duels, then. I am listening." />
+	<string id="ce_duel.pits_refuse" text="{=ce_duel_pits_refuse}Four in one day is too many." />
+	<string id="ce_duel.pits_accepted" text="{=ce_duel_pits_accepted}Each of them fights differently. Do not bring the last fight into the next one. Breathe in between. The crowd will give you that much time." />
+	<string id="ce_duel.pits_refused" text="{=ce_duel_pits_refused}It is four, whichever day you choose. Tell me when." />
+	<string id="ce_duel.pits_remind" text="{=ce_duel_pits_remind}Where are the fighting pits?" />
+	<string id="ce_duel.pits_reminded" text="{=ce_duel_pits_reminded}In {TOWN}. Four champions, one at a time. You go alone, on foot. I will be watching." />
+	<string id="ce_duel.pits_enter" text="{=ce_duel_pits_enter}Fight the four champions of the pits" />
+	<string id="ce_duel.pits_closed" text="{=ce_duel_pits_closed}The pit masters want you to rest for a day before you try again." />
+	<string id="ce_duel.pits_foe_1" text="{=ce_duel_pits_foe_1}Oh ho! Somebody young. Go easy on an old man, will you? (He taps the sand with his staff.)" />
+	<string id="ce_duel.pits_foe_2" text="{=ce_duel_pits_foe_2}I saw you beat the old man. I saw it yesterday. I have already seen how this ends as well." />
+	<string id="ce_duel.pits_foe_3" text="{=ce_duel_pits_foe_3}(He laughs until he has to cough, and then he lifts the axe.) BIGGER! They always send me SMALL ones!" />
+	<string id="ce_duel.pits_foe_4" text="{=ce_duel_pits_foe_4}You should be honoured. You are about to lose to the prince of all warriors." />
+	<string id="ce_duel.pits_win" text="{=ce_duel_pits_win}Four. You kept your breath, and you let go of each fight when it was over. Good." />
+	<string id="ce_duel.pits_lose" text="{=ce_duel_pits_lose}You were still thinking about the last one." />
+	<string id="ce_duel.pits_after_won" text="{=ce_duel_pits_after_won}The prince does not stay to hear the crowd. The old master does, and he claps louder than anybody. High above the sand a man in a golden crown leans forward in his chair for the first time today. Somebody puts a heavy purse into your hands." />
+	<string id="ce_duel.pits_after_lost" text="{=ce_duel_pits_after_lost}Two boys drag you out of the sun and pour water over your face. Above you, the crowd has already forgotten your name. Hit has not moved. &quot;Again,&quot; he says. &quot;But not today.&quot;" />
+	<string id="ce_duel.pits_after_left" text="{=ce_duel_pits_after_left}You leave the sand before it is over, and the crowd tells you what it thinks of that. The champions will be here tomorrow as well." />
+	<string id="ce_duel.pits_won" text="{=ce_duel_pits_won}He watched you. The whole of the last duel. He does not do that." />
+	<string id="ce_duel.pits_thanks" text="{=ce_duel_pits_thanks}So he will fight me." />
+	<string id="ce_duel.pits_farewell" text="{=ce_duel_pits_farewell}He will ask for you himself. He is bored, and you are new. Rest for a day. And think about this: when he falls, do not turn your back." />
+	<string id="ce_duel.pits_log_start" text="{=ce_duel_pits_log_start}The man who got back up calls himself Sultan Frezhad, and he rules the fighting pits of {TOWN}. To stand in front of him I have to beat his four champions there, alone and one after the other. I get some of my strength back between the duels. If I lose, I can try again after a day. There is a purse of {PURSE} gold for winning." />
+	<string id="ce_duel.pits_log_won" text="{=ce_duel_pits_log_won}I have beaten all four champions of the pits. Hit wants a word." />
+	<string id="ce_duel.pits_log_done" text="{=ce_duel_pits_log_done}The purse of {PURSE} gold is mine, and Sultan Frezhad has noticed me." />
+	<string id="ce_duel.pits_log_lost" text="{=ce_duel_pits_log_lost}Hit is no longer with me. The champions of {TOWN} will have to find somebody else to fight." />
+	<string id="ce_duel.sultan_title" text="{=ce_duel_sultan_title}The Sultan's Wrath" />
+	<string id="ce_duel.sultan_speak" text="{=ce_duel_sultan_speak}He has sent for you. He did not say please." />
+	<string id="ce_duel.sultan_ask" text="{=ce_duel_sultan_ask}Is the sultan ready for me?" />
+	<string id="ce_duel.sultan_story" text="{=ce_duel_sultan_story}Frezhad has cleared the pits for a day. He only does that when he means to enjoy himself. He will carry his own sword. It is called The Sultan's Wrath, and he has never lent it to anybody." />
+	<string id="ce_duel.sultan_place" text="{=ce_duel_sultan_place}Listen carefully. When I struck him, he fell like anybody else. Then he laughed, and he stood up as if he had slept for a week. I think he can do it more than once. He only shows as much strength as he needs to." />
+	<string id="ce_duel.sultan_offer" text="{=ce_duel_sultan_offer}So you will have to beat him, and then beat what stands up, until nothing does. In {TOWN}, alone. I cannot finish this. I was paid once. But I would like to be there when it ends." />
+	<string id="ce_duel.sultan_accept" text="{=ce_duel_sultan_accept}I will beat him as often as it takes." />
+	<string id="ce_duel.sultan_refuse" text="{=ce_duel_sultan_refuse}I am not ready for that." />
+	<string id="ce_duel.sultan_accepted" text="{=ce_duel_sultan_accepted}Good. Do not celebrate early. Everybody who did is buried under that sand." />
+	<string id="ce_duel.sultan_refused" text="{=ce_duel_sultan_refused}Then train. He has waited this long. So have I." />
+	<string id="ce_duel.sultan_remind" text="{=ce_duel_sultan_remind}What should I know about the sultan?" />
+	<string id="ce_duel.sultan_reminded" text="{=ce_duel_sultan_reminded}He is in the pits of {TOWN}. He will fall, and he will get up. Save your strength for the last time." />
+	<string id="ce_duel.sultan_enter" text="{=ce_duel_sultan_enter}Face Sultan Frezhad" />
+	<string id="ce_duel.sultan_closed" text="{=ce_duel_sultan_closed}The sultan is amused. He will give you another fight tomorrow." />
+	<string id="ce_duel.sultan_foe_1" text="{=ce_duel_sultan_foe_1}So you are the one. I will use a third of my strength. Anything more would be rude." />
+	<string id="ce_duel.sultan_form_2" text="{=ce_duel_sultan_form_2}(He drops to one knee, laughs, and stands up in a golden light.) That was the first third. Did you think it was all of me?" />
+	<string id="ce_duel.sultan_form_3" text="{=ce_duel_sultan_form_3}ENOUGH! (The light around him turns red.) Nobody has ever seen this and lived to tell it!" />
+	<string id="ce_duel.sultan_win" text="{=ce_duel_sultan_win}Stay down this time." />
+	<string id="ce_duel.sultan_lose" text="{=ce_duel_sultan_lose}He did not even need all of it. Rest. Come back." />
+	<string id="ce_duel.sultan_after_won" text="{=ce_duel_sultan_after_won}The light goes out. Frezhad looks at his hands as if they belonged to somebody else, and then he falls, and the sand is quiet. Hit climbs down from the benches and stands over him for a long time. The sultan does not get up." />
+	<string id="ce_duel.sultan_after_lost" text="{=ce_duel_sultan_after_lost}Somebody has laid you in the shade. Out on the sand Frezhad is bowing to the benches, without a scratch on him. &quot;Bring that one back to me,&quot; he calls. &quot;I was almost awake!&quot;" />
+	<string id="ce_duel.sultan_after_left" text="{=ce_duel_sultan_after_left}You leave the pits, and the laughter of Sultan Frezhad follows you through the gate. He shouts after you that tomorrow would suit him just as well." />
+	<string id="ce_duel.sultan_won" text="{=ce_duel_sultan_won}I counted to a hundred. Then I counted again. He is dead." />
+	<string id="ce_duel.sultan_thanks" text="{=ce_duel_sultan_thanks}Your work is finished, Hit." />
+	<string id="ce_duel.sultan_farewell" text="{=ce_duel_sultan_farewell}Yours is. Mine was one strike, and it was not enough. I will have to live with that. It is lighter than I expected. Take his sword. He held it well, but he never needed it. You will." />
+	<string id="ce_duel.sultan_log_start" text="{=ce_duel_sultan_log_start}Sultan Frezhad has sent for me. I have to face him alone in the fighting pits of {TOWN}, and Hit warns me that he gets back up, stronger than before, until he has nothing left. I find some new strength each time he rises. If I lose, I can try again after a day." />
+	<string id="ce_duel.sultan_log_won" text="{=ce_duel_sultan_log_won}Sultan Frezhad fell, and this time he stayed down. Hit wants a word." />
+	<string id="ce_duel.sultan_log_done" text="{=ce_duel_sultan_log_done}Hit's work is finished at last, and The Sultan's Wrath is mine." />
+	<string id="ce_duel.sultan_log_lost" text="{=ce_duel_sultan_log_lost}Hit is no longer with me, and Sultan Frezhad is still waiting for somebody strong enough." />
+	<!-- Rodrick Storm's quest -->
+	<string id="ce_storm.title" text="{=ce_storm_title}Ours Is the Fury" />
+	<string id="ce_storm.speak" text="{=ce_storm_speak}(Rodrick is standing with his back to the fire, and his hands are shaking.) Storm's End. They took Storm's End." />
+	<string id="ce_storm.ask" text="{=ce_storm_ask}Tell me again about Storm's End, Rodrick." />
+	<string id="ce_storm.story" text="{=ce_storm_story}Dragon spawn scum, sat in Robert's own seat! Some boy with silver hair and a bought army walks in, and they hand him {TOWN} like a cup of wine. Robert would never have let it happen. He would have met them on the beach with the hammer in his hand, and there would be nothing left of them to bury." />
+	<string id="ce_storm.place" text="{=ce_storm_place}I held a spear for that man. I gave an eye to see the dragons gone. And now there is a Targaryen in the hall where he used to laugh. I have not slept in three nights." />
+	<string id="ce_storm.offer" text="{=ce_storm_offer}I know it is not my place to ask. I am an old soldier, and you have troubles of your own. But stand against them. Take the Stormlands back with me. There are others who remember, and I know where most of them drink. If you say yes, I will send word. But know this: once our banners are up, it is war with Aegon." />
+	<string id="ce_storm.accept" text="{=ce_storm_accept}Send word, Rodrick. They will not keep it." />
+	<string id="ce_storm.refuse" text="{=ce_storm_refuse}This is not my war, Rodrick." />
+	<string id="ce_storm.accepted" text="{=ce_storm_accepted}(He takes your hand in both of his and does not let go for a while.) Robert would have liked you. Give me five days. I have letters to write, and I never learned to write well." />
+	<string id="ce_storm.refused" text="{=ce_storm_refused}Aye. No, I understand. I had to ask. I could not have looked at myself otherwise, not even with the one eye." />
+	<string id="ce_storm.remind" text="{=ce_storm_remind}How do things stand in the Stormlands?" />
+	<string id="ce_storm.reminded" text="{=ce_storm_reminded}The letters are out. Old friends, most of them, and some are the sons of old friends. Give them a few days to saddle up." />
+	<string id="ce_storm.reminded_host" text="{=ce_storm_reminded_host}Aegon's host is marching around {TOWN}. Sellswords, and elephants too, the gods help us. {LEADER} and the others ride with us until it is done. They will stand with you when the horns blow." />
+	<string id="ce_storm.raised" text="{=ce_storm_raised}They came! (He is grinning like a boy.) Three of them, with their people, and more than two hundred spears behind them. Ser Orryn Storm leads them. Bastards of the Stormlands, every one, same as me. They call themselves the Stormborn." />
+	<string id="ce_storm.raised_ask" text="{=ce_storm_raised_ask}And what does Aegon call them?" />
+	<string id="ce_storm.raised_host" text="{=ce_storm_raised_host}Traitors. He has sent his sellswords to cut them down before anybody else gets ideas. Five hundred of the Golden Company, and they have brought elephants. They are at {TOWN} already, and they are looking for us." />
+	<string id="ce_storm.raised_ride" text="{=ce_storm_raised_ride}Then we will save them the trouble. We ride together." />
+	<string id="ce_storm.clan" text="{=ce_storm_clan}The Stormborn" />
+	<string id="ce_storm.nobody" text="{=ce_storm_nobody}The Stormborn" />
+	<string id="ce_storm.army" text="{=ce_storm_army}Aegon's Golden Host" />
+	<string id="ce_storm.people" text="{=ce_storm_people}House Targaryen, Aegon" />
+	<string id="ce_storm.leader" text="{=ce_storm_leader}(The captain looks down at you from behind a golden shield.) So this is the storm I was sent for. Some bastards, an old man with one eye, and you. His Grace offers mercy to whoever kneels. I would not take it. I am paid either way." />
+	<string id="ce_storm.fight" text="{=ce_storm_fight}Robert never knelt to a dragon, and neither will we." />
+	<string id="ce_storm.won" text="{=ce_storm_won}Did you see them run? Did you see it? (He wipes his good eye with the back of his hand.) Smoke. It is only the smoke." />
+	<string id="ce_storm.thanks" text="{=ce_storm_thanks}Robert would have been proud of you, Rodrick." />
+	<string id="ce_storm.farewell" text="{=ce_storm_farewell}No. He would have been drunk already, and telling everybody how he did it. (He laughs.) Orryn and his lot will not forget this. If you ever raise a crown of your own, ask him to ride under it. They will kneel to you, and to nobody else. They swore it to me." />
+	<string id="ce_storm.join" text="{=ce_storm_join}Ride under my banner, {NAME}. The Stormborn have a place in my kingdom." />
+	<string id="ce_storm.join_no_kingdom" text="{=ce_storm_join_no_kingdom}You have to rule a kingdom of your own. The Stormborn will not kneel to anybody else." />
+	<string id="ce_storm.joined" text="{=ce_storm_joined}We were waiting for you to ask. We had a king once who fought in the front line, and we said we would not kneel again until we found another one. (One knee touches the ground.) The Stormborn are yours." />
+	<string id="ce_storm.join_thanks" text="{=ce_storm_join_thanks}Stand up, {NAME}. We have work to do." />
+	<string id="ce_storm.first_name_ce_storm_orryn" text="{=ce_storm_first_name_ce_storm_orryn}Orryn" />
+	<string id="ce_storm.first_name_ce_storm_ysolde" text="{=ce_storm_first_name_ce_storm_ysolde}Ysolde" />
+	<string id="ce_storm.first_name_ce_storm_harlan" text="{=ce_storm_first_name_ce_storm_harlan}Harlan" />
+	<string id="ce_storm.bio_ce_storm_orryn" text="{=ce_storm_bio_ce_storm_orryn}Ser Orryn Storm fought at the Trident as a squire, and King Robert knighted him on the field. He was born a bastard, like everybody who follows him. When Aegon took Storm's End he raised the black stag again and called his people the Stormborn." />
+	<string id="ce_storm.bio_ce_storm_ysolde" text="{=ce_storm_bio_ce_storm_ysolde}Ysolde Storm learned to shoot on the cliffs above Shipbreaker Bay, where the wind forgives nobody. Her father died for Robert Baratheon. She has his bow, and she does not talk about him." />
+	<string id="ce_storm.bio_ce_storm_harlan" text="{=ce_storm_bio_ce_storm_harlan}Harlan Storm was a smith until Aegon's men came for his forge. He left with the heaviest hammer he had ever made and has not stopped laughing since." />
+	<string id="ce_storm.log_start" text="{=ce_storm_log_start}Aegon Targaryen has taken {TOWN}, and Rodrick Storm is beside himself. I promised to stand against the Targaryens with him. He is sending word to his old friends, which will take about five days. When their banners are raised, it will mean war with Aegon." />
+	<string id="ce_storm.log_raised" text="{=ce_storm_log_raised}Loyalists from all over the Stormlands have answered Rodrick. They call themselves the Stormborn, and {LEADER} leads them. Their three parties ride with me. Aegon has sent five hundred sellswords with war elephants to destroy them. They are near {TOWN} and will attack me on sight. Losses on both sides are replaced every day, so I have to beat them in one battle." />
+	<string id="ce_storm.log_war" text="{=ce_storm_log_war}I am now at war with Aegon Targaryen." />
+	<string id="ce_storm.log_won" text="{=ce_storm_log_won}Aegon's Golden Host is beaten, and the Stormborn saw who did it. Rodrick Storm wants a word." />
+	<string id="ce_storm.log_done" text="{=ce_storm_log_done}The Stormborn owe me their lives. They will go on fighting Aegon, and they will never kneel to anybody but me. If I rule a kingdom, I only have to ask {LEADER} to join it." />
+	<string id="ce_storm.log_lost" text="{=ce_storm_log_lost}Rodrick Storm is no longer with me, and his war goes on without us." />
 </strings>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- price, price with Realm of Thrones, optional partner and Realm of Thrones gear for each companion. min_level is the level the player needs before a strong companion appears. enabled="false" keeps a companion out of the game. rot_only="true" keeps them out unless Realm of Thrones is on, and war_sails_only="true" unless War Sails is on. -->
 <CompanionLoadouts>
-	<Companion id="ce_strider" price="95000" rot_price="245000" rot_culture="battania" min_level="18">
+	<Companion id="ce_strider" price="95000" rot_price="245000" rot_culture="battania" min_level="10">
 		<Battle slot="Item0" item="ce_reforged_blade_rot" />
 		<Battle slot="Head" item="ranger_hood" />
 		<Battle slot="Body" item="nightswatch_garb" />
@@ -62,16 +62,16 @@
 	<Companion id="ce_dexter" price="6000" rot_price="20000" rot_culture="empire">
 		<Civilian slot="Item0" item="stark_dagger" />
 	</Companion>
-	<Companion id="ce_heahmund" price="114000" rot_price="243000" rot_culture="reach" min_level="15">
+	<Companion id="ce_heahmund" price="114000" rot_price="243000" rot_culture="reach" min_level="10">
 		<Battle slot="Item0" item="ce_ananyzapata_rot" />
 		<Civilian slot="Body" item="andal_robe3" />
 	</Companion>
-	<Companion id="ce_black_swordsman" price="160000" rot_price="400000" rot_culture="stormlands" min_level="20">
+	<Companion id="ce_black_swordsman" price="160000" rot_price="400000" rot_culture="stormlands" min_level="10">
 		<Battle slot="Leg" item="north_plate_boots" />
 		<Civilian slot="Body" item="nightswatch_garb" />
 		<Civilian slot="Leg" item="ranger_boots" />
 	</Companion>
-	<Companion id="ce_kozharo" price="62000" rot_price="195000" rot_culture="khuzait" min_level="15">
+	<Companion id="ce_kozharo" price="62000" rot_price="195000" rot_culture="khuzait" min_level="10">
 		<Battle slot="Item0" item="ce_valyrian_arakh_rot" />
 		<Battle slot="Body" item="dothraki_armor5" />
 		<Battle slot="Cape" item="dothraki_shoulders3" />
@@ -87,7 +87,7 @@
 		<Civilian slot="Body" item="tyroshi_garb" />
 		<Civilian slot="Gloves" item="andal_noble_bracelet" />
 	</Companion>
-	<Companion id="ce_jin" price="9000" rot_price="95000" rot_culture="yiti">
+	<Companion id="ce_jin" price="9000" rot_price="95000" rot_culture="yiti" min_level="10">
 		<Battle slot="Item0" item="katana" />
 		<Battle slot="Head" item="samurai_helmet" />
 		<Battle slot="Body" item="samurai_armor" />
@@ -105,7 +105,7 @@
 		<Civilian slot="Body" item="stormlands_garb" />
 		<Civilian slot="Leg" item="baratheon_boots" />
 	</Companion>
-	<Companion id="ce_afrar" price="80000" rot_price="54500" rot_culture="summer">
+	<Companion id="ce_afrar" price="80000" rot_price="54500" rot_culture="summer" min_level="10">
 		<Battle slot="Item0" item="ce_afrar_tachi_rot" />
 		<Battle slot="Body" item="yiti_gambeson" />
 		<Battle slot="Leg" item="yiti_boots" />
@@ -129,12 +129,12 @@
 	</Companion>
 	<Companion id="ce_willim" price="5000" rot_price="16000" rot_culture="reach" />
 	<Companion id="ce_django" price="7000" rot_price="11000" rot_culture="summer" />
-	<Companion id="ce_serenno" price="107000" rot_price="242000" rot_culture="crownlands" min_level="15">
+	<Companion id="ce_serenno" price="107000" rot_price="242000" rot_culture="crownlands" min_level="18">
 		<Battle slot="Item0" item="ce_serenno_blade_rot" />
 		<Battle slot="Gloves" item="unsullied_gloves" />
 		<Battle slot="Leg" item="blackwood_boots" />
 	</Companion>
-	<Companion id="ce_ashen_ghost" price="115000" rot_price="300000" rot_culture="skagosi" min_level="20">
+	<Companion id="ce_ashen_ghost" price="115000" rot_price="300000" rot_culture="skagosi" min_level="18">
 		<Battle slot="Item0" item="ce_ashen_axe_rot" />
 		<Battle slot="Item1" item="ce_guardian_shield_rot" />
 		<Battle slot="Leg" item="dothraki_boots" />
@@ -186,7 +186,7 @@
 		<Civilian slot="Body" item="pentoshi_tunic" />
 		<Civilian slot="Leg" item="essos_boots" />
 	</Companion>
-	<Companion id="ce_trunks" price="14000" rot_price="45000" rot_culture="myrish" hair_color="#4F9BE8" min_level="12" />
+	<Companion id="ce_trunks" price="14000" rot_price="45000" rot_culture="myrish" hair_color="#4F9BE8" />
 	<Companion id="ce_dameon" price="12000" rot_price="19500" rot_culture="valyrian" rot_only="true">
 		<Battle slot="Body" item="valyrian_surcoat" />
 		<Battle slot="Gloves" item="targ_bracers" />

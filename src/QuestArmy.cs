@@ -87,6 +87,20 @@ namespace CompanionsExpanded
             }
         };
 
+        // The samurai host that Jin Sakai wants to stop.
+        public static readonly QuestArmy MoonHost = new QuestArmy("ce_moon_host", "ce_host", "army", "ce_moon_lord", () => Samurai)
+        {
+            Banner = () => new Banner(Shogun.MoonBanner),
+            PeopleText = "ce_host"
+        };
+
+        // The host that Aegon sends after the Stormborn: sellswords from across the sea, some of them on elephants.
+        public static readonly QuestArmy StormHost = new QuestArmy("ce_storm_host", "ce_storm", "army", "ce_storm_rivers", () => GoldenCompany)
+        {
+            Banner = StormQuest.FindBanner,
+            PeopleText = "ce_storm"
+        };
+
         private static readonly Dictionary<string, int> Nobody = new Dictionary<string, int>();
 
         private static readonly Dictionary<string, int> ValeTroops = new Dictionary<string, int>
@@ -120,6 +134,19 @@ namespace CompanionsExpanded
             { "khuzait_tribal_warrior", 50 }, { "khuzait_noble_son", 20 }, { "khuzait_horseman", 50 }, { "khuzait_raider", 45 }, { "khuzait_qanqli", 24 },
             { "khuzait_lancer", 30 }, { "khuzait_horse_archer", 25 }, { "khuzait_torguud", 15 }, { "khuzait_heavy_lancer", 15 },
             { "khuzait_heavy_horse_archer", 15 }, { "khuzait_khans_guard", 10 }
+        };
+
+        // A third rides, a third shoots and a third fights on foot. With their lord they are three hundred.
+        private static readonly Dictionary<string, int> Samurai = new Dictionary<string, int>
+        {
+            { "ce_samurai_rider", 100 }, { "ce_samurai_archer", 100 }, { "ce_samurai", 50 }, { "ce_samurai_master", 49 }
+        };
+
+        // With their captain they are five hundred.
+        private static readonly Dictionary<string, int> GoldenCompany = new Dictionary<string, int>
+        {
+            { "golden_elite_pikeman", 12 }, { "golden_pikeman", 110 }, { "golden_spearman", 90 }, { "golden_infantryman", 60 },
+            { "golden_horseman", 70 }, { "golden_rider", 40 }, { "golden_master_crossbowman", 70 }, { "golden_veteran_crossbowman", 47 }
         };
 
         private static readonly Dictionary<string, int> RoyalTraders = new Dictionary<string, int>
@@ -300,7 +327,13 @@ namespace CompanionsExpanded
         // Gives the army that has its own people and banner, if this party is one.
         public static QuestArmy FindOwnPeople(MobileParty party)
         {
-            return party != null && Horde.IsParty(party) ? Horde : null;
+            return party == null ? null : new[] { Horde, MoonHost, StormHost }.FirstOrDefault(a => a.IsParty(party));
+        }
+
+        // True for a leader who is never taken prisoner.
+        public static bool IsNeverPrisoner(string troopId)
+        {
+            return MoonHost.LeaderId == troopId;
         }
 
         private bool IsParty(MobileParty party)

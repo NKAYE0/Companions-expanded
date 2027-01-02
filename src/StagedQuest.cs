@@ -172,7 +172,7 @@ namespace CompanionsExpanded
         protected virtual bool KeepsLeader => false;
 
         // Puts the army on the map, or back to full strength if it is already there.
-        public void Muster()
+        public virtual void Muster()
         {
             Muster(Home.GatePosition);
         }

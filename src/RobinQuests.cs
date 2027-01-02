@@ -160,11 +160,16 @@ namespace CompanionsExpanded
     internal class AmbushSceneModel : SceneModel
     {
         private const string Forest = "battle_terrain_r";
+        private const string StormsEnd = "ROT_stormsend_field_battle_scene";
 
         public override string GetBattleSceneForMapPatch(MapPatchData mapPatch, bool isNavalEncounter)
         {
-            MobileParty caravan = CompanionQuest.Running<AmbushQuest>()?.Army;
-            return !isNavalEncounter && caravan != null && PlayerEncounter.EncounteredMobileParty == caravan ? Forest : BaseModel.GetBattleSceneForMapPatch(mapPatch, isNavalEncounter);
+            MobileParty enemy = isNavalEncounter ? null : PlayerEncounter.EncounteredMobileParty;
+            if (enemy != null && enemy == CompanionQuest.Running<AmbushQuest>()?.Army)
+                return Forest;
+            if (enemy != null && enemy == CompanionQuest.Running<StormQuest>()?.Army)
+                return StormsEnd;
+            return BaseModel.GetBattleSceneForMapPatch(mapPatch, isNavalEncounter);
         }
 
         public override string GetConversationSceneForMapPosition(CampaignVec2 campaignPosition) => BaseModel.GetConversationSceneForMapPosition(campaignPosition);

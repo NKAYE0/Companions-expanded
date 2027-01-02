@@ -286,7 +286,7 @@ namespace CompanionsExpanded
             if (options.Count == 0)
                 Say(new TextObject("{=ce_tool_trust_none4}No quest has a first part left to skip. Start a quest first, or hire a companion who has one."), false);
             else
-                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text8}Jack, Takeshi and Willim speak to you as soon as you are back on the map. John Silver, the Ashen Ghost and Daryl wait for you to talk to them. For Bulma's training area and Flokmar's boat you get the materials, Flokmar's battles count as won, and so do Kozharo's and the Black Swordsman's enemies. For the starred orbs you get the first six, and the last one if you pick it again.", options, 1, picked => ((Action)picked[0].Identifier)());
+                Ask("{=ce_tool_visit_title}Which quest?", "{=ce_tool_trust_text9}Jack, Takeshi and Willim speak to you as soon as you are back on the map. John Silver, the Ashen Ghost and Daryl wait for you to talk to them. For Bulma's training area and Flokmar's boat you get the materials, Flokmar's battles count as won, and so do Kozharo's and the Black Swordsman's enemies. For the starred orbs you get the first six, and the last one if you pick it again. Rodrick's old friends answer at once.", options, 1, picked => ((Action)picked[0].Identifier)());
         }
 
         // Picks whose quests start over. Companions who have died cannot give theirs again.

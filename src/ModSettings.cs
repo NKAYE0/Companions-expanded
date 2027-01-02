@@ -30,13 +30,13 @@ namespace CompanionsExpanded
 
         private static void AddRecruitment(ISettingsPropertyGroupBuilder group)
         {
-            group.AddBool("limit_strong_companions", new TextObject("{=ce_set_limit}Strong companions need a high level").ToString(),
+            group.AddBool("limit_strong_companions", new TextObject("{=ce_set_limit}Strong companions need a higher level").ToString(),
                 new ProxyRef<bool>(() => ModSettings.LimitStrongCompanions, value => ModSettings.LimitStrongCompanions = value), DescribeLimit);
         }
 
         private static void DescribeLimit(ISettingsPropertyBoolBuilder option)
         {
-            option.SetHintText(new TextObject("{=ce_set_limit_hint}The strongest companions, such as the Ashen Ghost and Gomli, only appear in taverns once you reach a certain level. Changes take effect the next day.").ToString()).SetRequireRestart(false);
+            option.SetHintText(new TextObject("{=ce_set_limit_hint}Companions with very good gear or skills, such as Strider, only appear in taverns from level 10. The very best, such as Gomli, only appear from level 18. Changes take effect the next day.").ToString()).SetRequireRestart(false);
         }
     }
 }
